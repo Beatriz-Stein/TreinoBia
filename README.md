@@ -26,7 +26,7 @@ Uma página só, em HTML, CSS e JavaScript puro, sem dependências. O histórico
 > “A disciplina é a ponte entre metas e realizações.”
 
 ## Novidades
-- **Ofensiva** estilo Duolingo: dias seguidos com treino ou outra atividade, com fogo e bolinhas da semana
+- **Ofensiva** estilo Duolingo, com meta, semana e **pausa** ("não consegui treinar hoje": sem tempo, cansada, doente…) que protege a sequência até 2x por semana
 - **Outra atividade** quando não der para treinar: Just Dance, corrida, caminhada, bike, dança ou outra, com minutos e kcal
 - **Resumo** (dashboard): semana atual vs anterior, treinos por semana, evolução da carga, medidas e conquistas
 - **Carga por exercício** com "última vez" e gráfico de evolução
