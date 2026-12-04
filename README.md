@@ -26,6 +26,8 @@ Uma página só, em HTML, CSS e JavaScript puro, sem dependências. O histórico
 > “A disciplina é a ponte entre metas e realizações.”
 
 ## Novidades
+- **Meta de peso** (padrão 70 kg) com barra de progresso no Plano e no Resumo
+- **Plano** dinâmico: fase atual, próximas semanas, treinos da semana
 - **Ofensiva** estilo Duolingo, com meta, semana e **pausa** ("não consegui treinar hoje": sem tempo, cansada, doente…) que protege a sequência até 2x por semana
 - **Outra atividade** quando não der para treinar: Just Dance, corrida, caminhada, bike, dança ou outra, com minutos e kcal
 - **Resumo** enxuto: 4 números da semana, peso com gráfico, treinos/calorias por semana, comendo bem, carga e conquistas
