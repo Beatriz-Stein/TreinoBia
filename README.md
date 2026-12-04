@@ -24,3 +24,12 @@ Meu caderno de treino e alimentação, feito para usar no celular durante a acad
 Uma página só, em HTML, CSS e JavaScript puro, sem dependências. O histórico fica salvo no próprio navegador.
 
 > “A disciplina é a ponte entre metas e realizações.”
+
+## Novidades
+- **Ofensiva** estilo Duolingo: dias seguidos com treino ou outra atividade, com fogo e bolinhas da semana
+- **Outra atividade** quando não der para treinar: Just Dance, corrida, caminhada, bike, dança ou outra, com minutos e kcal
+- **Resumo** (dashboard): semana atual vs anterior, treinos por semana, evolução da carga, medidas e conquistas
+- **Carga por exercício** com "última vez" e gráfico de evolução
+- **Medidas** (peso, cintura, quadril, coxa, braço) com gráfico
+- **Lista de compras da semana** baseada no cardápio, com itens próprios e "nova semana"
+- **Timer da prancha** (1, 2 ou 3 min) e tela sempre acesa durante o treino
