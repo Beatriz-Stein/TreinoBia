@@ -101,49 +101,38 @@ h1,h2,h3{font-family:MuseoModerno,"DM Sans",sans-serif;line-height:1.1;margin:0}
 .stat{background:var(--tint);border-radius:18px;padding:14px 12px;transition:transform .2s,background .2s}.stat:hover{transform:translateY(-3px);background:color-mix(in srgb,var(--B) 12%,var(--tint))}
 .stat b{display:block;font-family:MuseoModerno;font-size:28px;line-height:1.1}
 .stat small{color:var(--soft);font-size:13px}
-.streak{--ac:#f07a2e;--acs:light-dark(#fdeee2,#3a2618);--sbg:light-dark(#fff8f2,#1d1814);--sln:light-dark(#f5e4d6,#33281f);
-  margin:22px 0 0;border-radius:28px;padding:22px 20px 20px;color:var(--ink);background:var(--sbg);border:1px solid var(--sln);position:relative;overflow:hidden;transition:background .4s,border-color .4s}
-.streak.paused{--ac:#4a8fe7;--acs:light-dark(#e6f0fc,#1a2636);--sbg:light-dark(#f5f9ff,#141a22);--sln:light-dark(#dde9f8,#243142)}
-.streak.cold{--ac:#c9a58a}
-.st-top{display:flex;align-items:center;gap:18px}
-.st-orb{width:76px;height:76px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--card);border:1px solid var(--sln);box-shadow:0 8px 20px -10px var(--ac)}
-.st-orb svg{width:44px;height:44px;animation:flick 1.6s ease-in-out infinite;transform-origin:50% 90%}
-.streak.cold .st-orb svg{filter:grayscale(1);opacity:.4;animation:none}
-.streak.paused .st-orb svg{animation:none}
-@keyframes flick{0%,100%{transform:scale(1)}40%{transform:scale(1.06,1.02) rotate(-2deg)}70%{transform:scale(.98,1.05) rotate(2deg)}}
-.st-num{font-family:"DM Sans",sans-serif;font-weight:300;font-size:60px;line-height:.9;color:var(--ink);display:inline-block;letter-spacing:-2px;font-variant-numeric:tabular-nums}
-.st-lab{display:block;font-size:15px;font-weight:500;color:var(--soft);margin:6px 0 10px}
-.st-chip{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:700;padding:5px 11px;border-radius:999px;background:var(--acs);color:var(--ac)}
-.streak.cold .st-chip{color:light-dark(#9a6d4c,#d8b79c)}
-.st-chip i{width:7px;height:7px;border-radius:50%;background:currentColor}
-.st-chip.risk i{animation:pl 1.4s infinite}
-@keyframes pl{50%{opacity:.25}}
-.st-msg{margin:16px 0 0;font-size:15px;line-height:1.5;color:var(--soft)}
-.st-goal{margin:16px 0 0}
-.st-goal div{display:flex;justify-content:space-between;font-size:13px;font-weight:500;color:var(--soft);margin:0 0 8px}
-.st-goal div span:last-child{color:var(--ink);font-weight:700}
-.st-bar{height:6px;border-radius:999px;background:var(--sln);overflow:hidden}
-.st-bar i{display:block;height:100%;border-radius:inherit;background:var(--ac);transition:width .9s cubic-bezier(.2,1,.3,1)}
-.wdots{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:18px 0 0;padding:14px 6px 12px;border-radius:20px;background:var(--card);border:1px solid var(--sln)}
-.wdots div{display:grid;justify-items:center;gap:7px;font-size:12px;font-weight:500;color:var(--soft)}
-.wdots i{width:34px;height:34px;border-radius:50%;background:var(--sbg);display:grid;place-items:center;transition:transform .2s}
+.streak{--ac:#ff8a1f;--acs:light-dark(#fff1e4,#3a2618);
+  margin:22px 0 0;border-radius:26px;padding:22px 16px 16px;background:var(--card);border:1px solid var(--line);text-align:center;color:var(--ink)}
+.streak.paused{--ac:#4a8fe7;--acs:light-dark(#e8f1fd,#1a2636)}
+.st-hero{display:grid;justify-items:center;gap:2px}
+.st-fire{position:relative;width:96px;height:104px;display:grid;place-items:center}
+.st-fire svg{width:96px;height:104px;animation:flick 1.6s ease-in-out infinite;transform-origin:50% 90%;filter:drop-shadow(0 8px 14px rgba(255,138,31,.3))}
+.streak.cold .st-fire svg{filter:grayscale(1);opacity:.35;animation:none}
+.streak.paused .st-fire svg{animation:none;filter:drop-shadow(0 8px 14px rgba(74,143,231,.3))}
+@keyframes flick{0%,100%{transform:scale(1)}40%{transform:scale(1.05,1.02) rotate(-2deg)}70%{transform:scale(.98,1.04) rotate(2deg)}}
+.st-num{font-family:"DM Sans",sans-serif;font-weight:700;font-size:44px;line-height:1;color:var(--ac);margin-top:4px;font-variant-numeric:tabular-nums}
+.streak.cold .st-num{color:var(--soft)}
+.st-lab{font-size:16px;font-weight:700;color:var(--ink)}
+.st-sub{font-size:14px;color:var(--soft);margin:4px 0 0;max-width:30ch;line-height:1.4}
+.wdots{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:18px 0 0;padding:14px 4px;border-radius:18px;background:var(--tint)}
+.wdots div{display:grid;justify-items:center;gap:8px;font-size:12px;font-weight:700;color:var(--soft)}
+.wdots div.td{color:var(--ink)}
+.wdots i{width:32px;height:32px;border-radius:50%;background:var(--card);border:2px solid var(--line);display:grid;place-items:center;transition:transform .2s}
 .wdots i:hover{transform:scale(1.08)}
-.wdots i svg{width:17px;height:17px}
-.wdots i.on{background:#f07a2e}
-.streak:not(.paused) .wdots i.pz{background:#4a8fe7}.wdots i.pz{background:#4a8fe7}
-.wdots i.miss{background:transparent}
-.wdots i.miss::after{content:"";width:8px;height:2px;border-radius:2px;background:var(--sln)}
-.wdots i.fut{background:transparent;border:1.5px dashed var(--sln)}
-.wdots div.td{color:var(--ink);font-weight:700}.wdots div.td i:not(.on):not(.pz){border:1.5px solid var(--ac);background:var(--acs)}
-.st-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0 0}
-.st-btns button{min-height:50px;padding:0 6px;border-radius:16px;font-weight:700;font-size:13.5px;line-height:1.2;white-space:nowrap;display:flex;align-items:center;justify-content:center;gap:7px;transition:transform .2s,background .2s,border-color .2s,color .2s}
-.st-btns button:only-child{grid-column:1/-1}
+.wdots i svg{width:16px;height:16px}
+.wdots i.on{background:#ff8a1f;border-color:#ff8a1f}
+.wdots i.pz{background:#4a8fe7;border-color:#4a8fe7}
+.wdots i.miss{background:transparent;border-color:transparent}.wdots i.miss::after{content:"";width:8px;height:2px;border-radius:2px;background:var(--line)}
+.wdots i.fut{background:transparent;border-style:dashed}
+.wdots div.td i:not(.on):not(.pz){border-color:var(--ac)}
+.st-goal{display:flex;align-items:center;gap:10px;margin:14px 2px 0;font-size:13px;color:var(--soft);text-align:left}
+.st-bar{flex:1;height:6px;border-radius:999px;background:var(--tint);overflow:hidden}
+.st-bar i{display:block;height:100%;border-radius:inherit;background:var(--ac);transition:width .9s cubic-bezier(.2,1,.3,1)}
+.st-goal b{color:var(--ink);white-space:nowrap}
+.st-btns{display:flex;gap:8px;margin:16px 0 0}
+.st-btns button{flex:1;min-height:46px;padding:0 6px;border-radius:999px;font-weight:700;font-size:13.5px;white-space:nowrap;display:flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);transition:transform .2s,border-color .2s,color .2s}
 .st-btns button svg{width:16px;height:16px;flex:none}
-.st-btns .b1{background:var(--acs);color:var(--ac)}
-.streak.cold .st-btns .b1{color:light-dark(#b8602a,#f0a46e);background:light-dark(#fdeee2,#3a2618)}
-.st-btns .b1:hover{transform:translateY(-2px);filter:brightness(.97)}
-.st-btns .b2{background:var(--card);color:var(--soft);border:1px solid var(--sln)}
-.st-btns .b2:hover{transform:translateY(-2px);color:var(--ink);border-color:var(--soft)}
+.st-btns button:hover{transform:translateY(-2px);border-color:var(--ac);color:var(--ac)}
 .flame{display:inline-flex;align-items:center;gap:4px;min-height:38px;padding:0 12px;border-radius:999px;background:rgba(255,255,255,.1);color:#fff;font-family:MuseoModerno;font-weight:700;font-size:17px;transition:transform .2s,background .2s}
 .flame.ice{background:#6aa8ff40}
 .rsn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
@@ -971,12 +960,14 @@ function renderStreak(){
   const left=PZ_WEEK-pausesThisWeek();
   const chip=td?'<span class="st-chip ok"><i></i>Hoje garantido</span>':pz?'<span class="st-chip ice"><i></i>Pausa: '+esc(rsnName(S.rest[t]))+'</span>':'<span class="st-chip risk"><i></i>'+(n?'Em risco hoje':'Comece hoje')+'</span>';
   const msg=td?'Mandou bem! Volte amanhã para o fogo continuar aceso.':pz?'Dia de pausa usado. Sua ofensiva está protegida, amanhã a gente volta.':n?'Treine, registre outra atividade ou use uma pausa para não perder seus '+n+' dias.':'Faça um treino ou outra atividade para acender o fogo.';
-  el.innerHTML='<div class="st-top"><span class="st-orb">'+(pz?SNOW.replace('stroke-width="2.2"','stroke-width="1.8"').replace('#fff','#4a8fe7'):FIRE)+'</span><div><span class="st-num">'+n+'</span><span class="st-lab">'+(n===1?'dia de ofensiva':'dias de ofensiva')+'</span>'+chip+'</div></div>'+
-    '<p class="st-msg">'+msg+'</p>'+
-    '<div class="st-goal"><div><span>Próxima meta: '+goal+' dias</span><span>'+n+'/'+goal+'</span></div><div class="st-bar"><i style="width:0"></i></div></div>'+
+  const CHECK='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+  dots=dots.replace(new RegExp(FIRE_S.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'g'),CHECK);
+  const sub=td?'Hoje já conta. Volte amanhã!':pz?'Pausa usada ('+esc(rsnName(S.rest[t])).toLowerCase()+'). A ofensiva está protegida.':n?'Treine hoje para não perder a ofensiva.':'Treine hoje para acender o fogo.';
+  el.innerHTML='<div class="st-hero"><span class="st-fire">'+(pz?SNOW.replace('stroke="#fff"','stroke="#4a8fe7"').replace('stroke-width="2.2"','stroke-width="1.6"'):FIRE)+'</span><span class="st-num">'+n+'</span><span class="st-lab">'+(n===1?'dia de ofensiva':'dias de ofensiva')+'</span><p class="st-sub">'+sub+'</p></div>'+
     '<div class="wdots">'+dots+'</div>'+
-    '<div class="st-btns"><button class="b1" id="altBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>'+(td?'Mais atividade':'Outra atividade')+'</button>'+
-    (td?'':pz?'<button class="b2" id="pzUndo">Desfazer pausa</button>':'<button class="b2" id="pzBtn">'+SNOW.replace('#fff','currentColor')+'Não treinei hoje'+(left<=0?' (sem pausas)':'')+'</button>')+'</div>';
+    '<div class="st-goal"><span>Meta '+goal+' dias</span><span class="st-bar"><i style="width:0"></i></span><b>'+n+'/'+goal+'</b></div>'+
+    '<div class="st-btns"><button id="altBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>'+(td?'Mais atividade':'Outra atividade')+'</button>'+
+    (td?'':pz?'<button id="pzUndo">Desfazer pausa</button>':'<button id="pzBtn">'+SNOW.replace('#fff','currentColor')+'Não treinei hoje'+(left<=0?' (sem pausas)':'')+'</button>')+'</div>';
   requestAnimationFrame(()=>requestAnimationFrame(()=>{const b=el.querySelector('.st-bar i');if(b)b.style.width=Math.max(4,pct)+'%'}));
   $('altBtn').onclick=openSheet;
   if($('pzBtn'))$('pzBtn').onclick=openPause;
