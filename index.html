@@ -325,7 +325,18 @@ h1,h2,h3{font-family:MuseoModerno,"DM Sans",sans-serif;line-height:1.1;margin:0}
 .shop .sx{width:40px;height:40px;border-radius:12px;--c:var(--C)}
 .shop .sx svg{width:22px;height:22px}
 .shop .rm{width:36px;height:36px;border-radius:50%;color:var(--soft);font-size:18px}.shop .rm:hover{color:#ff5d5d;background:var(--tint)}
-.addi{display:flex;gap:8px;margin:14px 0 0}.addi input{flex:1;min-height:46px;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:12px;padding:0 12px;background:var(--card);color:var(--ink)}
+.addi{display:grid;gap:8px;margin:0 0 18px;padding:14px;border-radius:20px;background:var(--tint)}
+.addrow{display:flex;gap:8px;align-items:center}.addrow label{font-size:14px;font-weight:700}
+.addrow select{flex:1;min-height:46px;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:12px;padding:0 10px;background:var(--card);color:var(--ink)}
+.addrow input{flex:1}
+.sec{margin:0 0 16px}
+.sec h4{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:17px}
+.sec h4 i{width:12px;height:12px;border-radius:4px;background:var(--sc)}
+.sec h4 small{color:var(--soft);font-weight:500;font-size:13px}
+.sec h4 button{margin-left:auto;font-size:13px;color:var(--soft);min-height:32px;padding:0 10px;border-radius:999px}.sec h4 button:hover{background:var(--tint)}
+.sec .shop li{border-left:4px solid var(--sc)}
+.sec .shop .sx{--c:var(--sc)}
+.sec .none{color:var(--soft);font-size:14px;margin:0;padding:10px 12px;border:1px dashed var(--line);border-radius:14px}.addi input{width:100%;min-height:46px;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:12px;padding:0 12px;background:var(--card);color:var(--ink)}
 .verdict{margin:22px 0 0;border:1px solid var(--line);border-radius:22px;padding:18px 16px;background:var(--card)}
 .verdict h3{font-family:"DM Sans";font-weight:700;font-size:18px;margin:0 0 12px}
 .vbtns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -381,8 +392,12 @@ h1,h2,h3{font-family:MuseoModerno,"DM Sans",sans-serif;line-height:1.1;margin:0}
   </div>
   <div id="fShopBox" class="hide">
     <div class="shead"><div><b id="shopCount"></b><small>da semana</small></div><button class="cbtn" id="shopReset">Nova semana</button></div>
-    <ul class="shop" id="shop"></ul>
-    <form class="addi" id="addItem"><input id="newItem" maxlength="40" placeholder="Adicionar item (ex.: aveia)" aria-label="Novo item"><button class="cbtn pri">Adicionar</button></form>
+    <form class="addi" id="addItem">
+      <input id="newItem" maxlength="40" placeholder="O que precisa comprar?" aria-label="Novo item">
+      <div class="addrow"><label for="newSec">Seção</label><select id="newSec"></select><button class="cbtn pri">Adicionar</button></div>
+      <div class="addrow hide" id="secRow"><input id="newSecName" maxlength="20" placeholder="Nome da nova seção (ex.: Higiene)" aria-label="Nome da nova seção"></div>
+    </form>
+    <div id="shop"></div>
   </div>
 </main>
 
@@ -489,6 +504,7 @@ h1,h2,h3{font-family:MuseoModerno,"DM Sans",sans-serif;line-height:1.1;margin:0}
 .wkplan{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0 0}
 .wkplan div{border-radius:16px;padding:12px 8px;text-align:center;background:color-mix(in srgb,var(--c) 12%,var(--card));border:1px solid color-mix(in srgb,var(--c) 40%,transparent);transition:transform .2s}.wkplan div:hover{transform:translateY(-3px)}
 .wkplan b{display:block;font-family:MuseoModerno;font-size:20px}.wkplan small{font-size:12px;color:var(--soft);line-height:1.2;display:block}
+.bkp{margin:18px 0 0;padding:14px;border-radius:18px;background:var(--tint);display:grid;gap:6px}.bkp small{color:var(--soft)}.bkp div{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}.bkp label.cbtn{display:inline-flex;align-items:center;cursor:pointer}
 .rules{display:grid;gap:10px;margin:18px 0 30px;padding:0;list-style:none}
 .rules li{background:var(--tint);border-radius:16px;padding:12px 14px}
 .rules b{display:block}
@@ -498,6 +514,8 @@ h1,h2,h3{font-family:MuseoModerno,"DM Sans",sans-serif;line-height:1.1;margin:0}
   <p>Plano de Treino Bia Stein · UniSales. A série muda conforme a semana em que você está.</p>
   <div class="field"><label for="start">Comecei o plano em</label><input type="date" id="start"></div>
   <div class="weeks" id="weeks"></div>
+  <div class="bkp"><b>Seu progresso</b><small>Fica guardado neste aparelho automaticamente. Para trocar de celular ou não perder nada, baixe um backup.</small>
+    <div><button class="cbtn" id="bkOut">Baixar backup</button><label class="cbtn" for="bkIn">Restaurar backup</label><input type="file" id="bkIn" accept="application/json,.json" class="hide"></div></div>
   <h2 style="font-size:24px;margin-top:28px">Sua semana</h2>
   <div class="wkplan">
     <div style="--c:var(--A)"><b>Seg</b><small>treino da vez</small></div><div style="--c:var(--B)"><b>Ter</b><small>treino da vez</small></div><div style="--c:var(--C)"><b>Qua</b><small>treino da vez</small></div>
@@ -576,20 +594,27 @@ const ACTS=[{id:'dance',n:'Just Dance',ic:'<svg viewBox="0 0 24 24" fill="none" 
   {id:'outra',n:'Outra',ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>'}];
 const actName=e=>e.act==='outra'&&e.txt?e.txt:(ACTS.find(a=>a.id===e.act)||ACTS[5]).n;
 const MEAS=[{k:'peso',n:'Peso',u:'kg',id:'mPeso'},{k:'cintura',n:'Cintura',u:'cm',id:'mCintura'},{k:'quadril',n:'Quadril',u:'cm',id:'mQuadril'},{k:'coxa',n:'Coxa',u:'cm',id:'mCoxa'},{k:'braco',n:'Braço',u:'cm',id:'mBraco'}];
-const SHOP0=['Pão integral','Ovos','Proteína (frango, carne moída…)','Café','Feijão','Arroz integral','Folhas para salada','Tomate, pepino e legumes','Carne','Frutas da semana','Iogurte natural','Whey protein'];
+const SHOP0={Comida:['Salada (alface, rúcula, tomate)','Frutas da semana','Pão integral','Proteína (frango, carne)','Ovos','Feijão','Arroz integral','Iogurte natural','Whey protein','Café'],
+  Limpeza:['Amaciante','Sabão em pó','Detergente','Desinfetante','Água sanitária','Esponja','Saco de lixo'],Outros:[]};
+const SEC_C={Comida:'var(--C)',Limpeza:'var(--E)',Outros:'var(--D)'};const secColor=n=>SEC_C[n]||['var(--A)','var(--B)','var(--O)'][[...n].reduce((a,c)=>a+c.charCodeAt(0),0)%3];
 let S={start:null,days:{}};
 let ses=null; // treino em andamento
-try{const s=JSON.parse(localStorage.getItem('bia-treino')||'null');if(s&&s.days)S=s;ses=JSON.parse(localStorage.getItem('bia-sessao')||'null')}catch(e){}
+function readLS(k){try{const v=JSON.parse(localStorage.getItem(k)||'null');return v&&typeof v==='object'?v:null}catch(e){return null}}
+{const a=readLS('bia-treino'),b=readLS('bia-treino-bk');const src=(a&&a.days)?a:(b&&b.days)?b:null;if(src){try{S=clean(src)}catch(e){S=src}}ses=readLS('bia-sessao')}
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 let dbRef=null,saveT=null,saving=false,again=false;
 function clean(o){const out={ov:{},start:typeof o.start==='string'?o.start:null,days:{},food:{},waterGoal:Math.min(16,Math.max(1,+o.waterGoal||8))};for(const k in (o.ov||{})){if(!/^[A-E]\d{1,2}$/.test(k))continue;const v=o.ov[k]||{};const st=Math.round(+v.s);if(st>=1&&st<=8)out.ov[k]={s:st,r:String(v.r||'').replace(/[<>&"']/g,'').slice(0,12)||'10'}}
   for(const k in (o.food||{})){if(!/^\d{4}-\d\d-\d\d$/.test(k))continue;const f=o.food[k]||{};out.food[k]={m:(Array.isArray(f.m)?f.m:[]).filter(x=>['cafe','almoco','lanche','jantar'].includes(x)),p:f.p==='prot'?'prot':'ovo',j:f.j==='whey'?'whey':'almoco',l:f.l==='iogurte'?'iogurte':'fruta',w:Math.min(16,Math.max(0,+f.w||0)),v:['bem','besteira'].includes(f.v)?f.v:'',obs:typeof f.obs==='string'?f.obs.slice(0,600):''}}for(const k in (o.days||{})){if(!/^\d{4}-\d\d-\d\d$/.test(k))continue;const arr=(o.days[k]||[]).filter(e=>e&&(ALL.includes(e.w)||e.w==='O')).map(e=>e.w==='O'?({w:'O',act:ACTS.some(a=>a.id===e.act)?e.act:'outra',txt:typeof e.txt==='string'?e.txt.replace(/[<>]/g,'').slice(0,30):'',secs:Math.min(36000,Math.max(0,+e.secs||0)),kcal:Math.min(9999,Math.max(0,Math.round(+e.kcal||0)))}):({w:e.w,secs:+e.secs||0,done:+e.done||0,total:+e.total||0,cardio:CARDIO.includes(e.cardio)?e.cardio:'',pre:!!e.pre,pos:!!e.pos,cmin:Math.min(600,Math.max(0,+e.cmin||0)),cdid:!!e.cdid,cno:!!e.cno,kcal:Math.min(9999,Math.max(0,Math.round(+e.kcal||0))),skip:Math.min(30,Math.max(0,Math.round(+e.skip||0)))}));if(arr.length)out.days[k]=arr}
   out.loads={};for(const k in (o.loads||{})){if(!/^[A-D]\d{1,2}$/.test(k)||!Array.isArray(o.loads[k]))continue;const a=o.loads[k].filter(x=>x&&/^\d{4}-\d\d-\d\d$/.test(x.d)&&isFinite(+x.kg)).map(x=>({d:x.d,kg:Math.min(500,Math.max(0,+x.kg))})).slice(-60);if(a.length)out.loads[k]=a}
   out.meas=(Array.isArray(o.meas)?o.meas:[]).filter(m=>m&&/^\d{4}-\d\d-\d\d$/.test(m.d)).map(m=>{const r={d:m.d};MEAS.forEach(f=>{const v=+m[f.k];if(v>0&&v<500)r[f.k]=Math.round(v*10)/10});return r}).slice(-120);
-  const sh=o.shop||{};out.shop={wk:/^\d{4}-\d\d-\d\d$/.test(sh.wk)?sh.wk:'',items:(Array.isArray(sh.items)?sh.items:[]).filter(i=>i&&typeof i.t==='string').map(i=>({t:i.t.replace(/[<>]/g,'').slice(0,40),on:!!i.on,c:!!i.c})).slice(0,80)};if(!sh.items)out.shop=null;
+  const sh=o.shop||{};out.shop={wk:/^\d{4}-\d\d-\d\d$/.test(sh.wk)?sh.wk:'',v:sh.v===2?2:1,secs:(Array.isArray(sh.secs)?sh.secs:[]).filter(x=>typeof x==='string'&&x.trim()).map(x=>x.replace(/[<>]/g,'').trim().slice(0,20)).slice(0,12),items:(Array.isArray(sh.items)?sh.items:[]).filter(i=>i&&typeof i.t==='string').map(i=>({t:i.t.replace(/[<>]/g,'').slice(0,40),on:!!i.on,c:!!i.c,s:typeof i.s==='string'?i.s.replace(/[<>]/g,'').slice(0,20):''})).slice(0,150)};if(!sh.items)out.shop=null;
   out.badges=(Array.isArray(o.badges)?o.badges:[]).filter(b=>typeof b==='string'&&/^[a-z0-9]{1,12}$/.test(b)).slice(0,50);
   return out}
-function save(){try{localStorage.setItem('bia-treino',JSON.stringify(S))}catch(e){}if(dbRef){clearTimeout(saveT);saveT=setTimeout(push,800)}}
+function writeLS(){try{const j=JSON.stringify(S);localStorage.setItem('bia-treino',j);localStorage.setItem('bia-treino-bk',j)}catch(e){}}
+function save(){writeLS();if(dbRef){clearTimeout(saveT);saveT=setTimeout(push,800)}}
 async function push(){if(!dbRef)return;if(saving){again=true;return}saving=true;try{await dbRef.set(JSON.parse(JSON.stringify(S)))}catch(e){}saving=false;if(again){again=false;push()}}
+function flush(){writeLS();saveSes()}
+window.addEventListener('pagehide',flush);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flush()});
 function saveSes(){try{ses?localStorage.setItem('bia-sessao',JSON.stringify(ses)):localStorage.removeItem('bia-sessao')}catch(e){}}
 (async()=>{try{
   const db=await window.claude?.use?.('db'),user=await window.claude?.use?.('user');if(!db||!user)return;
@@ -835,6 +860,12 @@ function renderCal(){
 
 /* ---------- PLANO ---------- */
 $('start').onchange=e=>{S.start=e.target.value||null;save();renderPlan()};
+$('bkOut').onclick=()=>{flush();const b=new Blob([JSON.stringify(S,null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='treino-stein-backup-'+today()+'.json';document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);toast('Backup baixado')};
+$('bkIn').onchange=e=>{const f=e.target.files[0];if(!f)return;if(f.size>5e6){toast('Arquivo grande demais.');return}const rd=new FileReader();rd.onload=()=>{try{const o=JSON.parse(rd.result);if(!o||typeof o!=='object'||!o.days)throw 0;const r=clean(o);
+  for(const k in r.days)if(!S.days[k])S.days[k]=r.days[k];S.food=S.food||{};for(const k in r.food)if(!S.food[k])S.food[k]=r.food[k];if(!S.start)S.start=r.start;S.ov=Object.assign({},r.ov,S.ov||{});
+  S.loads=S.loads||{};for(const k in r.loads){const m=new Map((S.loads[k]||[]).map(x=>[x.d,x]));r.loads[k].forEach(x=>{if(!m.has(x.d))m.set(x.d,x)});S.loads[k]=[...m.values()].sort((a,b)=>a.d<b.d?-1:1)}
+  const md=new Set((S.meas||[]).map(x=>x.d));S.meas=(S.meas||[]).concat(r.meas.filter(x=>!md.has(x.d)));if(r.shop&&r.shop.items&&r.shop.items.length)S.shop=r.shop;S.badges=[...new Set([...(S.badges||[]),...r.badges])];
+  save();renderAll();renderPlan();toast('Backup restaurado!')}catch(x){toast('Esse arquivo não é um backup válido.')}e.target.value=''};rd.readAsText(f)};
 function renderPlan(){
   $('start').value=firstDay();const wk=weekNo();
   const rows=[[1,'2 × 18','Adaptação'],[2,'3 × 18','Volume'],[3,'4 × 8','Força'],[4,'4 × 8–14','Progressão de carga a cada série'],[7,'3 × 12','Deload: 4 exercícios, 50–60% da carga']];
@@ -878,17 +909,41 @@ function lastLoad(kk){const a=(S.loads||{})[kk];if(!a||!a.length)return null;con
 const fmtD=k=>{const d=parse(k);return pad(d.getDate())+'/'+pad(d.getMonth()+1)};
 
 /* ---------- LISTA DE COMPRAS ---------- */
-function shopData(){if(!S.shop||!S.shop.items)S.shop={wk:key(monday(new Date())),items:SHOP0.map(t=>({t,on:false,c:false}))};return S.shop}
+function shopData(){
+  if(!S.shop||!S.shop.items||S.shop.v!==2){const old=(S.shop&&S.shop.items)||[];const items=[];
+    for(const sec in SHOP0)SHOP0[sec].forEach(t=>items.push({t,on:false,c:false,s:sec}));
+    old.filter(i=>i.c).forEach(i=>items.push({t:i.t,on:!!i.on,c:true,s:'Outros'}));
+    S.shop={v:2,wk:key(monday(new Date())),secs:Object.keys(SHOP0),items};save()}
+  const sh=S.shop;sh.secs=sh.secs&&sh.secs.length?sh.secs:Object.keys(SHOP0);
+  sh.items.forEach(i=>{if(!i.s||!sh.secs.includes(i.s)){if(!sh.secs.includes('Outros'))sh.secs.push('Outros');i.s='Outros'}});return sh}
 const CHK='<svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>';
-function renderShop(){const sh=shopData(),ul=$('shop');ul.innerHTML='';
-  sh.items.forEach((it,i)=>{const li=document.createElement('li');li.className=it.on?'on':'';
-    li.innerHTML='<button class="xbox sx" aria-pressed="'+it.on+'">'+CHK+'</button><span></span><button class="rm" aria-label="Remover">×</button>';
-    li.querySelector('span').textContent=it.t;li.querySelector('.xbox').setAttribute('aria-label',(it.on?'Desmarcar ':'Marcar ')+it.t);
-    li.querySelector('.xbox').onclick=()=>{it.on=!it.on;blip(it.on?650:350);save();renderShop();if(sh.items.length&&sh.items.every(x=>x.on)){confetti();toast('Compras da semana feitas!')}};
-    li.querySelector('.rm').onclick=()=>{sh.items.splice(i,1);save();renderShop()};ul.append(li)});
+let lastSec='Comida';
+function renderShop(){const sh=shopData(),box=$('shop');box.innerHTML='';
+  const sel=$('newSec');sel.innerHTML='';sh.secs.forEach(n=>{const o=document.createElement('option');o.value=n;o.textContent=n;sel.append(o)});
+  const o=document.createElement('option');o.value='__new';o.textContent='+ Nova seção…';sel.append(o);
+  sel.value=sh.secs.includes(lastSec)?lastSec:sh.secs[0];$('secRow').classList.add('hide');
+  sh.secs.forEach(sec=>{const its=sh.items.filter(i=>i.s===sec);const div=document.createElement('section');div.className='sec';div.style.setProperty('--sc',secColor(sec));
+    div.innerHTML='<h4><i></i><span></span><small></small>'+(['Comida','Limpeza','Outros'].includes(sec)?'':'<button class="rmsec">remover seção</button>')+'</h4><ul class="shop"></ul>';
+    div.querySelector('span').textContent=sec;div.querySelector('small').textContent=its.filter(i=>i.on).length+'/'+its.length;
+    const ul=div.querySelector('ul');
+    if(!its.length){const p=document.createElement('p');p.className='none';p.textContent='Nada aqui ainda. Adicione acima escolhendo "'+sec+'".';ul.replaceWith(p)}
+    its.forEach(it=>{const li=document.createElement('li');li.className=it.on?'on':'';
+      li.innerHTML='<button class="xbox sx" aria-pressed="'+it.on+'">'+CHK+'</button><span></span><button class="rm" aria-label="Remover">×</button>';
+      li.querySelector('span').textContent=it.t;li.querySelector('.xbox').setAttribute('aria-label',(it.on?'Desmarcar ':'Marcar ')+it.t);li.querySelector('.rm').setAttribute('aria-label','Remover '+it.t);
+      li.querySelector('.xbox').onclick=()=>{it.on=!it.on;blip(it.on?650:350);save();renderShop();if(sh.items.length&&sh.items.every(x=>x.on)){confetti();toast('Compras da semana feitas!')}};
+      li.querySelector('.rm').onclick=()=>{sh.items.splice(sh.items.indexOf(it),1);save();renderShop()};ul.append(li)});
+    const rs=div.querySelector('.rmsec');if(rs)rs.onclick=function(){if(!this.dataset.c){this.dataset.c=1;this.textContent=its.length?'itens vão para Outros. Confirmar?':'confirmar?';return}
+      its.forEach(i=>i.s='Outros');sh.secs=sh.secs.filter(x=>x!==sec);if(!sh.secs.includes('Outros'))sh.secs.push('Outros');save();renderShop()};
+    box.append(div)});
   const d=sh.items.filter(x=>x.on).length;$('shopCount').textContent=d+' de '+sh.items.length+' itens';
 }
-$('addItem').onsubmit=e=>{e.preventDefault();const t=$('newItem').value.replace(/[<>]/g,'').trim().slice(0,40);if(!t)return;shopData().items.push({t,on:false,c:true});$('newItem').value='';save();renderShop()};
+$('newSec').onchange=e=>{const nw=e.target.value==='__new';$('secRow').classList.toggle('hide',!nw);if(nw)$('newSecName').focus();else lastSec=e.target.value};
+$('addItem').onsubmit=e=>{e.preventDefault();const sh=shopData();let sec=$('newSec').value;
+  if(sec==='__new'){sec=$('newSecName').value.replace(/[<>]/g,'').trim().slice(0,20);if(!sec){toast('Dê um nome para a nova seção.');$('newSecName').focus();return}
+    const ex=sh.secs.find(x=>x.toLowerCase()===sec.toLowerCase());if(ex)sec=ex;else{if(sh.secs.length>=12){toast('Limite de 12 seções.');return}sh.secs.push(sec)}$('newSecName').value=''}
+  lastSec=sec;const t=$('newItem').value.replace(/[<>]/g,'').trim().slice(0,40);
+  if(t){if(sh.items.length>=150){toast('A lista está cheia.');return}sh.items.push({t,on:false,c:true,s:sec});toast(t+' adicionado em '+sec)}else if($('newSec').value!=='__new'){$('newItem').focus();return}else toast('Seção '+sec+' criada');
+  $('newItem').value='';save();renderShop();$('newItem').focus()};
 $('shopReset').onclick=function(){if(!this.dataset.c){this.dataset.c=1;this.textContent='Desmarcar tudo?';setTimeout(()=>{delete this.dataset.c;this.textContent='Nova semana'},3000);return}
   const sh=shopData();sh.items.forEach(x=>x.on=false);sh.wk=key(monday(new Date()));delete this.dataset.c;this.textContent='Nova semana';save();renderShop();toast('Lista pronta para a nova semana')};
 function ftab(shop){$('ftDay').setAttribute('aria-selected',!shop);$('ftShop').setAttribute('aria-selected',shop);$('fDayBox').classList.toggle('hide',shop);$('fShopBox').classList.toggle('hide',!shop);if(shop)renderShop()}

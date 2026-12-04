@@ -31,5 +31,6 @@ Uma página só, em HTML, CSS e JavaScript puro, sem dependências. O histórico
 - **Resumo** (dashboard): semana atual vs anterior, treinos por semana, evolução da carga, medidas e conquistas
 - **Carga por exercício** com "última vez" e gráfico de evolução
 - **Medidas** (peso, cintura, quadril, coxa, braço) com gráfico
-- **Lista de compras da semana** baseada no cardápio, com itens próprios e "nova semana"
+- **Lista de compras por seção** (Comida, Limpeza, Outros e seções suas), escolhendo onde cada item entra
+- **Progresso salvo no aparelho** com cópia de segurança e backup para baixar/restaurar (aba Plano)
 - **Timer da prancha** (1, 2 ou 3 min) e tela sempre acesa durante o treino
