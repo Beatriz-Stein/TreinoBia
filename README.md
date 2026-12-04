@@ -28,9 +28,8 @@ Uma página só, em HTML, CSS e JavaScript puro, sem dependências. O histórico
 ## Novidades
 - **Ofensiva** estilo Duolingo, com meta, semana e **pausa** ("não consegui treinar hoje": sem tempo, cansada, doente…) que protege a sequência até 2x por semana
 - **Outra atividade** quando não der para treinar: Just Dance, corrida, caminhada, bike, dança ou outra, com minutos e kcal
-- **Resumo** (dashboard): semana atual vs anterior, treinos e calorias por semana, quadro de "comendo bem" com carinhas, evolução da carga, medidas e conquistas
+- **Resumo** enxuto: 4 números da semana, peso com gráfico, treinos/calorias por semana, comendo bem, carga e conquistas
 - **Carga por exercício** com "última vez" e gráfico de evolução
-- **Medidas** (peso, cintura, quadril, coxa, braço) com gráfico
 - **Lista de compras por seção** (Comida, Limpeza, Outros e seções suas), escolhendo onde cada item entra
 - **Progresso salvo no aparelho** com cópia de segurança e backup para baixar/restaurar (aba Plano)
 - **Timer da prancha** (1, 2 ou 3 min) e tela sempre acesa durante o treino
