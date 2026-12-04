@@ -860,7 +860,7 @@ function renderCal(){
 
 /* ---------- PLANO ---------- */
 $('start').onchange=e=>{S.start=e.target.value||null;save();renderPlan()};
-$('bkOut').onclick=()=>{flush();const b=new Blob([JSON.stringify(S,null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='treino-stein-backup-'+today()+'.json';document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);toast('Backup baixado')};
+$('bkOut').onclick=async()=>{flush();const fn='treino-stein-backup-'+today()+'.json',data=JSON.stringify(S,null,1);let dl=null;try{dl=await window.claude?.use?.('downloads')}catch(e){}if(dl){try{await dl.save({filename:fn,data});toast('Backup salvo')}catch(e){toast('Download cancelado')}return}const b=new Blob([data],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=fn;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);toast('Backup baixado')};
 $('bkIn').onchange=e=>{const f=e.target.files[0];if(!f)return;if(f.size>5e6){toast('Arquivo grande demais.');return}const rd=new FileReader();rd.onload=()=>{try{const o=JSON.parse(rd.result);if(!o||typeof o!=='object'||!o.days)throw 0;const r=clean(o);
   for(const k in r.days)if(!S.days[k])S.days[k]=r.days[k];S.food=S.food||{};for(const k in r.food)if(!S.food[k])S.food[k]=r.food[k];if(!S.start)S.start=r.start;S.ov=Object.assign({},r.ov,S.ov||{});
   S.loads=S.loads||{};for(const k in r.loads){const m=new Map((S.loads[k]||[]).map(x=>[x.d,x]));r.loads[k].forEach(x=>{if(!m.has(x.d))m.set(x.d,x)});S.loads[k]=[...m.values()].sort((a,b)=>a.d<b.d?-1:1)}
