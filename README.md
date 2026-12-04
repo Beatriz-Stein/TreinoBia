@@ -12,8 +12,8 @@ Meu caderno de treino e alimentação, feito para usar no celular durante a acad
   - **D**: Costas (costas, bíceps e lombar)
 - **Cronômetro** do treino e **timer de descanso** (1 min, 1:30 ou 2 min) com aviso sonoro.
 - **Cardio** antes e depois: bike, esteira, transport, simulador de remo, air bike, escada e elíptico.
-- **Alimentação**: café da manhã, almoço, lanche e jantar do meu cardápio, com opções para escolher, e um contador de copos de água.
-- **Calendário**: os treinos feitos em cada dia, com tempo e alimentação.
+- **Alimentação**: café da manhã, almoço, lanche (fruta ou fruta com iogurte) e jantar do meu cardápio, contador de copos de água, botão de "comi bem" ou "comi besteira" e campo de observações do dia.
+- **Calendário**: os treinos feitos em cada dia, com tempo, alimentação e uma carinha feliz (comi bem) ou triste/brava (comi besteira).
 - **Plano**: progressão das semanas (2×18 → 3×18 → 4×8 → 4×8–14) e semana de deload.
 
 ## Tecnologia
