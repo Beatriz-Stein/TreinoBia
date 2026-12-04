@@ -467,6 +467,25 @@ h1,h2,h3{font-family:MuseoModerno,"DM Sans",sans-serif;line-height:1.1;margin:0}
 .mseg{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 8px}
 .mseg button{min-height:34px;padding:0 12px;border-radius:999px;background:var(--tint);font-size:13px;font-weight:700}
 .mseg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.eat-top{display:flex;align-items:center;gap:16px;margin:0 0 14px}
+.eat-ring{width:96px;height:96px;flex:none;position:relative}
+.eat-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.eat-ring span{position:absolute;inset:0;display:grid;place-items:center;text-align:center;line-height:1.1;font-family:MuseoModerno;font-weight:700;font-size:22px}
+.eat-ring span small{display:block;font-family:"DM Sans";font-size:11px;font-weight:500;color:var(--soft);margin-top:-6px}
+.eat-cnt{display:grid;gap:8px;flex:1}
+.eat-cnt div{display:flex;align-items:center;gap:10px;font-size:14px}
+.eat-cnt .face{width:28px;height:28px}
+.eat-cnt b{font-family:MuseoModerno;font-size:20px}
+.eat-cnt .bar{flex:1;height:8px;border-radius:999px;background:var(--tint);overflow:hidden}.eat-cnt .bar i{display:block;height:100%;border-radius:inherit}
+.eat-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.eat-grid .h{text-align:center;font-size:11px;font-weight:700;color:var(--soft)}
+.eat-grid .c{aspect-ratio:1;border-radius:12px;background:var(--tint);display:grid;place-items:center;position:relative;transition:transform .2s}
+.eat-grid .c:hover{transform:scale(1.1)}
+.eat-grid .c.g{background:color-mix(in srgb,#2ecc8f 22%,var(--card))}.eat-grid .c.b{background:color-mix(in srgb,#ff5d5d 18%,var(--card))}
+.eat-grid .c.t{outline:2px solid var(--ink);outline-offset:-2px}.eat-grid .c.f{background:none;border:1px dashed var(--line)}
+.eat-grid .c .face{width:70%;height:70%}
+.eat-grid .c em{position:absolute;bottom:2px;right:4px;font-style:normal;font-size:9px;color:var(--soft)}
+.eat-msg{margin:12px 0 0;font-size:14px;color:var(--soft)}
 .badges{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 @media(min-width:600px){.badges{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .bd{border-radius:18px;padding:12px 8px;text-align:center;background:var(--tint);transition:transform .2s}
@@ -481,6 +500,8 @@ h1,h2,h3{font-family:MuseoModerno,"DM Sans",sans-serif;line-height:1.1;margin:0}
   <p class="sub" id="dSub"></p>
   <div class="kpis" id="kpis"></div>
   <section class="card"><h3>Treinos por semana</h3><p class="hint">últimas 8 semanas (treinos e outras atividades)</p><div id="cWeeks"></div></section>
+  <section class="card"><h3>Calorias gastas</h3><p class="hint" id="kcalHint">por semana, somando o que você anotou do relógio</p><div id="cKcal"></div></section>
+  <section class="card"><h3>Comendo bem</h3><p class="hint">últimas 5 semanas</p><div class="eat" id="eat"></div></section>
   <section class="card"><h3>Evolução da carga</h3><p class="hint">escolha um exercício</p><select class="csel" id="loadSel" aria-label="Exercício"></select><div id="cLoad"></div></section>
   <section class="card"><h3>Medidas</h3><p class="hint">registre uma vez por mês e acompanhe</p>
     <form class="mform" id="mform">
@@ -1059,6 +1080,24 @@ function lineChart(pts,unit,color){if(!pts.length)return '<p class="empty">Ainda
   const last=pts[pts.length-1];g+='<text class="lb" x="'+X(pts.length-1)+'" y="'+(Y(last.v)-10)+'" text-anchor="'+(pts.length>1?'end':'middle')+'">'+last.v+' '+unit+'</text>';
   const ch=pts.length>1?Math.round((last.v-pts[0].v)*10)/10:null;
   return '<svg class="chart" viewBox="0 0 '+W0+' '+H+'" role="img" aria-label="Evolução em '+unit+'">'+g+'</svg>'+(ch!==null?'<p class="hint" style="margin:6px 0 0">Desde o primeiro registro: <b>'+(ch>0?'+':'')+ch+' '+unit+'</b></p>':'')}
+
+function kcalChart(data){const W0=340,H=180,pl=34,pb=24,max=Math.max(100,...data.map(d=>d.v));const top=Math.ceil(max/100)*100;const bw=(W0-pl)/data.length;
+  let g='<defs><linearGradient id="kg1" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff5d73"/><stop offset="1" stop-color="#ffb347"/></linearGradient></defs>';
+  for(let t=0;t<=4;t++){const v=top*t/4,y=H-pb-(H-pb-14)*t/4;g+='<line x1="'+pl+'" x2="'+W0+'" y1="'+y+'" y2="'+y+'" stroke="var(--line)"/><text x="'+(pl-6)+'" y="'+(y+4)+'" text-anchor="end">'+(v>=1000?(v/1000).toFixed(v%1000?1:0)+'k':Math.round(v))+'</text>'}
+  data.forEach((d,i)=>{const x=pl+i*bw+bw*.18,w=bw*.64,h=(H-pb-14)*d.v/top,y0=H-pb;
+    if(d.v)g+='<rect x="'+x+'" y="'+(y0-h)+'" width="'+w+'" height="'+h+'" rx="6" fill="url(#kg1)"'+(i===data.length-1?'':' opacity=".75"')+'><title>Semana de '+d.l+': '+d.v+' kcal</title></rect><text class="lb" x="'+(x+w/2)+'" y="'+(y0-h-6)+'" text-anchor="middle">'+d.v+'</text>';
+    g+='<text x="'+(x+w/2)+'" y="'+(H-6)+'" text-anchor="middle">'+d.l+'</text>'});
+  return '<svg class="chart" viewBox="0 0 '+W0+' '+H+'" role="img" aria-label="Calorias gastas por semana">'+g+'</svg>'}
+function renderEat(){const t=today(),m=monday(new Date());const start=new Date(m);start.setDate(m.getDate()-28);
+  let good=0,bad=0,marked=0,cells='';['S','T','Q','Q','S','S','D'].forEach(l=>cells+='<div class="h">'+l+'</div>');
+  for(let i=0;i<35;i++){const d=new Date(start);d.setDate(start.getDate()+i);const k=key(d),v=fget(k).v,fut=k>t;
+    if(!fut&&v){marked++;if(v==='bem')good++;else bad++}
+    cells+='<div class="c'+(fut?' f':v==='bem'?' g':v==='besteira'?' b':'')+(k===t?' t':'')+'" title="'+fmtD(k)+(v==='bem'?': comeu bem':v==='besteira'?': comeu besteira':'')+'">'+(v&&!fut?faceHtml(v):'')+(!v&&!fut?'<em>'+d.getDate()+'</em>':'')+'</div>'}
+  const pct=marked?Math.round(good/marked*100):0,r=40,c=2*Math.PI*r;
+  let run=0;for(const d=new Date();;d.setDate(d.getDate()-1)){const v=fget(key(d)).v;if(v==='bem')run++;else if(key(d)===t&&!v)continue;else break;if(run>999)break}
+  $('eat').innerHTML='<div class="eat-top"><div class="eat-ring"><svg viewBox="0 0 96 96"><circle cx="48" cy="48" r="'+r+'" fill="none" stroke="var(--tint)" stroke-width="10"/><circle cx="48" cy="48" r="'+r+'" fill="none" stroke="#2ecc8f" stroke-width="10" stroke-linecap="round" stroke-dasharray="'+c.toFixed(1)+'" stroke-dashoffset="'+(c*(1-pct/100)).toFixed(1)+'" style="transition:stroke-dashoffset .8s"/></svg><span><div>'+pct+'%<small>comendo bem</small></div></span></div>'+
+    '<div class="eat-cnt"><div>'+faceHtml('bem')+'<b>'+good+'</b><span class="bar"><i style="width:'+(marked?good/marked*100:0)+'%;background:#2ecc8f"></i></span></div><div>'+faceHtml('besteira')+'<b>'+bad+'</b><span class="bar"><i style="width:'+(marked?bad/marked*100:0)+'%;background:#ff5d5d"></i></span></div></div></div>'+
+    '<div class="eat-grid">'+cells+'</div><p class="eat-msg">'+(marked?(run>=2?'Você está há <b>'+run+' dias</b> seguidos comendo bem. Continua assim!':pct>=70?'Ótimo equilíbrio! A maioria dos seus dias foi de comida boa.':'Marque "comi bem" ou "comi besteira" na aba Comida todo dia para acompanhar.'):'Marque "comi bem" ou "comi besteira" na aba Comida e o quadro se enche de carinhas.')+'</p>'}
 let loadKey=null,measKey='peso';
 function renderDash(){
   const m=monday(new Date()),pm=new Date(m);pm.setDate(m.getDate()-7);const a=weekStats(m),b=weekStats(pm),st=streakNow();
@@ -1067,6 +1106,9 @@ function renderDash(){
   $('kpis').innerHTML=K('Treinos',a.tr,delta(a.tr,b.tr),'var(--B)')+K('Outras atividades',a.ot,delta(a.ot,b.ot),'var(--O)')+K('Minutos ativos',a.min,delta(a.min,b.min),'var(--C)')+K('Kcal gastas',a.kcal,delta(a.kcal,b.kcal),'var(--A)')+K('Dias comendo bem',a.good,delta(a.good,b.good),'#2ecc8f')+K('Ofensiva',st+' <span style="font-size:15px">dias</span>','<em>recorde: '+bestStreak()+'</em>','var(--fire)');
   const wk=[];for(let i=7;i>=0;i--){const x=new Date(m);x.setDate(m.getDate()-7*i);const s2=weekStats(x);wk.push({l:fmtD(key(x)),a:s2.tr,b:s2.ot})}
   $('cWeeks').innerHTML=barChart(wk,'var(--B)');
+  const kc=[];for(let i=7;i>=0;i--){const x=new Date(m);x.setDate(m.getDate()-7*i);kc.push({l:fmtD(key(x)),v:weekStats(x).kcal})}
+  const tot=kc.reduce((a,b)=>a+b.v,0);$('kcalHint').textContent=tot?'por semana · '+tot+' kcal nas últimas 8 semanas · média de '+Math.round(tot/8)+' por semana':'anote as kcal do relógio no fim do treino e o gráfico aparece aqui';
+  $('cKcal').innerHTML=kcalChart(kc);renderEat();
   const opts=[];L.forEach(l=>W[l].ex.forEach((e,i)=>{if((S.loads||{})[l+i])opts.push([l+i,l+' · '+e.n])}));
   const sel=$('loadSel');if(!opts.length){sel.classList.add('hide');$('cLoad').innerHTML='<p class="empty">Anote a carga nos exercícios durante o treino (campo "Carga") e a evolução aparece aqui.</p>'}
   else{sel.classList.remove('hide');if(!loadKey||!opts.some(o=>o[0]===loadKey))loadKey=opts[0][0];sel.innerHTML='';opts.forEach(o=>{const op=document.createElement('option');op.value=o[0];op.textContent=o[1];sel.append(op)});sel.value=loadKey;
