@@ -1,11 +1,11 @@
-# treino.bia 🏋️‍♀️
+# treino.stein 🏋️‍♀️
 
 Meu caderno de treino e alimentação, feito para usar no celular durante a academia. Substitui o PDF do meu plano de treino por um site interativo.
 
 ## O que tem
 
 - **Hoje**: a semana atual do plano, as séries da semana, o próximo treino sugerido (A → B → C → D), o cardio do dia e o resumo da alimentação.
-- **Treinos A, B, C e D**: cada exercício com o desenho, as observações e as séries. Dá para marcar cada série e cada exercício feito.
+- **Treinos A, B, C e D**: cada exercício com o desenho, as observações e as séries. Dá para marcar cada série, cada exercício feito ou o que pulou no dia.
   - **A**: Perna (quadríceps, adutores e glúteo)
   - **B**: Superiores (peito, ombro e tríceps)
   - **C**: Posterior (posterior de coxa e glúteo)
