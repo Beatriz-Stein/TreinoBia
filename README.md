@@ -1,0 +1,23 @@
+# treino.bia 🏋️‍♀️
+
+Meu caderno de treino e alimentação, feito para usar no celular durante a academia. Substitui o PDF do meu plano de treino por um site interativo.
+
+## O que tem
+
+- **Hoje**: a semana atual do plano, as séries da semana, o próximo treino sugerido (A → B → C → D), o cardio do dia e o resumo da alimentação.
+- **Treinos A, B, C e D**: cada exercício com o desenho, as observações e as séries. Dá para marcar cada série e cada exercício feito.
+  - **A**: Perna (quadríceps, adutores e glúteo)
+  - **B**: Superiores (peito, ombro e tríceps)
+  - **C**: Posterior (posterior de coxa e glúteo)
+  - **D**: Costas (costas, bíceps e lombar)
+- **Cronômetro** do treino e **timer de descanso** (1 min, 1:30 ou 2 min) com aviso sonoro.
+- **Cardio** antes e depois: bike, esteira, transport, simulador de remo, air bike, escada e elíptico.
+- **Alimentação**: café da manhã, almoço, lanche e jantar do meu cardápio, com opções para escolher, e um contador de copos de água.
+- **Calendário**: os treinos feitos em cada dia, com tempo e alimentação.
+- **Plano**: progressão das semanas (2×18 → 3×18 → 4×8 → 4×8–14) e semana de deload.
+
+## Tecnologia
+
+Uma página só, em HTML, CSS e JavaScript puro, sem dependências. O histórico fica salvo no próprio navegador.
+
+> “A disciplina é a ponte entre metas e realizações.”
