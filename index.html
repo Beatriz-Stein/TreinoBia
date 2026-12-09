@@ -194,7 +194,17 @@ h1,h2,h3{font-family:MuseoModerno,"DM Sans",sans-serif;line-height:1.1;margin:0}
 .cardio div{flex:1}
 .cardio b{display:block}
 .cardio small{color:var(--soft)}
-.cardio{flex-wrap:wrap}.cardio>.cq{flex-basis:100%;margin-top:0}.cq{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}.cq>span{font-size:14px;font-weight:700}
+.cardio{flex-wrap:wrap}
+.cardio b{display:flex;align-items:center;gap:8px}
+.cic{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;flex:none;color:#fff}
+.cic svg{width:18px;height:18px}
+.cardio.mob .cic{background:var(--C)}.cardio.car .cic{background:var(--A)}
+.cardio .mins{display:inline-flex;align-items:center;gap:6px;margin:10px 0 0}
+.cardio .mins input{width:70px;flex:none;min-height:40px;text-align:center;font-family:MuseoModerno;font-weight:700;font-size:18px}
+.cardio .mins span{font-weight:700;color:var(--soft)}
+.mstep{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:18px;transition:transform .15s}.mstep:hover{transform:scale(1.08)}
+.cq #mobW,.cq .cdet{flex-basis:100%}
+.cdet{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:10px 0 0}.cdet select{min-height:40px}.cdet .mins{margin:0}.cardio>.cq{flex-basis:100%;margin-top:0}.cq{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}.cq>span{font-size:14px;font-weight:700}
 .seg2{display:inline-flex;background:var(--tint);border-radius:999px;padding:3px;gap:3px}
 .seg2 button{min-height:36px;padding:0 16px;border-radius:999px;font-size:14px;font-weight:700;transition:background .2s,color .2s}
 .seg2 button[aria-pressed=true][data-v="1"]{background:var(--C);color:#fff}.seg2 button[aria-pressed=true][data-v="0"]{background:#ff5d5d;color:#fff}
@@ -274,14 +284,13 @@ h1,h2,h3{font-family:MuseoModerno,"DM Sans",sans-serif;line-height:1.1;margin:0}
   <div class="wrap">
     <div class="deload hide" id="deload"></div>
     <div class="circ hide" id="circ"><b>Como fazer:</b> comece pela mobilidade. Depois faça a sequência do abdominal supra até a prancha, uma depois da outra, e repita 3 a 4 vezes. Feche com a bike.</div>
-    <div class="cardio"><div><b>Antes: alongamento + cardio</b><small>sugestão: 10 min</small>
-      <div class="cq"><span>Fez cardio?</span><div class="seg2" role="group" aria-label="Fez cardio antes?"><button data-cd="pre" data-v="1">Sim</button><button data-cd="pre" data-v="0">Não</button></div>
-      <label class="mins hide" id="preW">por <input type="number" id="preMin" min="0" max="300" inputmode="numeric" aria-label="Minutos de cardio antes"> min</label></div></div></div>
+    <div class="cardio mob"><div><b><span class="cic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4" r="2"/><path d="M12 6v6M12 12l-5 4M12 12l5 4M4 9h16"/></svg></span>Mobilidade</b><small>alongamento e mobilidade antes de começar · sugestão: 10 min</small>
+      <div class="cq"><span>Fez mobilidade?</span><div class="seg2" role="group" aria-label="Fez mobilidade?"><button data-cd="mob" data-v="1">Sim</button><button data-cd="mob" data-v="0">Não</button></div>
+      <label class="mins hide" id="mobW"><button type="button" class="mstep" data-ms="mob" data-d="-5" aria-label="Menos 5 minutos">−</button><input type="number" id="mobMin" min="0" max="300" inputmode="numeric" aria-label="Minutos de mobilidade"><span>min</span><button type="button" class="mstep" data-ms="mob" data-d="5" aria-label="Mais 5 minutos">+</button></label></div></div></div>
     <div id="exList"></div>
-    <div class="cardio"><div><b>Depois: 30 a 40 min de cardio</b><small>um tipo diferente a cada dia</small>
-      <select id="ctype" aria-label="Tipo de cardio"></select></div>
-      <div class="cq"><span>Fez cardio?</span><div class="seg2" role="group" aria-label="Fez cardio depois?"><button data-cd="pos" data-v="1">Sim</button><button data-cd="pos" data-v="0">Não</button></div>
-      <label class="mins hide" id="posW">por <input type="number" id="posMin" min="0" max="300" inputmode="numeric" aria-label="Minutos de cardio depois"> min</label></div></div></div>
+    <div class="cardio car"><div><b><span class="cic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 8.6a5 5 0 0 0-8.8-3.2 5 5 0 0 0-8.8 3.2c0 5.4 8.8 11 8.8 11s8.8-5.6 8.8-11z"/><path d="M3 12h4l2-3 3 6 2-3h7"/></svg></span>Cardio</b><small>30 a 40 min depois do treino · um tipo diferente a cada dia</small>
+      <div class="cq"><span>Fez cardio?</span><div class="seg2" role="group" aria-label="Fez cardio?"><button data-cd="pos" data-v="1">Sim</button><button data-cd="pos" data-v="0">Não</button></div>
+      <div class="cdet hide" id="posW"><select id="ctype" aria-label="Tipo de cardio"></select><label class="mins"><button type="button" class="mstep" data-ms="pos" data-d="-5" aria-label="Menos 5 minutos">−</button><input type="number" id="posMin" min="0" max="300" inputmode="numeric" aria-label="Minutos de cardio"><span>min</span><button type="button" class="mstep" data-ms="pos" data-d="5" aria-label="Mais 5 minutos">+</button></label></div></div></div></div>
     <div class="kcal"><label for="kcal"><b>Kcal gastas</b><small>se estiver com relógio, anote aqui (opcional)</small></label><div class="kin"><input type="number" id="kcal" min="0" max="9999" inputmode="numeric" placeholder="0"><span>kcal</span></div></div>
     <button class="finish" id="finish">Finalizar treino</button>
     <p style="text-align:center;color:var(--soft);font-size:14px;margin:0 0 20px">Intervalo entre séries: 1 a 2 min.</p>
@@ -391,11 +400,11 @@ h1,h2,h3{font-family:MuseoModerno,"DM Sans",sans-serif;line-height:1.1;margin:0}
 </style>
 <main id="food" class="view wrap hide">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="rg" x1="0" x2="1"><stop offset="0" stop-color="#0fae9e"/><stop offset=".5" stop-color="#3b82f6"/><stop offset="1" stop-color="#7c5cff"/></linearGradient></defs></svg>
-  <div class="fhead"><h2>Alimentação</h2><div class="ring" id="fring"></div></div>
-  <div class="ftabs" role="tablist"><button role="tab" id="ftDay" aria-selected="true">Cardápio do dia</button><button role="tab" id="ftShop" aria-selected="false">Lista de compras</button></div>
+  <div class="fhead"><h2>Alimentação</h2><div class="ring hide" id="fring"></div></div>
+  <div class="ftabs" role="tablist"><button role="tab" id="ftDay" aria-selected="true">Meu dia</button><button role="tab" id="ftShop" aria-selected="false">Lista de compras</button></div>
   <div id="fDayBox">
   <div class="fdate"><button class="back" id="fprev" aria-label="Dia anterior">‹</button><b id="fday"></b><button class="back" id="fnext" aria-label="Próximo dia">›</button></div>
-  <div class="meals" id="meals"></div>
+  <div class="meals hide" id="meals"></div>
   <section class="verdict">
     <h3>Como foi a alimentação do dia?</h3>
     <div class="vbtns">
@@ -406,11 +415,11 @@ h1,h2,h3{font-family:MuseoModerno,"DM Sans",sans-serif;line-height:1.1;margin:0}
     <textarea id="obs" rows="3" maxlength="600" placeholder="Ex.: troquei o jantar, comi um doce no aniversário, bebi pouca água…"></textarea>
     <small class="saved" id="saved" aria-live="polite"></small>
   </section>
-  <section class="water">
+  <section class="water hide">
     <div class="wtop"><div><b>Água</b><small id="wtxt"></small></div><div class="goal"><button id="gm" aria-label="Diminuir meta de copos">−</button><button id="gp" aria-label="Aumentar meta de copos">+</button></div></div>
     <div class="cups" id="cups"></div>
   </section>
-  <p class="fnote">Cardápio do seu plano. Qualquer ajuste de quantidade, combine com sua nutricionista.</p>
+
   </div>
   <div id="fShopBox" class="hide">
     <div class="shead"><div><b id="shopCount"></b><small>da semana</small></div><button class="cbtn" id="shopReset">Nova semana</button></div>
@@ -559,7 +568,7 @@ h1,h2,h3{font-family:MuseoModerno,"DM Sans",sans-serif;line-height:1.1;margin:0}
   <div class="calhead"><h2 id="calT"></h2><div><button class="back" id="pm" aria-label="Mês anterior">‹</button><button class="back" id="nm" aria-label="Próximo mês">›</button></div></div>
   <div class="grid7" id="dows"></div>
   <div class="grid7" id="days" style="margin-top:6px"></div>
-  <div class="legend"><span id="lgGood"></span><span id="lgBad"></span><span><i style="background:var(--C);border-radius:50%"></i>Refeições marcadas</span><span><i style="background:var(--A)"></i>A · Perna</span><span><i style="background:var(--B)"></i>B · Superiores</span><span><i style="background:var(--C)"></i>C · Posterior</span><span><i style="background:var(--D)"></i>D · Costas</span><span><i style="background:var(--E)"></i>E · Core</span><span><i style="background:var(--O)"></i>+ · Outra atividade</span><span><span class="lsq"></span>Dia perfeito (treinou e comeu bem)</span><span><span class="lic" id="lgFire"></span>Dia de ofensiva</span><span><span class="lic" id="lgSnow"></span>Pausa (não treinou)</span></div>
+  <div class="legend"><span id="lgGood"></span><span id="lgBad"></span><span><i style="background:var(--A)"></i>A · Perna</span><span><i style="background:var(--B)"></i>B · Superiores</span><span><i style="background:var(--C)"></i>C · Posterior</span><span><i style="background:var(--D)"></i>D · Costas</span><span><i style="background:var(--E)"></i>E · Core</span><span><i style="background:var(--O)"></i>+ · Outra atividade</span><span><span class="lsq"></span>Dia perfeito (treinou e comeu bem)</span><span><span class="lic" id="lgFire"></span>Dia de ofensiva</span><span><span class="lic" id="lgSnow"></span>Pausa (não treinou)</span></div>
   <div class="detail" id="detail"></div>
 </main>
 
@@ -730,7 +739,7 @@ function readLS(k){try{const v=JSON.parse(localStorage.getItem(k)||'null');retur
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 let dbRef=null,saveT=null,saving=false,again=false;
 function clean(o){const out={ov:{},start:typeof o.start==='string'?o.start:null,days:{},food:{},waterGoal:Math.min(16,Math.max(1,+o.waterGoal||8))};for(const k in (o.ov||{})){if(!/^[A-E]\d{1,2}$/.test(k))continue;const v=o.ov[k]||{};const st=Math.round(+v.s);if(st>=1&&st<=8)out.ov[k]={s:st,r:String(v.r||'').replace(/[<>&"']/g,'').slice(0,12)||'10'}}
-  for(const k in (o.food||{})){if(!/^\d{4}-\d\d-\d\d$/.test(k))continue;const f=o.food[k]||{};out.food[k]={m:(Array.isArray(f.m)?f.m:[]).filter(x=>['cafe','almoco','lanche','jantar'].includes(x)),p:f.p==='prot'?'prot':'ovo',j:f.j==='whey'?'whey':'almoco',l:f.l==='iogurte'?'iogurte':'fruta',w:Math.min(16,Math.max(0,+f.w||0)),v:['bem','besteira'].includes(f.v)?f.v:'',obs:typeof f.obs==='string'?f.obs.slice(0,600):''}}for(const k in (o.days||{})){if(!/^\d{4}-\d\d-\d\d$/.test(k))continue;const arr=(o.days[k]||[]).filter(e=>e&&(ALL.includes(e.w)||e.w==='O')).map(e=>e.w==='O'?({w:'O',act:ACTS.some(a=>a.id===e.act)?e.act:'outra',txt:typeof e.txt==='string'?e.txt.replace(/[<>]/g,'').slice(0,30):'',secs:Math.min(36000,Math.max(0,+e.secs||0)),kcal:Math.min(9999,Math.max(0,Math.round(+e.kcal||0)))}):({w:e.w,secs:+e.secs||0,done:+e.done||0,total:+e.total||0,cardio:CARDIO.includes(e.cardio)?e.cardio:'',pre:!!e.pre,pos:!!e.pos,cmin:Math.min(600,Math.max(0,+e.cmin||0)),cdid:!!e.cdid,cno:!!e.cno,kcal:Math.min(9999,Math.max(0,Math.round(+e.kcal||0))),skip:Math.min(30,Math.max(0,Math.round(+e.skip||0)))}));if(arr.length)out.days[k]=arr}
+  for(const k in (o.food||{})){if(!/^\d{4}-\d\d-\d\d$/.test(k))continue;const f=o.food[k]||{};out.food[k]={m:(Array.isArray(f.m)?f.m:[]).filter(x=>['cafe','almoco','lanche','jantar'].includes(x)),p:f.p==='prot'?'prot':'ovo',j:f.j==='whey'?'whey':'almoco',l:f.l==='iogurte'?'iogurte':'fruta',w:Math.min(16,Math.max(0,+f.w||0)),v:['bem','besteira'].includes(f.v)?f.v:'',obs:typeof f.obs==='string'?f.obs.slice(0,600):''}}for(const k in (o.days||{})){if(!/^\d{4}-\d\d-\d\d$/.test(k))continue;const arr=(o.days[k]||[]).filter(e=>e&&(ALL.includes(e.w)||e.w==='O')).map(e=>e.w==='O'?({w:'O',act:ACTS.some(a=>a.id===e.act)?e.act:'outra',txt:typeof e.txt==='string'?e.txt.replace(/[<>]/g,'').slice(0,30):'',secs:Math.min(36000,Math.max(0,+e.secs||0)),kcal:Math.min(9999,Math.max(0,Math.round(+e.kcal||0)))}):({w:e.w,secs:+e.secs||0,done:+e.done||0,total:+e.total||0,cardio:CARDIO.includes(e.cardio)?e.cardio:'',pre:!!e.pre,pos:!!e.pos,cmin:Math.min(600,Math.max(0,+e.cmin||0)),cdid:!!e.cdid,cno:!!e.cno,mob:!!e.mob,mmin:Math.min(600,Math.max(0,+e.mmin||0)),mno:!!e.mno,kcal:Math.min(9999,Math.max(0,Math.round(+e.kcal||0))),skip:Math.min(30,Math.max(0,Math.round(+e.skip||0)))}));if(arr.length)out.days[k]=arr}
   out.loads={};for(const k in (o.loads||{})){if(!/^[A-D]\d{1,2}$/.test(k)||!Array.isArray(o.loads[k]))continue;const a=o.loads[k].filter(x=>x&&/^\d{4}-\d\d-\d\d$/.test(x.d)&&isFinite(+x.kg)).map(x=>({d:x.d,kg:Math.min(500,Math.max(0,+x.kg))})).slice(-60);if(a.length)out.loads[k]=a}
   out.meas=(Array.isArray(o.meas)?o.meas:[]).filter(m=>m&&/^\d{4}-\d\d-\d\d$/.test(m.d)).map(m=>{const r={d:m.d};MEAS.forEach(f=>{const v=+m[f.k];if(v>0&&v<500)r[f.k]=Math.round(v*10)/10});return r}).slice(-120);
   const sh=o.shop||{};out.shop={wk:/^\d{4}-\d\d-\d\d$/.test(sh.wk)?sh.wk:'',v:sh.v===2?2:1,secs:(Array.isArray(sh.secs)?sh.secs:[]).filter(x=>typeof x==='string'&&x.trim()).map(x=>x.replace(/[<>]/g,'').trim().slice(0,20)).slice(0,12),items:(Array.isArray(sh.items)?sh.items:[]).filter(i=>i&&typeof i.t==='string').map(i=>({t:i.t.replace(/[<>]/g,'').slice(0,40),on:!!i.on,c:!!i.c,s:typeof i.s==='string'?i.s.replace(/[<>]/g,'').slice(0,20):''})).slice(0,150)};if(!sh.items)out.shop=null;
@@ -798,7 +807,8 @@ function renderHome(){
 let cur=null;
 function openW(l){
   if(ses&&ses.w!==l&&!confirmSwitch(l))return;
-  if(!ses||ses.w!==l)ses={w:l,done:[],sets:{},acc:0,t0:null,preDid:null,preMin:10,posDid:null,posMin:35,kcal:'',cardio:l==='E'?'Bike':cardioOfDay()};
+  if(!ses||ses.w!==l)ses={w:l,done:[],sets:{},acc:0,t0:null,mobDid:null,mobMin:10,preDid:null,preMin:10,posDid:null,posMin:35,kcal:'',cardio:l==='E'?'Bike':cardioOfDay()};
+  if(ses.mobMin==null){ses.mobMin=10;ses.mobDid=null}
   if(ses.preMin==null){ses.preMin=10;ses.posMin=35;ses.preDid=ses.pre?true:null;ses.posDid=ses.pos?true:null;ses.kcal=''}
   saveSes();cur=l;renderWork();go('work');
 }
@@ -852,8 +862,8 @@ function paintWork(){
   w.ex.forEach((e,i)=>{const on=ses.done.includes(i),sk=ses.skip.includes(i),el=$('ex'+i);if(!el)return;el.classList.toggle('done',on);el.classList.toggle('skipped',sk);el.querySelector('.xbox').setAttribute('aria-pressed',on);el.querySelector('.skipb').setAttribute('aria-pressed',sk);el.querySelector('.skipb').textContent=sk?'Pulado':'Pulei';
     el.querySelectorAll('.dot').forEach(d=>d.classList.toggle('on',(ses.sets[i]||[]).includes(+d.dataset.s)))});
   document.querySelectorAll('[data-cd]').forEach(b=>{const d=ses[b.dataset.cd+'Did'];b.setAttribute('aria-pressed',String(d!==null&&String(+d)===b.dataset.v))});
-  $('preW').classList.toggle('hide',ses.preDid!==true);$('posW').classList.toggle('hide',ses.posDid!==true);
-  if(document.activeElement!==$('preMin'))$('preMin').value=ses.preMin;if(document.activeElement!==$('posMin'))$('posMin').value=ses.posMin;
+  $('mobW').classList.toggle('hide',ses.mobDid!==true);$('posW').classList.toggle('hide',ses.posDid!==true);
+  if(document.activeElement!==$('mobMin'))$('mobMin').value=ses.mobMin;if(document.activeElement!==$('posMin'))$('posMin').value=ses.posMin;
   if(document.activeElement!==$('kcal'))$('kcal').value=ses.kcal;
   const n=ses.done.length,ns=ses.skip.length;$('wcount').textContent=n+'/'+w.ex.length+(ns?' · '+ns+' pulado'+(ns>1?'s':''):'');$('progI').style.width=((n+ns)/w.ex.length*100)+'%';
   $('play').textContent=ses.t0?'Pausar':(ses.acc>0?'Continuar':'Iniciar');wake(!!ses.t0);tick();
@@ -865,9 +875,10 @@ function toggleEx(i){const k=ses.done.indexOf(i);if(k<0){ses.done.push(i);ses.sk
 function toggleSet(i,s){const a=ses.sets[i]=ses.sets[i]||[];const k=a.indexOf(s);if(k<0){a.push(s);startClock();blip(520);
     const tot=$('ex'+i).querySelectorAll('.dot').length;if(a.length>=tot&&!ses.done.includes(i)){toggleEx(i);return}else rest(90)}
   else a.splice(k,1);saveSes();paintWork()}
-document.querySelectorAll('[data-cd]').forEach(b=>b.onclick=()=>{const k=b.dataset.cd+'Did',v=b.dataset.v==='1';ses[k]=ses[k]===v?null:v;if(v&&b.dataset.cd==='pre')startClock();blip(v?600:300);saveSes();paintWork()});
+document.querySelectorAll('[data-cd]').forEach(b=>b.onclick=()=>{const k=b.dataset.cd+'Did',v=b.dataset.v==='1';ses[k]=ses[k]===v?null:v;if(v&&b.dataset.cd==='mob')startClock();blip(v?600:300);saveSes();paintWork()});
 const num=(v,mx)=>Math.min(mx,Math.max(0,Math.round(+v||0)));
-$('preMin').oninput=e=>{ses.preMin=num(e.target.value,300);saveSes()};$('posMin').oninput=e=>{ses.posMin=num(e.target.value,300);saveSes()};
+$('mobMin').oninput=e=>{ses.mobMin=num(e.target.value,300);saveSes()};
+document.querySelectorAll('[data-ms]').forEach(b=>b.onclick=e=>{e.preventDefault();const k=b.dataset.ms+'Min';ses[k]=Math.max(0,Math.min(300,(+ses[k]||0)+(+b.dataset.d)));$(k).value=ses[k];saveSes();blip(520)});$('posMin').oninput=e=>{ses.posMin=num(e.target.value,300);saveSes()};
 $('kcal').oninput=e=>{ses.kcal=e.target.value===''?'':num(e.target.value,9999);saveSes()};
 $('ctype').onchange=e=>{ses.cardio=e.target.value;saveSes()};
 $('play').onclick=()=>{if(ses.t0){ses.acc+=(Date.now()-ses.t0)/1000;ses.t0=null}else ses.t0=Date.now();saveSes();paintWork()};
@@ -875,8 +886,8 @@ $('back').onclick=()=>{wake(false);go('home')};
 $('finish').onclick=()=>{
   if(!ses)return;const secs=Math.round(elapsed());
   if(!ses.done.length&&!(ses.skip||[]).length&&secs<60){toast('Marque pelo menos um exercício (feito ou pulado) antes de finalizar.');return}
-  const cdid=!!(ses.preDid||ses.posDid),cmin=(ses.preDid?ses.preMin:0)+(ses.posDid?ses.posMin:0);
-  const k=today();(S.days[k]=S.days[k]||[]).push({w:ses.w,secs,done:ses.done.length,total:W[ses.w].ex.length,cardio:cdid?ses.cardio:'',pre:!!ses.preDid,pos:!!ses.posDid,cdid,cmin,cno:ses.preDid===false&&ses.posDid===false,kcal:num(ses.kcal,9999),skip:(ses.skip||[]).length});
+  const cdid=!!ses.posDid,cmin=ses.posDid?ses.posMin:0;
+  const k=today();(S.days[k]=S.days[k]||[]).push({w:ses.w,secs,done:ses.done.length,total:W[ses.w].ex.length,cardio:cdid?ses.cardio:'',pre:!!ses.preDid,pos:!!ses.posDid,mob:!!ses.mobDid,mmin:ses.mobDid?(+ses.mobMin||0):0,mno:ses.mobDid===false,cdid,cmin,cno:ses.posDid===false,kcal:num(ses.kcal,9999),skip:(ses.skip||[]).length});
   S.loads=S.loads||{};for(const i in (ses.load||{})){const kk=ses.w+i,arr=S.loads[kk]=(S.loads[kk]||[]).filter(x=>x.d!==k);arr.push({d:k,kg:ses.load[i]});if(arr.length>60)arr.splice(0,arr.length-60)}
   save();const l=ses.w;ses=null;saveSes();stopRest();wake(false);plank.end=0;checkBadges();
   const kc=S.days[k][S.days[k].length-1].kcal;toast('Treino '+l+' salvo: '+fmtDur(secs)+(kc?' · '+kc+' kcal':'')+'. Mandou bem!');confetti();go('cal');selDay=k;renderCal();
@@ -993,7 +1004,7 @@ function renderCal(){
   es.forEach((e,i)=>{const r=document.createElement('div');r.className='entry';
     if(e.w==='O'){r.innerHTML='<span class="lt" style="background:var(--O)">+</span><div><b></b><small></small></div><button class="del">apagar</button>';r.querySelector('b').textContent=actName(e);r.querySelector('small').textContent=fmtDur(e.secs)+(e.kcal?' · '+e.kcal+' kcal':'')+' · outra atividade'}else{
     r.innerHTML='<span class="lt" style="background:var(--'+e.w+')">'+e.w+'</span><div><b>Treino '+e.w+' · '+W[e.w].name+'</b><small></small></div><button class="del">apagar</button>';
-    r.querySelector('small').textContent=fmtDur(e.secs)+' · '+e.done+' de '+e.total+' exercícios'+(e.skip?' · '+e.skip+' pulado'+(e.skip>1?'s':''):'')+(e.cdid?' · cardio '+e.cmin+' min'+(e.cardio?' ('+e.cardio+')':''):e.cno?' · sem cardio':(e.cardio?' · cardio: '+e.cardio:''))+(e.kcal?' · '+e.kcal+' kcal':'')}
+    r.querySelector('small').textContent=fmtDur(e.secs)+' · '+e.done+' de '+e.total+' exercícios'+(e.skip?' · '+e.skip+' pulado'+(e.skip>1?'s':''):'')+(e.mob?' · mobilidade '+e.mmin+' min':e.mno?' · sem mobilidade':'')+(e.cdid?' · cardio '+e.cmin+' min'+(e.cardio?' ('+e.cardio+')':''):e.cno?' · sem cardio':(e.cardio?' · cardio: '+e.cardio:''))+(e.kcal?' · '+e.kcal+' kcal':'')}
     r.querySelector('.del').onclick=function(){if(this.dataset.c){es.splice(i,1);if(!es.length)delete S.days[selDay];save();renderCal()}else{this.dataset.c=1;this.textContent='confirmar?'}};
     det.append(r)});
 }
