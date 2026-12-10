@@ -23,7 +23,7 @@ Meu caderno de treino e alimentação, feito para usar no celular durante a acad
 
 Uma página só, em HTML, CSS e JavaScript puro, sem dependências. O histórico fica salvo no próprio navegador.
 
-> “A disciplina é a ponte entre metas e realizações.”
+> Frases de motivação novas a cada dia (toque na frase para trocar).
 
 ## Novidades
 - **Meta de peso** (padrão 70 kg) com barra de progresso no Plano e no Resumo
@@ -35,3 +35,6 @@ Uma página só, em HTML, CSS e JavaScript puro, sem dependências. O histórico
 - **Lista de compras por seção** (Comida, Limpeza, Outros e seções suas), escolhendo onde cada item entra
 - **Progresso salvo no aparelho** com cópia de segurança e backup para baixar/restaurar (aba Plano)
 - **Timer da prancha** (1, 2 ou 3 min) e tela sempre acesa durante o treino
+- **Ofensiva** saiu da tela Hoje e agora fica no fim do **Resumo**
+- **Apagar tudo**: em Plano → "Data de início, backup e apagar tudo", com confirmação de dois toques
+- **20 frases de motivação** que mudam a cada dia

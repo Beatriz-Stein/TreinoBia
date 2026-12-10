@@ -52,7 +52,7 @@ h1,h2,h3{font-family:MuseoModerno,"DM Sans",sans-serif;line-height:1.1;margin:0}
 </style>
 <header class="top"><div class="wrap">
   <div class="logo">treino<span>.stein</span></div>
-  <div class="hr"><nav class="nav" aria-label="Seções"><button data-go="home" aria-current="true">Hoje</button><button data-go="food">Comida</button><button data-go="dash">Resumo</button><button data-go="cal">Calendário</button><button data-go="plan">Plano</button></nav><button class="flame" id="flameTop" aria-label="Ofensiva"></button></div>
+  <div class="hr"><nav class="nav" aria-label="Seções"><button data-go="home" aria-current="true">Hoje</button><button data-go="food">Comida</button><button data-go="dash">Resumo</button><button data-go="cal">Calendário</button><button data-go="plan">Plano</button></nav><button class="flame hide" id="flameTop" aria-label="Ofensiva"></button></div>
 </div></header>
 
 <!-- HOJE -->
@@ -160,13 +160,13 @@ h1,h2,h3{font-family:MuseoModerno,"DM Sans",sans-serif;line-height:1.1;margin:0}
     <p class="lead">Seu treino e sua alimentação num lugar só. Marca o que fez, cronometra e acompanha tudo no calendário.</p>
     <div class="status" id="status"></div>
   </section>
-  <section class="streak rv" id="streak"></section>
+  
   <section class="next" id="next"></section>
   <div class="sec-t"><h3>Seus treinos</h3><span>toque para abrir</span></div>
   <div class="wgrid rv" id="wgrid"></div>
   <div class="sec-t"><h3>Este mês</h3><span id="monthName"></span></div>
   <div class="stats rv" id="stats"></div>
-  <p class="quote">“A disciplina é a ponte entre metas e realizações.”</p>
+  <p class="quote" id="quote" title="Toque para ver outra frase" style="cursor:pointer"></p>
 </main>
 
 <!-- TREINO -->
@@ -516,6 +516,7 @@ h1,h2,h3{font-family:MuseoModerno,"DM Sans",sans-serif;line-height:1.1;margin:0}
   <section class="card"><h3>Comendo bem</h3><div class="eat" id="eat"></div></section>
   <section class="card"><h3>Carga</h3><select class="csel" id="loadSel" aria-label="Exercício"></select><div id="cLoad"></div></section>
   <section class="card"><div class="ch"><h3>Conquistas</h3><span class="hint" id="bdCount" style="margin:0"></span></div><div class="badges" id="badges"></div><button class="more" id="bdMore">Ver todas</button></section>
+  <section class="streak" id="streak" style="margin:16px 0 0"></section>
 </main>
 
 <!-- CALENDÁRIO -->
@@ -630,6 +631,9 @@ h1,h2,h3{font-family:MuseoModerno,"DM Sans",sans-serif;line-height:1.1;margin:0}
 .rules{display:grid;gap:10px;margin:18px 0 30px;padding:0;list-style:none}
 .rules li{background:var(--tint);border-radius:16px;padding:12px 14px}
 .rules b{display:block}
+.cbtn.danger{color:#e5484d;border-color:color-mix(in srgb,#e5484d 45%,var(--line));transition:background .2s,color .2s}
+.cbtn.danger:hover{background:color-mix(in srgb,#e5484d 10%,transparent)}
+.cbtn.danger.armed{background:#e5484d;color:#fff;border-color:#e5484d}
 </style>
 <main id="plan" class="view wrap plan hide">
   <h2>Seu plano</h2>
@@ -645,10 +649,11 @@ h1,h2,h3{font-family:MuseoModerno,"DM Sans",sans-serif;line-height:1.1;margin:0}
     <li><b>Intervalo</b>1 a 2 min entre as séries.</li>
     <li><b>Progressão</b>Da 4ª semana em diante: 4 × 8–14, subindo a carga a cada série.</li>
   </ul></details>
-  <details class="acc"><summary>Data de início e backup</summary>
+  <details class="acc"><summary>Data de início, backup e apagar tudo</summary>
     <div class="field"><label for="start">Comecei o plano em</label><input type="date" id="start"></div>
     <div class="bkp"><small>Seu progresso fica guardado neste aparelho. Para trocar de celular, baixe um backup.</small>
     <div><button class="cbtn" id="bkOut">Baixar backup</button><label class="cbtn" for="bkIn">Restaurar backup</label><input type="file" id="bkIn" accept="application/json,.json" class="hide"></div></div>
+    <div class="bkp"><b>Apagar tudo</b><small>Apaga treinos, comida, peso, cargas, ofensiva, conquistas e lista de compras. Se quiser guardar alguma coisa, baixe um backup antes.</small><div><button class="cbtn danger" id="wipe">Apagar tudo e começar do zero</button></div></div>
   </details>
 </main>
 
@@ -783,9 +788,13 @@ function lastOf(w){const ks=Object.keys(S.days).sort().reverse();for(const k of 
 function nextLetter(){if(new Date().getDay()===4&&!(S.days[today()]||[]).some(e=>e.w==='E'))return 'E';const ks=Object.keys(S.days).sort().reverse();for(const k of ks){for(let i=S.days[k].length-1;i>=0;i--){const l=S.days[k][i].w;if(L.includes(l))return L[(L.indexOf(l)+1)%4]}}return 'A'}
 function ago(k){if(!k)return 'ainda não feito';const d=Math.round((parse(today())-parse(k))/864e5);return d===0?'feito hoje':d===1?'feito ontem':'há '+d+' dias'}
 function cardioOfDay(){const ks=Object.keys(S.days).sort().reverse();for(const k of ks){const e=S.days[k].find(x=>x.cardio);if(e)return CARDIO[(CARDIO.indexOf(e.cardio)+1)%CARDIO.length]}return CARDIO[0]}
+const QUOTES=['Feito é melhor que perfeito. Só aparece.','Treino leve ainda é melhor que treino nenhum.','Você não precisa de motivação, precisa de 10 minutos. O resto vem.','Cada série conta, mesmo a que ninguém viu.','Devagar também chega. Parada é que não.','Hoje é mais um tijolo. A casa vai ficando de pé.','Cansada? Faz o leve. Só não some.','Ninguém fica forte num dia, mas todo dia ajuda.','O suor de hoje é o orgulho de amanhã.','Não compare seu começo com o meio de ninguém.','Constância ganha de intensidade.','Um dia de besteira não apaga uma semana boa.','Você já fez coisas bem mais difíceis que esse treino.','Pequenos passos, todos os dias.','O espelho demora, mas a força aparece antes.','Bebe água, faz o treino, vive o dia.','Seu corpo agradece cada vez que você aparece.','Não é sobre ser perfeita, é sobre não desistir.','A preguiça passa. O orgulho de ter ido fica.','Treinar é um presente para a Stein do futuro.'];
+let qOff=0;
+function showQuote(step){qOff+=step;const n=Math.floor((parse(today())-new Date(2026,0,1))/864e5),L2=QUOTES.length;$('quote').textContent='“'+QUOTES[((n+qOff)%L2+L2)%L2]+'”'}
+$('quote').onclick=()=>{showQuote(1);blip(600)};
 function renderHome(){
   renderStreak();
-  const hr=new Date().getHours();$('greet').innerHTML='<i></i>'+(hr<12?'Bom dia':hr<18?'Boa tarde':'Boa noite');
+  const hr=new Date().getHours();$('greet').innerHTML='<i></i>'+(hr<12?'Bom dia':hr<18?'Boa tarde':'Boa noite');showQuote(0);
 
   const wk=weekNo(),p=presc(wk);
   $('status').innerHTML='<span class="pill'+(p.deload?' warn':'')+'"><i></i>Semana '+wk+'</span><span class="pill">'+(p.deload?'Deload: 3 × 12 com 50–60% da carga':'Séries: '+p.t)+'</span><span class="pill">Cardio sugerido: '+cardioOfDay()+'</span>';
@@ -1011,6 +1020,11 @@ function renderCal(){
 
 /* ---------- PLANO ---------- */
 $('start').onchange=e=>{S.start=e.target.value||null;save();renderPlan()};
+{let wipeT=null;$('wipe').onclick=function(){const b=this;
+  if(!b.classList.contains('armed')){b.classList.add('armed');b.textContent='Tem certeza? Toque de novo para apagar';blip(300);clearTimeout(wipeT);wipeT=setTimeout(()=>{b.classList.remove('armed');b.textContent='Apagar tudo e começar do zero'},4000);return}
+  clearTimeout(wipeT);b.classList.remove('armed');b.textContent='Apagar tudo e começar do zero';
+  S={start:null,days:{},food:{},ov:{},loads:{},meas:[],rest:{},badges:[],shop:null,goal:70,waterGoal:8};
+  ses=null;saveSes();stopRest();wake(false);plank.end=0;selDay=today();save();renderAll();renderPlan();toast('Tudo apagado. Começando do zero!')}}
 $('bkOut').onclick=async()=>{flush();const fn='treino-stein-backup-'+today()+'.json',data=JSON.stringify(S,null,1);let dl=null;try{dl=await window.claude?.use?.('downloads')}catch(e){}if(dl){try{await dl.save({filename:fn,data});toast('Backup salvo')}catch(e){toast('Download cancelado')}return}const b=new Blob([data],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=fn;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);toast('Backup baixado')};
 $('bkIn').onchange=e=>{const f=e.target.files[0];if(!f)return;if(f.size>5e6){toast('Arquivo grande demais.');return}const rd=new FileReader();rd.onload=()=>{try{const o=JSON.parse(rd.result);if(!o||typeof o!=='object'||!o.days)throw 0;const r=clean(o);
   for(const k in r.days)if(!S.days[k])S.days[k]=r.days[k];S.food=S.food||{};for(const k in r.food)if(!S.food[k])S.food[k]=r.food[k];if(!S.start)S.start=r.start;S.ov=Object.assign({},r.ov,S.ov||{});
@@ -1095,7 +1109,7 @@ $('pCancel').onclick=()=>$('pSheet').classList.add('hide');
 $('pSheet').onclick=e=>{if(e.target.id==='pSheet')$('pSheet').classList.add('hide')};
 $('pSave').onclick=()=>{if(PZ_WEEK-pausesThisWeek()<=0)return;S.rest=S.rest||{};S.rest[today()]={r:rsnSel,txt:rsnSel==='outro'?$('pOther').value.replace(/[<>]/g,'').trim().slice(0,40):''};
   save();$('pSheet').classList.add('hide');blip(520);toast('Pausa usada. Sua ofensiva de '+streakNow()+' dias está protegida!');renderAll()};
-$('flameTop').onclick=()=>{go('home');setTimeout(()=>$('streak').scrollIntoView({behavior:'smooth',block:'center'}),50)};
+$('flameTop').onclick=()=>{go('dash');setTimeout(()=>$('streak').scrollIntoView({behavior:'smooth',block:'center'}),50)};
 
 /* ---------- OUTRA ATIVIDADE ---------- */
 let actSel='dance';
