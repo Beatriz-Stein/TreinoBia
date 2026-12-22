@@ -52,3 +52,6 @@ Uma página só, em HTML, CSS e JavaScript puro, sem dependências. O histórico
 - **Tudo dinâmico**: cartões entram deslizando ao aparecer, inclinam e brilham ao passar o mouse, e a tela Hoje ganhou cartões de meta da barra e treinos da semana
 - **Meta de barra**: pelo menos 2 exercícios de barra completos por dia, com barra de progresso, aviso ao finalizar e conquista "Meta da barra"
 - Bonequinhos do abdominal supra, oblíquo, remador e da panturrilha corrigidos
+- **Comida simplificada**: só "Comi bem" ou "Comi mal" com observações, a semana e o mês com carinhas (lista de compras removida)
+- **Resumo novo**: números que contam animados, gráficos que crescem, cartão da barra com nível, recorde e metas da semana
+- **Mesmo cabeçalho em todas as telas**, com animação de entrada
