@@ -1101,6 +1101,7 @@ body.off-food .bt-food,body.off-prog #btPh{display:none!important}
 .sw{width:48px;height:28px;border-radius:999px;background:var(--line);position:relative;transition:background .25s}.sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:999px;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.2);transition:transform .3s cubic-bezier(.3,1.5,.5,1)}
 .su-t input:checked+.sw{background:var(--c)}.su-t input:checked+.sw::after{transform:translateX(20px)}.su-t input:focus-visible+.sw{outline:2px solid var(--c);outline-offset:2px}
 .ac-out{width:100%;margin-top:14px;min-height:48px;border-radius:14px;border:1.5px solid color-mix(in srgb,var(--A) 40%,var(--line));color:var(--A);font-weight:800;display:flex;align-items:center;justify-content:center;gap:8px;transition:background .2s}.ac-out:hover{background:color-mix(in srgb,var(--A) 10%,transparent)}.ac-out svg{width:20px}
+.au-note{display:grid;gap:6px;padding:16px;border-radius:18px;background:color-mix(in srgb,var(--B) 12%,var(--card));border:1px solid color-mix(in srgb,var(--B) 35%,var(--line));margin:4px 0 14px}.au-note span{font-size:14px;color:var(--soft);line-height:1.45}.au-note a{justify-self:start;margin-top:6px;padding:10px 16px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:800;text-decoration:none}.au-off{opacity:.45;pointer-events:none}
 /* ---------- logo ---------- */
 .logo{display:flex;align-items:center;gap:9px;text-transform:none!important;font-style:normal}
 .lg-mark{width:32px;height:32px;flex:none;border-radius:9px;box-shadow:0 6px 16px -6px rgba(52,37,140,.6);transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
@@ -2485,7 +2486,10 @@ try{if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude/i.te
 /* ---------- CONTA: criar, entrar, sair ---------- */
 const PW_RULES={len:p=>p.length>=8,up:p=>/[A-ZÀ-Ý]/.test(p),num:p=>/\d/.test(p),sp:p=>/[^A-Za-zÀ-ÿ0-9\s]/.test(p)};
 const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}},lsSet=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}};
-function openAuth(mode){const a=$('auth');a.dataset.mode=mode||'in';a.classList.remove('hide');document.body.classList.add('noscroll');auPaint();setTimeout(()=>$(a.dataset.mode==='up'?'auName':'auEmail').focus(),250)}
+const SITE='https://trein-one.vercel.app/',IN_CLAUDE=/claude/i.test(location.hostname)||location.protocol==='blob:'||!!(window.claude&&window.claude.use);
+function auNote(){const f=$('auForm');if(!f||!IN_CLAUDE||$('auNote'))return;const n=document.createElement('div');n.id='auNote';n.className='au-note';
+  n.innerHTML='<b>Crie sua conta pelo site do app</b><span>Aqui dentro do Claude o app não consegue falar com o banco de dados. Abra o treino.stein no navegador para criar conta e entrar.</span><a href="'+SITE+'" target="_blank" rel="noopener">Abrir trein-one.vercel.app ↗</a>';f.before(n);f.classList.add('au-off')}
+function openAuth(mode){auNote();const a=$('auth');a.dataset.mode=mode||'in';a.classList.remove('hide');document.body.classList.add('noscroll');auPaint();setTimeout(()=>$(a.dataset.mode==='up'?'auName':'auEmail').focus(),250)}
 function closeAuth(){$('auth').classList.add('hide');if($('landing').classList.contains('hide'))document.body.classList.remove('noscroll');setTimeout(maybeWiz,450)}
 function auPaint(){const a=$('auth'),up=a.dataset.mode==='up',pw=$('auPass').value;a.querySelectorAll('[data-au]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.au===(up?'up':'in'))));
   $('auT').textContent=up?'Criar conta':'Entrar';$('auGo').textContent=up?'Criar minha conta':'Entrar';$('auPass').autocomplete=up?'new-password':'current-password';
@@ -2493,7 +2497,7 @@ function auPaint(){const a=$('auth'),up=a.dataset.mode==='up',pw=$('auPass').val
   const m=$('auMeter');m.style.width=(pw?ok*25:0)+'%';m.style.background=ok<=1?'#e5484d':ok<4?'#f59e0b':'var(--ok)';
   const p2=$('auPass2').value;$('auPass2').classList.toggle('bad',!!p2&&p2!==pw)}
 function auMsg(t,ok){const m=$('auMsg');m.textContent=t||'';m.classList.toggle('ok',!!ok)}
-const AU_ERR=e=>{const s=String(e&&e.message||e||'');if(/invalid login/i.test(s))return 'E-mail ou senha incorretos.';if(/already registered|already exists/i.test(s))return 'Esse e-mail já tem conta. Toque em "Entrar".';if(/email not confirmed/i.test(s))return 'Confirme seu e-mail antes de entrar (veja sua caixa de entrada).';if(/rate|too many/i.test(s))return 'Muitas tentativas. Espere um pouco e tente de novo.';if(/password/i.test(s))return 'A senha não atende às regras.';return 'Não deu certo: '+s.slice(0,120)};
+const AU_ERR=e=>{const s=String(e&&e.message||e||'');if(/failed to fetch|networkerror|load failed/i.test(s))return IN_CLAUDE?'Dentro do Claude não dá para criar conta. Abra o app em trein-one.vercel.app.':'Sem conexão com o servidor. Confira a internet e tente de novo.';if(/invalid login/i.test(s))return 'E-mail ou senha incorretos.';if(/already registered|already exists/i.test(s))return 'Esse e-mail já tem conta. Toque em "Entrar".';if(/email not confirmed/i.test(s))return 'Confirme seu e-mail antes de entrar (veja sua caixa de entrada).';if(/rate|too many/i.test(s))return 'Muitas tentativas. Espere um pouco e tente de novo.';if(/password/i.test(s))return 'A senha não atende às regras.';return 'Não deu certo: '+s.slice(0,120)};
 async function auSubmit(e){e.preventDefault();const up=$('auth').dataset.mode==='up',name=$('auName').value.trim(),email=$('auEmail').value.trim().toLowerCase(),pw=$('auPass').value;
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){auMsg('Digite um e-mail válido.');$('auEmail').focus();return}
   if(up){if(name.length<2){auMsg('Digite seu nome.');$('auName').focus();return}
