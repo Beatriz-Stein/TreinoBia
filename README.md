@@ -63,3 +63,7 @@ Uma página só, em HTML, CSS e JavaScript puro, sem dependências. O histórico
 - **Movimento**: título que flutua ao rolar, treinos girando em 3D no trilho, botões que seguem o mouse, luz que acompanha o cursor e onda ao tocar
 - **Responsivo**: celular, tablet (abas embaixo centralizadas) e computador
 - Letras menores no celular e fundo limpo, sem formas decorativas
+- **Modo foco**: um exercício por vez em tela cheia, estilo stories, com séries grandes e cronômetro
+- **Anéis do dia** (treino, barra e comida) na tela inicial
+- **Músculos da semana** (corpo que acende) e **Seu ano** (mapa de treinos com semanas de foto) no Resumo
+- **Cor de destaque** escolhível e **app instalável** no celular, com ícone próprio e funcionamento offline
