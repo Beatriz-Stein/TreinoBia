@@ -57,3 +57,4 @@ Uma página só, em HTML, CSS e JavaScript puro, sem dependências. O histórico
 - **Mesmo cabeçalho em todas as telas**, com animação de entrada
 - **Calendário novo**: só treinos (sem comida), números do mês, dias coloridos pela letra do treino e detalhe do dia ao lado no computador
 - **Topo e abas flutuantes**: barra de cima em pílula com indicador deslizante, barra de progresso da rolagem e nome da tela ao rolar
+- **Aba Progresso**: fotos da semana (frente, lado e costas), comparação antes e depois arrastando a linha e todas as semanas em grade. No site, as fotos ficam só no aparelho (IndexedDB), nunca são enviadas
