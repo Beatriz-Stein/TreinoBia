@@ -17,7 +17,7 @@ Meu caderno de treino e alimentação, feito para usar no celular durante a acad
 - **Kcal**: anota as calorias gastas que o relógio mostrou.
 - **Alimentação**: café da manhã, almoço, lanche (fruta ou fruta com iogurte) e jantar do meu cardápio, contador de copos de água, botão de "comi bem" ou "comi besteira" e campo de observações do dia.
 - **Calendário**: os treinos feitos em cada dia, com tempo, alimentação e uma carinha feliz (comi bem) ou triste/brava (comi besteira).
-- **Plano**: progressão das semanas (2×18 → 3×18 → 4×8 → 4×8–14) e semana de deload.
+- **Plano**: progressão das semanas (3×10 por 2 semanas para se acostumar → 2×18 → 3×18 → 4×8 → 4×8–14) e semana de deload.
 
 ## Tecnologia
 
@@ -55,3 +55,5 @@ Uma página só, em HTML, CSS e JavaScript puro, sem dependências. O histórico
 - **Comida simplificada**: só "Comi bem" ou "Comi mal" com observações, a semana e o mês com carinhas (lista de compras removida)
 - **Resumo novo**: números que contam animados, gráficos que crescem, cartão da barra com nível, recorde e metas da semana
 - **Mesmo cabeçalho em todas as telas**, com animação de entrada
+- **Calendário novo**: só treinos (sem comida), números do mês, dias coloridos pela letra do treino e detalhe do dia ao lado no computador
+- **Topo e abas flutuantes**: barra de cima em pílula com indicador deslizante, barra de progresso da rolagem e nome da tela ao rolar
