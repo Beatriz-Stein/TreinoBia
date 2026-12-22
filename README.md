@@ -79,3 +79,7 @@ Uma página só, em HTML, CSS e JavaScript puro, sem dependências. O histórico
 2. Em **SQL Editor**, rode o arquivo `supabase/progress.sql` (cria a tabela `progress` com regras de segurança RLS).
 3. Em **Authentication → Providers → Email**, deixe o e-mail ligado. Em **Authentication → Policies/Password**, coloque tamanho mínimo 8 e exija maiúscula, número e símbolo.
 4. Em **Settings → API**, copie a **Project URL** e a chave **anon public** e coloque em `SUPA_URL` e `SUPA_KEY` no `index.html`.
+
+- **Treino fixo ou personalizado:** ao entrar pela primeira vez, a pessoa escolhe o plano pronto ou monta os próprios treinos (até 5, com nome, exercícios com bonequinho, séries e repetições).
+- **Abas opcionais:** o passo a passo explica Comida, Resumo, Progresso e Calendário e pergunta se quer usar. Dá para ligar e desligar em Plano → Seu treino e abas.
+- **Supabase conectado:** projeto `iikelspzdmxibnokjamy`, tabela `progress` com RLS (cada conta só vê o próprio progresso).
