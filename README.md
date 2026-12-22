@@ -48,6 +48,7 @@ Uma página só, em HTML, CSS e JavaScript puro, sem dependências. O histórico
 - **Bonequinho animado em cada exercício**: o desenho mostra o movimento ao lado da foto pequena
 - **Mobilidade por tipo de treino**: 5 exercícios em carrossel com animação e check verde
 - **Tela de treino concluído** com resumo, indicador deslizante nas abas e transições entre as telas
-- **Visual escuro esportivo**: fundo preto, cores neon por treino, tipografia condensada e brilho nos botões
+- **Tema claro (padrão) ou escuro**: botão de sol/lua no topo; o escuro usa cores neon
+- **Tudo dinâmico**: cartões entram deslizando ao aparecer, inclinam e brilham ao passar o mouse, e a tela Hoje ganhou cartões de meta da barra e treinos da semana
 - **Meta de barra**: pelo menos 2 exercícios de barra completos por dia, com barra de progresso, aviso ao finalizar e conquista "Meta da barra"
 - Bonequinhos do abdominal supra, oblíquo, remador e da panturrilha corrigidos
