@@ -38,3 +38,8 @@ Uma página só, em HTML, CSS e JavaScript puro, sem dependências. O histórico
 - **Ofensiva** saiu da tela Hoje e agora fica no fim do **Resumo**
 - **Apagar tudo**: em Plano → "Data de início, backup e apagar tudo", com confirmação de dois toques
 - **20 frases de motivação** que mudam a cada dia
+- **X nos exercícios**: o que você fez fica marcado com X e aparece no Calendário, exercício por exercício
+- **Troquei**: anote o que fez no lugar de um exercício, e **Fiz outro exercício** para extras
+- **Cardio só no final** (30–40 min depois do treino)
+- **Abdominal do dia**: uma sugestão nova todo dia na tela Hoje
+- **Aprender a barra**: série dedicada nos treinos B e D, em 6 níveis (pendurada → barra livre)
