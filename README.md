@@ -42,6 +42,9 @@ Uma página só, em HTML, CSS e JavaScript puro, sem dependências. O histórico
 - **Troquei**: anote o que fez no lugar de um exercício, e **Fiz outro exercício** para extras
 - **Cardio só no final** (30–40 min depois do treino)
 - **Cintura e barriga**: um treino de abdominal novo todo dia, na tela Hoje e no fim de cada treino
-- **Aprender a barra**: série dedicada em todos os treinos, em 6 níveis (pendurada → barra livre), com animação mostrando como fazer cada nível
+- **Aprender a barra**: 2 exercícios de barra por dia em todos os treinos (um do seu nível + uma variação que muda todo dia), em carrossel, com animação de como fazer
 - **Cronômetro da barra**: "Pendurei" / "Soltei" mede a isometria, cada tempo vira uma série e guarda o seu recorde
 - **Mais animado e responsivo**: transição entre as telas, cartões entrando em sequência e layout em 2 colunas no computador
+- **Bonequinho animado em cada exercício**: o desenho mostra o movimento ao lado da foto pequena
+- **Mobilidade por tipo de treino**: 5 exercícios em carrossel com animação e check verde
+- **Tela de treino concluído** com resumo, indicador deslizante nas abas e transições entre as telas
