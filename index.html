@@ -1102,6 +1102,7 @@ body.off-food .bt-food,body.off-prog #btPh{display:none!important}
 .su-t input:checked+.sw{background:var(--c)}.su-t input:checked+.sw::after{transform:translateX(20px)}.su-t input:focus-visible+.sw{outline:2px solid var(--c);outline-offset:2px}
 .ac-out{width:100%;margin-top:14px;min-height:48px;border-radius:14px;border:1.5px solid color-mix(in srgb,var(--A) 40%,var(--line));color:var(--A);font-weight:800;display:flex;align-items:center;justify-content:center;gap:8px;transition:background .2s}.ac-out:hover{background:color-mix(in srgb,var(--A) 10%,transparent)}.ac-out svg{width:20px}
 .au-note{display:grid;gap:6px;padding:16px;border-radius:18px;background:color-mix(in srgb,var(--B) 12%,var(--card));border:1px solid color-mix(in srgb,var(--B) 35%,var(--line));margin:4px 0 14px}.au-note span{font-size:14px;color:var(--soft);line-height:1.45}.au-note a{justify-self:start;margin-top:6px;padding:10px 16px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:800;text-decoration:none}.au-off{opacity:.45;pointer-events:none}
+#fcBars i.m{opacity:.55}#fcBars i.m.d,#fcBars i.m.c{opacity:1}
 /* ---------- logo ---------- */
 .logo{display:flex;align-items:center;gap:9px;text-transform:none!important;font-style:normal}
 .lg-mark{width:32px;height:32px;flex:none;border-radius:9px;box-shadow:0 6px 16px -6px rgba(52,37,140,.6);transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
@@ -1982,15 +1983,24 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')$('lb').classList.ad
 
 /* ---------- MODO FOCO ---------- */
 let fcOpen=false,fcIdx=0;
-function openFocus(){if(!ses)return;const w=W[cur];fcIdx=w.ex.findIndex((e,i)=>!ses.done.includes(i)&&!(ses.skip||[]).includes(i));if(fcIdx<0)fcIdx=w.ex.length;
+/* modo foco: primeiro a mobilidade (índices negativos), depois os exercícios */
+function fcMob(){return MOB_OF[cur]||MOB_OF.A}
+function openFocus(){if(!ses)return;const w=W[cur],ks=fcMob();ses.mobDone=ses.mobDone||[];const mi=ks.findIndex(k=>!ses.mobDone.includes(k));
+  const started=ses.done.length||(ses.skip||[]).length;
+  if(mi>=0&&!started&&!ses.mno)fcIdx=mi-ks.length;else{fcIdx=w.ex.findIndex((e,i)=>!ses.done.includes(i)&&!(ses.skip||[]).includes(i));if(fcIdx<0)fcIdx=w.ex.length}
   const f=$('focus');f.style.setProperty('--c','var(--'+cur+')');f.classList.remove('hide');document.body.classList.add('noscroll');fcOpen=true;startClock();blip(660);renderFocus(1)}
 function closeFocus(){$('focus').classList.add('hide');document.body.classList.remove('noscroll');fcOpen=false;paintWork()}
-function fcGo(d){const n=W[cur].ex.length,ni=Math.max(0,Math.min(n,fcIdx+d));if(ni===fcIdx)return;fcIdx=ni;blip(d>0?600:520);renderFocus(d)}
+function fcGo(d){const n=W[cur].ex.length,ni=Math.max(-fcMob().length,Math.min(n,fcIdx+d));if(ni===fcIdx)return;fcIdx=ni;blip(d>0?600:520);renderFocus(d)}
 function renderFocus(dir){if(!ses||!fcOpen)return;const l=cur,w=W[l],n=w.ex.length,p=presc(weekNo()),del=p.deload&&l!=='E';
-  $('fcBars').innerHTML=w.ex.map((e,i)=>'<i class="'+(ses.done.includes(i)?'d':(ses.skip||[]).includes(i)?'s':'')+(i===fcIdx?' c':'')+'"></i>').join('');
-  $('fcSub').textContent='TREINO '+l+' · '+(fcIdx<n?(fcIdx+1)+' DE '+n:'FIM');
+  const ks=fcMob(),M=ks.length;ses.mobDone=ses.mobDone||[];
+  $('fcBars').innerHTML=ks.map((k,j)=>'<i class="m'+(ses.mobDone.includes(k)?' d':'')+(j-M===fcIdx?' c':'')+'"></i>').join('')+w.ex.map((e,i)=>'<i class="'+(ses.done.includes(i)?'d':(ses.skip||[]).includes(i)?'s':'')+(i===fcIdx?' c':'')+'"></i>').join('');
+  $('fcSub').textContent=fcIdx<0?'MOBILIDADE · '+(fcIdx+M+1)+' DE '+M:'TREINO '+l+' · '+(fcIdx<n?(fcIdx+1)+' DE '+n:'FIM');
   let h;
-  if(fcIdx<n){const e=w.ex[fcIdx],i=fcIdx,pr=exPresc(e,p,l,i),an=animOf(e),done=ses.done.includes(i),sk=(ses.skip||[]).includes(i),sets=ses.sets[i]||[];
+  if(fcIdx<0){const k=ks[fcIdx+M],m=MOBX[k],d=ses.mobDone.includes(k);
+    h='<div class="fc-card fc-mob'+(d?' done':'')+'"><div class="fc-media">'+FIG.svg(k)+(d?'<span class="fc-ok">✓ Feito</span>':'')+'</div>'+
+      '<div class="fc-info"><small>AQUECIMENTO · ANTES DO TREINO</small><h2>'+m.n+'</h2><p>'+m.d+'</p><span class="chip">'+m.r+'</span></div>'+
+      '<div class="fc-acts"><button class="fc-skip" data-fmk-skip>'+'Pular'+'</button><button class="fc-done" data-fmk aria-pressed="'+d+'">'+(d?'✓ Feito':'Fiz este')+'</button></div></div>'}
+  else if(fcIdx<n){const e=w.ex[fcIdx],i=fcIdx,pr=exPresc(e,p,l,i),an=animOf(e),done=ses.done.includes(i),sk=(ses.skip||[]).includes(i),sets=ses.sets[i]||[];
     let dots='';for(let q=0;q<pr.s;q++)dots+='<button class="fc-dot'+(sets.includes(q)?' on':'')+'" data-fs="'+q+'" aria-label="Série '+(q+1)+'">'+(q+1)+'</button>';
     h='<div class="fc-card'+(done?' done':'')+'"><div class="fc-media">'+(an?FIG.svg(an):'')+(e.img?'<button class="fc-ph" data-img="'+e.img+'" aria-label="Ampliar foto"><img src="ex/'+e.img+'.jpg" alt=""></button>':'')+(done?'<span class="fc-ok">✓ Feito</span>':'')+'</div>'+
       '<div class="fc-info"><small>'+(del&&i>=4?'SEMANA LEVE · PODE PULAR':'EXERCÍCIO '+(i+1))+'</small><h2>'+e.n+'</h2>'+(e.note?'<p>'+e.note+'</p>':'')+'<span class="chip">'+pr.t+'</span>'+(ses.swap&&ses.swap[i]?'<p class="swt">↺ Fez no lugar: '+esc(ses.swap[i])+'</p>':'')+'</div>'+
@@ -1999,7 +2009,10 @@ function renderFocus(dir){if(!ses||!fcOpen)return;const l=cur,w=W[l],n=w.ex.leng
   else{const dn=ses.done.length,sk=(ses.skip||[]).length,m=Math.min(metaToday(),9);
     h='<div class="fc-card fc-end"><div class="done-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h2>'+(dn+sk>=n?'Exercícios completos!':'Quase lá!')+'</h2><p>'+dn+' feitos · '+sk+' pulados · '+(n-dn-sk)+' faltando</p><p class="fc-meta">Barra hoje: '+m+'/2'+(m>=2?' ✓':'')+'. A mobilidade, a barra, o abdominal e o cardio estão na tela do treino.</p><div class="fc-acts"><button class="fc-skip" data-fback>Ver a tela do treino</button><button class="fc-done" data-ffin>Finalizar treino</button></div></div>'}
   const st=$('fcStage');st.innerHTML=h;st.classList.remove('in-l','in-r');if(dir){void st.offsetWidth;st.classList.add(dir>0?'in-r':'in-l')}
-  $('fcPrev').disabled=fcIdx===0;$('fcNext').disabled=fcIdx>=n;$('fcNext').textContent=fcIdx>=n-1?'Resumo ›':'Próximo ›';
+  $('fcPrev').disabled=fcIdx<=-M;$('fcNext').disabled=fcIdx>=n;$('fcNext').textContent=fcIdx===-1?'Treino ›':fcIdx>=n-1?'Resumo ›':'Próximo ›';
+  const mk=st.querySelector('[data-fmk]');if(mk)mk.onclick=()=>{const k=ks[fcIdx+M],j=ses.mobDone.indexOf(k);if(j<0){ses.mobDone.push(k);ses.mobDid=true;blip(700);try{navigator.vibrate&&navigator.vibrate(20)}catch(e){}startClock();if(ks.every(x=>ses.mobDone.includes(x))){confetti();toast('Mobilidade completa! ✓')}}else ses.mobDone.splice(j,1);
+    saveSes();renderMob(cur);paintWork();renderFocus(0);if(j<0)setTimeout(()=>fcGo(1),550)};
+  const mks=st.querySelector('[data-fmk-skip]');if(mks)mks.onclick=()=>{if(fcIdx===-1)fcGo(1);else fcGo(1)};
   const i=fcIdx,was=ses.done.includes(i);
   st.querySelectorAll('[data-fs]').forEach(b=>b.onclick=()=>{toggleSet(i,+b.dataset.fs);if(!was&&ses.done.includes(i)){renderFocus(0);setTimeout(()=>fcGo(1),650)}else renderFocus(0)});
   const fd=st.querySelector('[data-fd]');if(fd)fd.onclick=()=>{toggleEx(i);if(ses.done.includes(i)){confetti();renderFocus(0);setTimeout(()=>fcGo(1),600)}else renderFocus(0)};
