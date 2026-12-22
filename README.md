@@ -67,3 +67,13 @@ Uma página só, em HTML, CSS e JavaScript puro, sem dependências. O histórico
 - **Anéis do dia** (treino, barra e comida) na tela inicial
 - **Músculos da semana** (corpo que acende) e **Seu ano** (mapa de treinos com semanas de foto) no Resumo
 - **Cor de destaque** escolhível e **app instalável** no celular, com ícone próprio e funcionamento offline
+- **Calendário** mostra a letra e o nome do treino em cada dia
+- **Fotos de progresso** guardam a data em que foram postadas
+- **Conta**: telas de entrar e criar conta (senha com 8+ caracteres, 1 maiúscula, 1 número e 1 especial), prontas para o Supabase
+
+## Ligar a conta na nuvem (Supabase)
+
+1. Crie um projeto em supabase.com.
+2. Em **SQL Editor**, rode o arquivo `supabase/progress.sql` (cria a tabela `progress` com regras de segurança RLS).
+3. Em **Authentication → Providers → Email**, deixe o e-mail ligado. Em **Authentication → Policies/Password**, coloque tamanho mínimo 8 e exija maiúscula, número e símbolo.
+4. Em **Settings → API**, copie a **Project URL** e a chave **anon public** e coloque em `SUPA_URL` e `SUPA_KEY` no `index.html`.
