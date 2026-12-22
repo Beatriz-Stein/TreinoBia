@@ -60,5 +60,6 @@ Uma página só, em HTML, CSS e JavaScript puro, sem dependências. O histórico
 - **Aba Progresso**: fotos da semana (frente, lado e costas), comparação antes e depois arrastando a linha e todas as semanas em grade. No site, as fotos ficam só no aparelho (IndexedDB), nunca são enviadas
 - **Mais perna**: ordem dos treinos A → B → C → A → D → C (A e C marcados como prioridade)
 - **Página inicial nova**: data, próximo treino ao lado de 4 cartões (meta da barra, treinos da semana, foto da semana e comida de hoje com carinhas) e treinos num trilho que desliza para o lado
-- **Movimento**: formas no fundo que descem junto com a rolagem, título que flutua, treinos girando em 3D no trilho, botões que seguem o mouse, luz que acompanha o cursor e onda ao tocar
+- **Movimento**: título que flutua ao rolar, treinos girando em 3D no trilho, botões que seguem o mouse, luz que acompanha o cursor e onda ao tocar
 - **Responsivo**: celular, tablet (abas embaixo centralizadas) e computador
+- Letras menores no celular e fundo limpo, sem formas decorativas

@@ -89,7 +89,7 @@ h1,h2,h3{font-family:Barlow Condensed,"DM Sans",sans-serif;line-height:1.1;margi
 </style>
 </head>
 <body>
-<div class="bgfx" aria-hidden="true"><i class="s1"></i><i class="s2"></i><i class="s3"></i><i class="s4"></i><i class="s5"></i><i class="s6"></i></div><div class="spot" id="spot" aria-hidden="true"></div>
+<div class="spot" id="spot" aria-hidden="true"></div>
 
 <style>
 .top{position:sticky;top:0;z-index:30;background:#111;color:#fff;padding-top:env(safe-area-inset-top)}
@@ -941,15 +941,6 @@ h1,h2,h3{font-weight:800;text-transform:uppercase;letter-spacing:.01em}
 .chart circle{animation:pop .4s cubic-bezier(.2,1.8,.4,1) both;animation-delay:.9s}
 @media(min-width:900px){.dgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.dg-wide .chart{max-height:250px}}
 /* ---------- movimento ---------- */
-.bgfx{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
-.bgfx i{position:absolute;top:0;display:block;will-change:transform}
-.bgfx .s1{left:-70px;width:230px;height:230px;border-radius:50%;background:radial-gradient(circle at 30% 30%,color-mix(in srgb,var(--A) 55%,transparent),transparent 70%);opacity:.26}
-.bgfx .s2{right:-50px;width:150px;height:150px;border-radius:50%;border:16px solid color-mix(in srgb,var(--C) 40%,transparent);opacity:.32}
-.bgfx .s3{left:7%;width:56px;height:56px;opacity:.45;background:linear-gradient(var(--B),var(--B)) center/100% 14px no-repeat,linear-gradient(var(--B),var(--B)) center/14px 100% no-repeat;border-radius:6px;opacity:.22}
-.bgfx .s4{right:16%;width:26px;height:26px;border-radius:50%;background:var(--E);opacity:.28}
-.bgfx .s5{right:9%;width:86px;height:86px;border-radius:24px;border:10px solid color-mix(in srgb,var(--O) 40%,transparent);opacity:.3}
-.bgfx .s6{left:42%;width:60px;height:52px;background:color-mix(in srgb,var(--D) 60%,transparent);clip-path:polygon(50% 0,100% 100%,0 100%);opacity:.26}
-[data-theme=dark] .bgfx i{opacity:.28}
 .spot{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity .6s;background:radial-gradient(520px circle at var(--cx,50%) var(--cy,30%),color-mix(in srgb,var(--B) 11%,transparent),transparent 65%)}
 .spot.on{opacity:1}
 .hero2 .hi{will-change:translate,opacity}
@@ -1079,6 +1070,31 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
 .det-k{display:block;font-size:11px;font-weight:700;letter-spacing:.12em;color:var(--B)}
 .detail h3{font-size:28px;margin:2px 0 12px}
 @media(min-width:900px){.cal-lay{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}.detail.card{position:sticky;top:84px;max-height:calc(100vh - 110px);overflow:auto}}
+/* ---------- letras menores no celular ---------- */
+@media(max-width:699px){
+  .logo{font-size:21px}
+  .hero2 .hi .serif,.hero2 .hi .sig{font-size:clamp(48px,15vw,64px)}
+  .hero2{padding-top:18px}.h2-date{font-size:12px;padding:4px 10px}.greet{font-size:12px}
+  .ph{margin:22px 0 14px}.ph h2{font-size:clamp(30px,9vw,38px)}.ph small{font-size:11px}.ph .sub{font-size:14px}
+  .next h2{font-size:clamp(26px,7.6vw,32px)}.next p{font-size:14px}.hgrid .next{min-height:190px}
+  .go{min-height:46px;font-size:15px;padding:0 18px}
+  .sec-t{margin:26px 0 10px}.sec-t h3{font-size:18px}.sec-t span{font-size:13px}
+  .wcard b{font-size:18px}.wrail .wcard{min-height:176px}.wbig{font-size:110px}
+  .bt b{font-size:14px}.bt small{font-size:10px}.bt-big{font-size:36px}.bt{min-height:88px;padding:12px}
+  .stat b{font-size:26px}.stat small{font-size:12px}
+  .kpi b{font-size:30px}.kpi small{font-size:12px}
+  .quote{font-size:20px}
+  .card h3,.abd-top h3,.mob-h h3{font-size:17px}.card{padding:14px}
+  .time{font-size:36px}.wtitle h2{font-size:19px}
+  .ex-info h3{font-size:17px}.car-slide h3{font-size:17px}
+  .calhead h2{font-size:19px}.cal-stats b{font-size:22px}.detail h3{font-size:22px}
+  .db-ring{width:80px;height:80px}.db-ring span{font-size:28px}.db-stats b{font-size:21px}
+  .fpick .vb{min-height:156px}.fpick .vb b{font-size:22px}.fpick .vb .vf,.fpick .vb .vf svg{width:66px;height:66px}
+  .pg-nav h3{font-size:19px}
+  .phero h3{font-size:24px}.pnow b{font-size:30px}.gbox .gnums b{font-size:24px}
+  .done-grid b{font-size:22px}
+  .pill{font-size:13px;padding:5px 10px}
+}
 </style>
 <script>
 {
