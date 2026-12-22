@@ -71,6 +71,8 @@ Uma página só, em HTML, CSS e JavaScript puro, sem dependências. O histórico
 - **Fotos de progresso** guardam a data em que foram postadas
 - **Conta**: telas de entrar e criar conta (senha com 8+ caracteres, 1 maiúscula, 1 número e 1 especial), prontas para o Supabase
 
+- **Página de apresentação**: "Seu treino. Tudo o que você precisa.", com entrar, criar conta ou explorar sem conta
+
 ## Ligar a conta na nuvem (Supabase)
 
 1. Crie um projeto em supabase.com.
