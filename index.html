@@ -240,6 +240,7 @@ h1,h2,h3{font-family:Barlow Condensed,"DM Sans",sans-serif;line-height:1.1;margi
   <section class="abd" id="abd"></section>
   <div class="sec-t"><h3>Seus treinos</h3><span class="drag-h">arraste para o lado →</span></div>
   <div class="wrail" id="wgrid"></div>
+  <div class="rail-dots car-dots" id="railDots"></div>
   <div class="sec-t"><h3>Este mês</h3><span id="monthName"></span></div>
   <div class="stats" id="stats"></div>
   <p class="quote" id="quote" title="Toque para ver outra frase" style="cursor:pointer"></p>
@@ -944,7 +945,10 @@ h1,h2,h3{font-weight:800;text-transform:uppercase;letter-spacing:.01em}
 .spot{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity .6s;background:radial-gradient(520px circle at var(--cx,50%) var(--cy,30%),color-mix(in srgb,var(--B) 11%,transparent),transparent 65%)}
 .spot.on{opacity:1}
 .hero2 .hi{will-change:translate,opacity}
-.wrail{perspective:900px}.wrail .wcard{transition:rotate .25s ease-out,scale .25s ease-out,transform .35s cubic-bezier(.2,1.4,.4,1),box-shadow .35s,border-color .2s}
+.wrail .wcard{scroll-snap-stop:always;transition:scale .4s cubic-bezier(.2,1,.3,1),opacity .4s,transform .35s cubic-bezier(.2,1.4,.4,1),box-shadow .35s,border-color .2s}
+.wrail.scroll .wcard:not(.on){scale:.93;opacity:.6}
+.wrail .wcard:active{transform:none}
+.rail-dots{--c:var(--B);justify-content:center;margin:2px 0 0}
 .go,.finish,.cbtn,.thm,.pl-go,.car-b,.mdone,.back{transition:translate .3s cubic-bezier(.3,1.6,.5,1),transform .2s,background .3s,box-shadow .3s,border-color .3s,color .3s,opacity .3s}
 .go,.finish,.cbtn,.mdone,.pl-go,.car-b{position:relative;overflow:hidden}
 .bt-fb button{transition:translate .3s cubic-bezier(.3,1.6,.5,1),transform .3s cubic-bezier(.3,1.7,.5,1),background .3s}
@@ -975,7 +979,7 @@ h1,h2,h3{font-weight:800;text-transform:uppercase;letter-spacing:.01em}
 .bt-fb button:hover{transform:scale(1.12) rotate(-6deg)}.bt-fb button[aria-pressed=true]{background:color-mix(in srgb,var(--ok) 18%,var(--card))}
 .bt-fb button[aria-pressed=true] svg{filter:none;opacity:1;animation:boing .6s cubic-bezier(.2,1.8,.4,1)}
 .bt-fb button[data-fv=besteira][aria-pressed=true]{background:color-mix(in srgb,#ff5d5d 16%,var(--card))}
-.wrail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(190px,64%);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:6px 4px 18px;margin:0 -4px;overscroll-behavior-x:contain}
+.wrail{display:grid;grid-auto-flow:column;grid-auto-columns:76%;gap:12px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding-inline:4px;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;scrollbar-width:none;padding:6px 4px 10px;margin:0 -4px;overscroll-behavior-x:contain}
 .wrail::-webkit-scrollbar{display:none}
 .wrail .wcard{scroll-snap-align:start;min-height:200px;align-content:end;position:relative}
 .wbig{position:absolute;right:-6px;top:-18px;font-family:Barlow Condensed,sans-serif;font-weight:800;font-size:130px;line-height:1;color:var(--c);opacity:.1;pointer-events:none;transition:transform .5s cubic-bezier(.2,1.4,.4,1),opacity .4s}
@@ -985,7 +989,7 @@ h1,h2,h3{font-weight:800;text-transform:uppercase;letter-spacing:.01em}
 .prio.nx{top:auto;bottom:auto;right:12px;top:40px;background:var(--c);color:#fff}[data-theme=dark] .prio.nx{color:#09090b}
 .wcard.is-next{box-shadow:0 0 0 2px var(--c),0 16px 36px -16px color-mix(in srgb,var(--c) 60%,transparent)}
 .wcard b{font-size:22px;font-family:Barlow Condensed,sans-serif;font-weight:800;text-transform:uppercase}
-@media(min-width:700px) and (max-width:999px){.wrail{grid-auto-columns:minmax(210px,34%)}}
+@media(min-width:700px) and (max-width:999px){.wrail{grid-auto-columns:40%}}
 @media(min-width:1000px){.drag-h{display:none}.hgrid{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}.wrail{grid-auto-columns:minmax(0,1fr);overflow:visible}.hgrid .next{min-height:100%}}
 /* ---------- progresso ---------- */
 .pg-week{margin:0 0 14px}
@@ -2049,10 +2053,17 @@ function fxFrame(){const y=scrollY,H=innerHeight,Lh=H+340;
   if(view==='home'){const hi=document.querySelector('.hero2 .hi');if(hi){hi.style.translate='0 '+(y*.3).toFixed(1)+'px';hi.style.opacity=Math.max(0,1-y/460).toFixed(3)}}
   const H2=innerHeight;document.querySelectorAll('.view:not(.hide) .ph h2,.view:not(.hide) .sec-t h3').forEach(h=>{const r=h.getBoundingClientRect();if(r.bottom<-50||r.top>H2+50)return;const t=(r.top+r.height/2-H2/2)/H2;h.style.translate=(t*-28).toFixed(1)+'px 0'})}
 const fxReq=()=>{if(!fxq)fxq=requestAnimationFrame(()=>{fxq=0;fxFrame()})};
-function railFx(){const r=$('wgrid');if(!r)return;const cards=r.querySelectorAll('.wcard');if(RM||r.scrollWidth<=r.clientWidth+4){cards.forEach(c=>{c.style.rotate='';c.style.scale=''});return}
-  const rc=r.getBoundingClientRect(),cx=rc.left+rc.width/2;cards.forEach(c=>{const b=c.getBoundingClientRect(),d=Math.max(-1,Math.min(1,(b.left+b.width/2-cx)/rc.width));c.style.rotate='y '+(d*-18).toFixed(1)+'deg';c.style.scale=(1-Math.abs(d)*.1).toFixed(3)})}
-if(!RM){addEventListener('scroll',fxReq,{passive:true});addEventListener('resize',()=>{fxReq();railFx()});
-  {let rq=0;$('wgrid').addEventListener('scroll',()=>{if(!rq)rq=requestAnimationFrame(()=>{rq=0;railFx()})},{passive:true})}
+let railHint=false;
+function railFx(){const r=$('wgrid'),dots=$('railDots');if(!r)return;const cards=[...r.querySelectorAll('.wcard')],sc=r.scrollWidth>r.clientWidth+4;r.classList.toggle('scroll',sc);if(dots)dots.classList.toggle('hide',!sc);
+  if(!sc){cards.forEach(c=>c.classList.add('on'));return}
+  const step=cards[1]?cards[1].offsetLeft-cards[0].offsetLeft:r.clientWidth,i=Math.max(0,Math.min(cards.length-1,Math.round(r.scrollLeft/step)));
+  cards.forEach((c,k)=>c.classList.toggle('on',k===i));
+  if(dots){if(dots.children.length!==cards.length){dots.innerHTML=cards.map((c,k)=>'<button aria-label="Ir para o treino '+c.dataset.w+'"></button>').join('');[...dots.children].forEach((d,k)=>d.onclick=()=>{r.scrollTo({left:k*step,behavior:'smooth'});blip(520)})}
+    [...dots.children].forEach((d,k)=>d.classList.toggle('on',k===i))}
+  if(!railHint&&view==='home'&&!RM){railHint=true;setTimeout(()=>{if(r.scrollLeft<4){r.scrollTo({left:70,behavior:'smooth'});setTimeout(()=>r.scrollTo({left:0,behavior:'smooth'}),650)}},900)}}
+{let rq=0;$('wgrid').addEventListener('scroll',()=>{if(!rq)rq=requestAnimationFrame(()=>{rq=0;railFx()})},{passive:true});addEventListener('resize',()=>railFx())}
+if(!RM){addEventListener('scroll',fxReq,{passive:true});addEventListener('resize',()=>{fxReq()});
+  
   if(FINE){const sp=$('spot');sp.classList.add('on');addEventListener('pointermove',e=>{mxv=e.clientX/innerWidth-.5;myv=e.clientY/innerHeight-.5;sp.style.setProperty('--cx',e.clientX+'px');sp.style.setProperty('--cy',e.clientY+'px');fxReq()},{passive:true})}
   fxReq()}
 /* botões magnéticos */
