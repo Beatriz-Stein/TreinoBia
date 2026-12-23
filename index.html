@@ -127,7 +127,7 @@ h1,h2,h3{font-family:Barlow Condensed,"DM Sans",sans-serif;line-height:1.1;margi
 </style>
 <header class="top"><div class="wrap">
   <div class="logo"><svg class="lg-mark" aria-hidden="true"><use href="#lgMark"/></svg><b class="lg-w">treino<i>.stein</i></b></div><span class="top-t" id="topT" aria-hidden="true">Hoje</span><i class="top-p" id="topP" aria-hidden="true"></i>
-  <div class="hr"><nav class="nav" aria-label="Seções"><span class="nav-ind" aria-hidden="true"></span><button data-go="home" aria-current="true">Hoje</button><button data-go="food">Comida</button><button data-go="dash">Resumo</button><button data-go="prog">Progresso</button><button data-go="cal">Calendário</button><button data-go="plan">Plano</button></nav><button class="thm" id="thm" aria-label="Mudar tema"></button><button class="flame hide" id="flameTop" aria-label="Ofensiva"></button></div>
+  <div class="hr"><nav class="nav" aria-label="Seções"><span class="nav-ind" aria-hidden="true"></span><button data-go="home" aria-current="true">Hoje</button><button data-go="food">Comida</button><button data-go="dash">Resumo</button><button data-go="cal">Evolução</button><button data-go="plan">Plano</button></nav><button class="thm" id="thm" aria-label="Mudar tema"></button><button class="flame hide" id="flameTop" aria-label="Ofensiva"></button></div>
 </div></header>
 
 <!-- HOJE -->
@@ -629,14 +629,7 @@ h1,h2,h3{font-family:Barlow Condensed,"DM Sans",sans-serif;line-height:1.1;margi
 </main>
 
 <!-- PROGRESSO -->
-<main id="prog" class="view wrap hide">
-  <header class="ph"><small>PROGRESSO</small><h2>Foto da semana</h2><p class="sub">Uma foto por semana, sempre no mesmo lugar e com a mesma luz, para ver a mudança de verdade.</p></header>
-  <section class="card pg-week notl" id="pgWeek"></section>
-  <section class="card notl"><div class="ch"><h3>Antes e depois</h3><div class="tg2" role="group" aria-label="Pose" id="pgPose"></div></div><div id="pgCmp"></div></section>
-  <section class="card"><div class="ch"><h3>Todas as semanas</h3><span class="hint" id="pgCount" style="margin:0"></span></div><div class="pg-grid" id="pgGrid"></div></section>
-  <p class="pg-priv">🔒 Suas fotos ficam privadas: guardadas só na sua conta (no app do Claude) ou só neste aparelho (no site).</p>
-  <input type="file" id="pgFile" accept="image/*" class="hide">
-</main>
+
 
 <!-- CALENDÁRIO -->
 <style>
@@ -686,7 +679,7 @@ h1,h2,h3{font-family:Barlow Condensed,"DM Sans",sans-serif;line-height:1.1;margi
 .exdone{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:4px}.exdone li{font-size:12px;padding:3px 8px;border-radius:999px;background:var(--tint);color:var(--ink)}.exdone li.x{background:color-mix(in srgb,#2ecc8f 18%,var(--card));color:light-dark(#0b5e3d,#c9f5e1);font-weight:700}.exdone li.s{color:var(--soft);text-decoration:line-through}.exdone li.e{background:color-mix(in srgb,var(--O) 14%,transparent)}
 </style>
 <main id="cal" class="view wrap hide">
-  <header class="ph"><small>HISTÓRICO</small><h2>Calendário</h2></header>
+  <header class="ph"><small>EVOLUÇÃO</small><h2>Seu histórico</h2><p class="sub">Calendário, últimos treinos e as fotos da semana, tudo num lugar só.</p></header>
   <div class="cal-lay">
     <section class="card cal-main">
       <div class="calhead"><button class="back" id="pm" aria-label="Mês anterior">‹</button><h2 id="calT"></h2><button class="back" id="nm" aria-label="Próximo mês">›</button></div>
@@ -696,6 +689,15 @@ h1,h2,h3{font-family:Barlow Condensed,"DM Sans",sans-serif;line-height:1.1;margi
       <div class="legend"><span><i style="background:var(--A)"></i>A · Perna</span><span><i style="background:var(--B)"></i>B · Superiores</span><span><i style="background:var(--C)"></i>C · Posterior</span><span><i style="background:var(--D)"></i>D · Costas</span><span><i style="background:var(--E)"></i>E · Core</span><span><i style="background:var(--O)"></i>+ · Outra</span><span><span class="lic" id="lgSnow"></span>Pausa</span></div>
     </section>
     <aside class="card detail" id="detail"></aside>
+  </div>
+  <section class="card ev-last" id="lastTr"></section>
+  <div class="ev-photos" id="evPh">
+  <header class="ev-h" id="evFotos"><small>FOTOS</small><h3>Foto da semana</h3><p class="sub">Uma foto por semana, sempre no mesmo lugar e com a mesma luz, para ver a mudança de verdade.</p></header>
+  <section class="card pg-week notl" id="pgWeek"></section>
+  <section class="card notl"><div class="ch"><h3>Antes e depois</h3><div class="tg2" role="group" aria-label="Pose" id="pgPose"></div></div><div id="pgCmp"></div></section>
+  <section class="card"><div class="ch"><h3>Todas as semanas</h3><span class="hint" id="pgCount" style="margin:0"></span></div><div class="pg-grid" id="pgGrid"></div></section>
+  <p class="pg-priv">🔒 Suas fotos ficam privadas: guardadas só na sua conta (no app do Claude) ou só neste aparelho (no site).</p>
+  <input type="file" id="pgFile" accept="image/*" class="hide">
   </div>
 </main>
 
@@ -793,8 +795,7 @@ h1,h2,h3{font-family:Barlow Condensed,"DM Sans",sans-serif;line-height:1.1;margi
   <button data-go="home" aria-current="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5 17.5 17.5M4 9l5-5M15 20l5-5M2.5 11.5l3-3M18.5 15.5l3-3M7 3l14 14"/></svg>Hoje</button>
   <button data-go="food"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8c-2-3-7-2-7 3 0 5 4 10 7 10s7-5 7-10c0-5-5-6-7-3z"/><path d="M12 8c0-2 1-4 3-5"/></svg>Comida</button>
   <button data-go="dash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Resumo</button>
-  <button data-go="prog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Progresso</button>
-  <button data-go="cal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Calendário</button>
+  <button data-go="cal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Evolução</button>
   <button data-go="plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>Plano</button>
 </nav>
 <div class="sheet hide" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT"><div class="sheet-in">
@@ -1034,7 +1035,7 @@ h1,h2,h3{font-weight:800;text-transform:uppercase;letter-spacing:.01em}
 /* ---------- boas-vindas / treino personalizado ---------- */
 [data-go][hidden]{display:none!important}
 body.pers .fix-only{display:none!important}
-body.off-food .bt-food,body.off-prog #btPh{display:none!important}
+body.off-food .bt-food,body.off-cal #btPh{display:none!important}
 .wiz{position:fixed;inset:0;z-index:90;background:color-mix(in srgb,var(--bg) 70%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);display:grid;place-items:center;padding:env(safe-area-inset-top) 0 0}
 .wz-in{width:min(680px,100%);height:min(860px,100%);background:var(--bg);border:1px solid var(--line);border-radius:30px;box-shadow:0 40px 100px -40px rgba(0,0,0,.45);display:flex;flex-direction:column;overflow:hidden;animation:wzIn .5s cubic-bezier(.2,1,.3,1)}
 @keyframes wzIn{from{opacity:0;transform:translateY(30px) scale(.97)}}
@@ -1131,6 +1132,11 @@ body.no-mob #mobC,body.no-pull #pull,body.no-pull .dbar,body.no-abs #abd,body.no
 html,body{max-width:100%;overflow-x:hidden}@supports(overflow:clip){html,body{overflow-x:clip}}
 .blob{right:0!important;max-width:60vw}
 @media(hover:none),(pointer:coarse){#spot,.spot{display:none!important}}
+.ev-last{margin-top:16px}.ev-h{margin:34px 0 12px;scroll-margin-top:96px}.ev-h small{display:block;font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--O)}.ev-h h3{font-family:Barlow Condensed,sans-serif;font-weight:800;text-transform:uppercase;font-size:clamp(30px,6vw,42px);line-height:.95;margin:4px 0 6px}.ev-h p.sub{margin:0;color:var(--soft)}
+.lt2{display:grid;gap:10px}@media(min-width:700px){.lt2{grid-template-columns:1fr 1fr}}
+.lt2-i{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;padding:12px;border-radius:18px;background:color-mix(in srgb,var(--c) 8%,var(--card));border:1px solid color-mix(in srgb,var(--c) 30%,var(--line))}
+.lt2-l{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:var(--c);color:#fff;font-family:Barlow Condensed,sans-serif;font-weight:800;font-size:24px}
+.lt2-i b{display:block}.lt2-i small{color:var(--soft);font-size:12px}.lt2-n{text-align:right}.lt2-n b{font-family:Barlow Condensed,sans-serif;font-size:22px}
 /* ---------- logo ---------- */
 .logo{display:flex;align-items:center;gap:9px;text-transform:none!important;font-style:normal}
 .lg-mark{width:32px;height:32px;flex:none;border-radius:9px;box-shadow:0 6px 16px -6px rgba(52,37,140,.6);transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
@@ -1643,8 +1649,7 @@ const CUST_MUS={};
 const TABS_OPT=[
   {k:'food',n:'Comida',c:'var(--ok)',d:'Marque todo dia se comeu bem ou mal, a água e as refeições. Fecha o anel verde do dia.',ic:'M12 8c-2-3-7-2-7 3 0 5 4 10 7 10s7-5 7-10c0-5-5-6-7-3zM12 8c0-2 1-4 3-5'},
   {k:'dash',n:'Resumo',c:'var(--B)',d:'Seus números: treinos da semana, corpo que acende com os músculos trabalhados, cargas e o mapa do ano.',ic:'M4 20V10M10 20V4M16 20v-7M22 20H2'},
-  {k:'prog',n:'Progresso',c:'var(--O)',d:'Tire 3 fotos por semana (frente, lado e costas) e compare o antes e depois com um controle deslizante. As fotos ficam só com você.',ic:'M4 8h3l2-3h6l2 3h3v11H4zM12 9.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 1 0 0-7'},
-  {k:'cal',n:'Calendário',c:'var(--D)',d:'Veja em cada dia qual treino você fez, a ofensiva de dias seguidos e registre outras atividades.',ic:'M3 5h18v16H3zM3 10h18M8 3v4M16 3v4'}];
+  {k:'cal',n:'Evolução',c:'var(--D)',d:'O calendário com o nome do treino de cada dia, seus últimos treinos e as fotos da semana (frente, lado e costas) com antes e depois. As fotos ficam só com você.',ic:'M3 5h18v16H3zM3 10h18M8 3v4M16 3v4'}];
 /* nome na saudação: treino fixo = Stein; personalizado = nome do cadastro */
 function nmS(){if(S.mode!=='pers')return 'Stein';const n=(S.name||(typeof sbUser!=='undefined'&&sbUser&&sbUser.user_metadata&&sbUser.user_metadata.name)||'').trim().split(/\s+/)[0];return n?n.charAt(0).toUpperCase()+n.slice(1):'você'}
 function PG(){return S.pullGoal||2}
@@ -1756,9 +1761,9 @@ function exPresc(e,p,l,i){const o=S.ov&&S.ov[l+i];if(o)return{t:o.s+' × '+esc(o
 
 /* ---------- navegação ---------- */
 let view='home';
-function go(v){const ORD=['home','work','food','dash','prog','cal','plan'],dr=ORD.indexOf(v)>=ORD.indexOf(view)?'r':'l';view=v;{const tv=$(v);if(tv)tv.dataset.dir=dr}{const TT={home:'Hoje',work:'Treino',food:'Comida',dash:'Resumo',prog:'Progresso',cal:'Calendário',plan:'Plano'},tt=$('topT');if(tt)tt.textContent=TT[v]||'';setTimeout(navInd,0)}{const tb=document.querySelector('.tabs');if(tb)tb.style.setProperty('--ti',Math.max(0,[...tb.querySelectorAll('button:not([hidden])')].map(b=>b.dataset.go).indexOf(v==='work'?'home':v)))}document.querySelectorAll('.view').forEach(m=>m.classList.toggle('hide',m.id!==v));
+function go(v){let toPh=false;if(v==='prog'){v='cal';toPh=true}const ORD=['home','work','food','dash','prog','cal','plan'],dr=ORD.indexOf(v)>=ORD.indexOf(view)?'r':'l';view=v;{const tv=$(v);if(tv)tv.dataset.dir=dr}{const TT={home:'Hoje',work:'Treino',food:'Comida',dash:'Resumo',prog:'Evolução',cal:'Evolução',plan:'Plano'},tt=$('topT');if(tt)tt.textContent=TT[v]||'';setTimeout(navInd,0)}{const tb=document.querySelector('.tabs');if(tb)tb.style.setProperty('--ti',Math.max(0,[...tb.querySelectorAll('button:not([hidden])')].map(b=>b.dataset.go).indexOf(v==='work'?'home':v)))}document.querySelectorAll('.view').forEach(m=>m.classList.toggle('hide',m.id!==v));
   document.querySelectorAll('[data-go]').forEach(b=>b.setAttribute('aria-current',String(b.dataset.go===v||(v==='work'&&b.dataset.go==='home'))));
-  window.scrollTo(0,0);if(v==='cal'){calAnim='in';renderCal()}if(v==='plan')renderPlan();if(v==='home')renderHome();if(v==='food'){fDay=today();renderFood();if($('ftShop').getAttribute('aria-selected')==='true')renderShop()}if(v==='dash')renderDash();if(v==='prog')renderProg();revealAll()}
+  window.scrollTo(0,0);if(v==='cal'){calAnim='in';renderCal();renderProg();renderLast2();if(toPh)setTimeout(()=>{const e=$('evFotos');if(e)e.scrollIntoView({behavior:'smooth',block:'start'})},350)}if(v==='plan')renderPlan();if(v==='home')renderHome();if(v==='food'){fDay=today();renderFood();if($('ftShop').getAttribute('aria-selected')==='true')renderShop()}if(v==='dash')renderDash();revealAll()}
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
 
 /* ---------- HOJE ---------- */
@@ -2503,6 +2508,8 @@ async function shrink(file){let bmp;try{bmp=await createImageBitmap(file,{imageO
 let pgWk=null,pgSlot=null,pgBusy=null,pgPose='f',pgA=null,pgB=null;
 const postD=p=>{if(!p)return '';if(p.d)return fmtD(p.d);if(p.t>1e12){const x=new Date(p.t);return pad(x.getDate())+'/'+pad(x.getMonth()+1)}return ''};
 const wkLabel=w=>{const n=Math.floor((parse(w)-monday(parse(firstDay())))/864e5/7)+1;return (n>=1?'Semana '+n+' · ':'')+fmtD(w)};
+function renderLast2(){const box=$('lastTr');if(!box)return;const es=[];Object.keys(S.days||{}).sort().reverse().forEach(k=>(S.days[k]||[]).slice().reverse().forEach(e=>{if(e.w&&e.w!=='O'&&es.length<2)es.push([k,e])}));
+  box.innerHTML='<div class="ch"><h3>Últimos treinos</h3><span class="hint" style="margin:0">'+(es.length?'os 2 mais recentes':'')+'</span></div>'+(es.length?'<div class="lt2">'+es.map(([k,e])=>{const w=W[e.w]||{name:'Treino'},m=Math.round((e.secs||0)/60);return '<div class="lt2-i" style="--c:var(--'+e.w+')"><span class="lt2-l">'+e.w+'</span><div><b>'+esc(w.name)+'</b><small>'+fmtD(k)+' · '+ago(k)+'</small></div><div class="lt2-n"><b>'+(e.done||0)+'/'+(e.total||0)+'</b><small>'+(m?m+' min':'feitos')+'</small></div></div>'}).join('')+'</div>':'<p class="empty" style="margin:0">Ainda não tem treino registrado. Quando finalizar o primeiro, ele aparece aqui.</p>')}
 function renderProg(){if(!pgWk)pgWk=key(monday(new Date()));S.photos=S.photos||{};const cur=key(monday(new Date())),ph=S.photos[pgWk]||{},n=POSES.filter(x=>ph[x[0]]).length;
   const pv=new Date(parse(pgWk));pv.setDate(pv.getDate()+6);const ms=(S.meas||[]).filter(x=>x.peso&&x.d>=pgWk&&x.d<=key(pv)).pop();
   $('pgWeek').innerHTML='<div class="pg-nav"><button class="back" id="pgPrev" aria-label="Semana anterior">‹</button><div><small>'+(pgWk===cur?'ESTA SEMANA':'SEMANA DE '+fmtD(pgWk))+'</small><h3>'+wkLabel(pgWk)+'</h3></div><button class="back" id="pgNext" aria-label="Próxima semana"'+(pgWk>=cur?' disabled style="opacity:.3"':'')+'>›</button></div>'+
@@ -2545,7 +2552,7 @@ function renderPgGrid(){const ws=Object.keys(S.photos||{}).sort().reverse(),tot=
   $('pgGrid').innerHTML=ws.length?ws.map(w=>'<article class="pg-card"><div class="pg-thumbs">'+POSES.map(([k,nm])=>S.photos[w][k]?'<button class="pg-th" data-ph data-wk="'+w+'" data-ps="'+k+'" aria-label="Ver foto '+nm+'"><img data-wk="'+w+'" data-ps="'+k+'" alt=""></button>':'<span class="pg-th none">'+nm+'</span>').join('')+'</div><b>'+wkLabel(w)+'</b><small>'+Object.keys(S.photos[w]).length+'/3 fotos'+(()=>{const ds=Object.values(S.photos[w]).map(postD).filter(Boolean);return ds.length?' · postadas em '+[...new Set(ds)].join(', '):''})()+'</small><button class="pg-go" data-gw="'+w+'">editar</button></article>').join('')
     :'<p class="empty">Nenhuma foto ainda. Comece pela foto de frente desta semana!</p>';
   $('pgGrid').querySelectorAll('.pg-th[data-wk]').forEach(b=>b.onclick=()=>openPhoto(b.dataset.wk,b.dataset.ps));
-  $('pgGrid').querySelectorAll('[data-gw]').forEach(b=>b.onclick=()=>{pgWk=b.dataset.gw;renderProg();scrollTo({top:0,behavior:'smooth'})});
+  $('pgGrid').querySelectorAll('[data-gw]').forEach(b=>b.onclick=()=>{pgWk=b.dataset.gw;renderProg();$('evFotos').scrollIntoView({behavior:'smooth',block:'start'})});
   fillImgs($('pgGrid'))}
 
 /* ---------- COR DE DESTAQUE E APP ---------- */
@@ -2863,7 +2870,7 @@ function showDone(e,k){const sh=$('dSheet');sh.style.setProperty('--c','var(--'+
 function toast(m){let t=document.getElementById('toast');if(!t){t=document.createElement('div');t.id='toast';t.setAttribute('role','status');t.style.cssText='position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:70;background:#111;color:#fff;padding:12px 18px;border-radius:999px;font-weight:500;font-size:15px;max-width:90vw;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.25);transition:opacity .3s;pointer-events:none';document.body.append(t)}t.style.transition='opacity .3s,transform .4s cubic-bezier(.2,1.4,.4,1)';t.textContent=m;t.style.opacity=1;t.style.transform='translateX(-50%) translateY(0)';clearTimeout(t._h);t._h=setTimeout(()=>{t.style.opacity=0;t.style.transform='translateX(-50%) translateY(12px)'},2800)}
 function confetti(){const c=['#ff5d73','#f29a1d','#0fae9e','#3b82f6','#7c5cff'];for(let i=0;i<60;i++){const p=document.createElement('i');p.style.cssText='position:fixed;z-index:80;top:-10px;left:'+Math.random()*100+'vw;width:8px;height:12px;border-radius:2px;background:'+c[i%5]+';pointer-events:none';document.body.append(p);p.animate([{transform:'translate(0,0) rotate(0)'},{transform:'translate('+(Math.random()*120-60)+'px,'+(innerHeight+40)+'px) rotate('+Math.random()*720+'deg)'}],{duration:1400+Math.random()*1200,easing:'cubic-bezier(.2,.6,.4,1)'}).onfinish=()=>p.remove()}}
 
-function renderAll(){renderStreak();if(view==='dash')renderDash();if(view==='food')renderFood();if(view==='home')renderHome();if(view==='cal')renderCal();if(view==='plan')renderPlan()}
+function renderAll(){renderStreak();if(view==='dash')renderDash();if(view==='food')renderFood();if(view==='home')renderHome();if(view==='cal'){renderCal();renderProg();renderLast2()}if(view==='plan')renderPlan()}
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
 function revealAll(){document.querySelectorAll('.rv:not(.in)').forEach(el=>io.observe(el))}
 renderHome();revealAll();setTimeout(maybeWiz,500);
