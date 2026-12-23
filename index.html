@@ -1097,7 +1097,7 @@ body.off-food .bt-food,body.off-prog #btPh{display:none!important}
 .ac-out{width:100%;margin-top:14px;min-height:48px;border-radius:14px;border:1.5px solid color-mix(in srgb,var(--A) 40%,var(--line));color:var(--A);font-weight:800;display:flex;align-items:center;justify-content:center;gap:8px;transition:background .2s}.ac-out:hover{background:color-mix(in srgb,var(--A) 10%,transparent)}.ac-out svg{width:20px}
 .au-note{display:grid;gap:6px;padding:16px;border-radius:18px;background:color-mix(in srgb,var(--B) 12%,var(--card));border:1px solid color-mix(in srgb,var(--B) 35%,var(--line));margin:4px 0 14px}.au-note span{font-size:14px;color:var(--soft);line-height:1.45}.au-note a{justify-self:start;margin-top:6px;padding:10px 16px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:800;text-decoration:none}.au-off{opacity:.45;pointer-events:none}
 #fcBars i.m{opacity:.55}#fcBars i.m.d,#fcBars i.m.c{opacity:1}
-body.no-pull #pull,body.no-pull .dbar,body.no-abs #abd,body.no-abs #abdW{display:none!important}.su-sw{display:block}.su-sw .sw{display:block}
+body.no-mob #mobC,body.no-pull #pull,body.no-pull .dbar,body.no-abs #abd,body.no-abs #abdW{display:none!important}.su-sw{display:block}.su-sw .sw{display:block}
 .wcard.wnew{--c:var(--soft);border:2px dashed var(--line);background:transparent;box-shadow:none;display:grid;align-content:center;justify-items:center;text-align:center;color:var(--ink)}
 .wcard.wnew::before,.wcard.wnew::after{display:none}.wn-plus{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;background:var(--tint);font-size:26px;font-weight:700;margin-bottom:8px}
 .wcard.wnew small{color:var(--soft)}.wcard.wnew:hover{border-color:var(--ink)}
@@ -1109,6 +1109,18 @@ body.no-pull #pull,body.no-pull .dbar,body.no-abs #abd,body.no-abs #abdW{display
 .su-sw{position:relative;cursor:pointer}.su-sw input{position:absolute;opacity:0;pointer-events:none}.su-sw input:checked+.sw{background:var(--c)}.su-sw input:checked+.sw::after{transform:translateX(20px)}
 .su-kg{display:flex;align-items:center;gap:6px}.su-kg input{width:100px;height:40px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);text-align:center;font-weight:800;font-size:16px;color:var(--ink)}.su-kg span{color:var(--soft);font-weight:700}.su-kg button{height:40px;padding:0 12px;border-radius:12px;background:var(--ink);color:var(--bg);font-weight:800}
 .ac-del{width:100%;margin-top:8px;min-height:44px;border-radius:14px;color:var(--soft);font-weight:700;font-size:14px}.ac-del:hover{color:var(--A)}.ac-del.armed{background:var(--A);color:#fff}.ac-start{font-size:12px;color:var(--soft);text-align:center;margin:10px 0 0}
+#fcBars i.m{background:color-mix(in srgb,var(--C) 30%,var(--line));opacity:1}#fcBars i.m.d{background:var(--C)}#fcBars i.m.c{background:var(--C);box-shadow:0 0 0 2px color-mix(in srgb,var(--C) 35%,transparent)}
+#focus.is-mob .fc-card{background:color-mix(in srgb,var(--C) 7%,var(--card));border-color:color-mix(in srgb,var(--C) 40%,var(--line))}
+.fc-warm{color:var(--C)!important}
+.wz-step[data-dir=n]{animation:none}
+.wz-opt{transition:border-color .2s,background .2s,transform .2s}.wz-opt:hover{border-color:var(--ink);transform:translateY(-2px)}
+.wz-ghost{transition:border-color .2s,background .2s,transform .2s}.wz-ghost:hover{border-color:var(--ink);background:var(--tint);transform:translateY(-2px)}
+.wz-go{transition:transform .25s,opacity .25s,box-shadow .25s}.wz-go:not(:disabled):hover{box-shadow:0 12px 26px -12px var(--ink)}
+.wz-wtb,.wz-li,.wz-add,.wz-gs button,.wz-apply,.wz-st button,.wz-del,.wz-back,.wz-x{transition:transform .2s,border-color .2s,background .2s}.wz-wtb:hover,.wz-gs button:hover{border-color:var(--ink)}.wz-add:hover{background:color-mix(in srgb,var(--c) 8%,transparent)}.wz-st button:hover{background:var(--tint)}
+.wz-all{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-radius:18px;background:var(--tint);margin:0 0 12px}.wz-all small{display:block;font-size:11px;font-weight:700;letter-spacing:.1em;color:var(--soft)}.wz-all span{font-size:12px;color:var(--soft)}
+.wz-apply{height:40px;padding:0 14px;border-radius:12px;background:var(--ink);color:var(--bg);font-weight:800;font-size:13px}.wz-apply:hover{transform:translateY(-1px)}
+#exList{align-items:stretch!important}#exList .ex{display:flex;flex-direction:column}#exList .ex-body{flex:1}
+.wz-rp.t input{width:70px;font-size:15px}
 /* ---------- logo ---------- */
 .logo{display:flex;align-items:center;gap:9px;text-transform:none!important;font-style:normal}
 .lg-mark{width:32px;height:32px;flex:none;border-radius:9px;box-shadow:0 6px 16px -6px rgba(52,37,140,.6);transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
@@ -1557,6 +1569,11 @@ const A={
  bridge:{K:[{p:[104,132],t:180,w:[80,138],eb:-1,f:[128,138]},{p:[104,112],t:150}],d:2.4,hold:3},
  hang_knees:{K:[{p:[100,90],t:-90,w:[100,20],f:[100,136]},{f:[120,96]}],d:2.4,pr:BAR},
  iso_top:{side:0,K:[{p:[100,66],t:-90,e1:[118,34],w1:[110,20],e2:[82,34],w2:[90,20],f1:[103,110],f2:[97,110]},{p:[100,68]}],d:1.2,hold:1,pr:BAR},
+ esteira:{cyc:1,K:[{p:[100,90],t:-84,f1:[116,134],f2:[86,134],w1:[90,108],w2:[112,104],eb1:1,eb2:1},{f1:[101,134],f2:[103,122],w1:[100,110],w2:[100,110]},{f1:[86,134],f2:[116,134],w1:[112,104],w2:[90,108]},{f1:[103,122],f2:[101,134],w1:[100,110],w2:[100,110]}],d:1.1,pr:'<rect x="58" y="135" width="96" height="6" rx="3" '+S+'/><line x1="150" y1="136" x2="142" y2="78" '+SK+'/><line x1="142" y1="80" x2="124" y2="86" '+SK+'/>'},
+ escada:{cyc:1,K:[{p:[100,84],t:-84,w:[122,90],f1:[112,110],f2:[98,128]},{p:[100,90],f1:[112,122],f2:[98,116]}],d:1.2,pr:'<polyline points="76,141 76,128 92,128 92,116 108,116 108,104 124,104 124,92 140,92" fill="none" stroke="var(--line)" stroke-width="5" stroke-linejoin="round"/><line x1="132" y1="141" x2="126" y2="86" '+SK+'/>'},
+ eliptico:{cyc:1,K:[{p:[100,86],t:-86,f1:[116,128],f2:[86,132],w1:[118,84],w2:[104,96]},{f1:[102,124],f2:[100,134],w1:[112,90],w2:[110,90]},{f1:[86,132],f2:[116,128],w1:[104,96],w2:[118,84]},{f1:[100,134],f2:[102,124],w1:[110,90],w2:[112,90]}],d:1.4,pr:'<ellipse cx="101" cy="131" rx="20" ry="6" fill="none" stroke="var(--line)" stroke-width="3"/><line x1="140" y1="141" x2="124" y2="78" '+SK+'/>'},
+ remo:{K:[{p:[96,124],t:-98,w:[120,108],f:[128,128],eb:1},{p:[74,124],t:-122,w:[90,100],f:[134,130]}],d:2,hold:1,at:[{c:'w1',r:4}],pr:'<line x1="40" y1="132" x2="150" y2="132" stroke="var(--line)" stroke-width="5" stroke-linecap="round"/><circle cx="152" cy="116" r="12" fill="none" stroke="var(--line)" stroke-width="4"/>'},
+ corda:{side:0,K:[{p:[100,92],t:-90,w1:[116,104],w2:[84,104],eb1:-1,eb2:1,...FS},{p:[100,84],f1:[104,128],f2:[96,128],k1:[104,106],k2:[96,106]}],d:.8,hold:0,pr:'<path d="M84 104Q100 152 116 104" fill="none" stroke="var(--soft)" stroke-width="2"/>'},
  core_mob:{side:0,K:[{p:[100,92],t:-74,w1:[124,100],w2:[126,28],k1:[108,114],f1:[112,136],k2:[92,114],f2:[88,136]},{t:-106,w1:[76,100],w2:[74,28]}],d:3,hold:3}
 };
 A.adu={...A.abd_open,K:[{...A.abd_open.K[0],...A.abd_open.K[1]},{k1:[106,112],f1:[104,136],k2:[94,112],f2:[96,136]}]};
@@ -1586,10 +1603,14 @@ const animOf=e=>e.an||ANIM_OF[e.img]||'';
 const W_FIX=JSON.parse(JSON.stringify(W)),ALL_FIX=['A','B','C','D','E'],L_FIX=['A','B','C','D'],ROT_FIX=['A','B','C','A','D','C'];
 const GRP_OF={A:'Perna',B:'Superiores',C:'Perna',D:'Costas e braço',E:'Abdômen'};
 const LIB=(()=>{const seen={},out=[];for(const l of ALL_FIX)W_FIX[l].ex.forEach(e=>{const id=e.img||e.an;if(!id||seen[id+e.n])return;seen[id+e.n]=1;
-  const g=/abdominal|prancha/i.test(e.n)?'Abdômen':e.an?'Cardio e mobilidade':/panturrilha/i.test(e.n)?'Perna':GRP_OF[l];out.push({id:id+':'+out.length,n:e.n,img:e.img,an:e.an,note:e.note,g})});return out})();
+  const g=/abdominal|prancha/i.test(e.n)?'Abdômen':e.an==='bike'?'Cardio':e.an?'Mobilidade':/panturrilha/i.test(e.n)?'Perna':GRP_OF[l];out.push({id:id+':'+out.length,n:e.n,img:e.img,an:e.an,note:e.note,g})});
+  [['esteira','Esteira','Caminhada ou corrida leve, no ritmo que der para conversar.'],['escada','Escada','Suba no seu ritmo, sem se apoiar demais nas mãos.'],['eliptico','Elíptico','Movimento contínuo, braços e pernas juntos.'],['remo','Remo','Empurre com as pernas, depois puxe com os braços.'],['corda','Pular corda','Saltos baixos, na ponta dos pés.'],['jacks','Polichinelo','Ritmo leve e constante.']].forEach(([an,n,note])=>out.push({id:an+':c'+out.length,n,an,note,g:'Cardio'}));
+  return out})();
 const LIB_BY={};LIB.forEach(x=>LIB_BY[x.id]=x);
-const LIB_G=['Perna','Superiores','Costas e braço','Abdômen','Cardio e mobilidade'];
-const MUS_G={'Perna':{quadriceps:2,posterior:1.5,gluteo:2,adutor:1,panturrilha:1},'Superiores':{peito:2,ombro:2,triceps:2},'Costas e braço':{costas:2,biceps:2,lombar:1,trapezio:.5},'Abdômen':{abdomen:2,obliquo:1.5},'Cardio e mobilidade':{}};
+/* mobilidade também entra na lista (ids estáveis no fim) */
+function libAddMob(){if(LIB.some(x=>x.g==='Mobilidade'&&x.id.startsWith('m:')))return;for(const k in MOBX){const m=MOBX[k];const x={id:'m:'+k,n:m.n,an:k,note:m.d,g:'Mobilidade',r:m.r};LIB.push(x);LIB_BY[x.id]=x}}
+const LIB_G=['Perna','Superiores','Costas e braço','Abdômen','Cardio','Mobilidade'];
+const MUS_G={'Perna':{quadriceps:2,posterior:1.5,gluteo:2,adutor:1,panturrilha:1},'Superiores':{peito:2,ombro:2,triceps:2},'Costas e braço':{costas:2,biceps:2,lombar:1,trapezio:.5},'Abdômen':{abdomen:2,obliquo:1.5},'Cardio':{quadriceps:.6,panturrilha:.8},'Mobilidade':{}};
 const CUST_MUS={};
 const TABS_OPT=[
   {k:'food',n:'Comida',c:'var(--ok)',d:'Marque todo dia se comeu bem ou mal, a água e as refeições. Fecha o anel verde do dia.',ic:'M12 8c-2-3-7-2-7 3 0 5 4 10 7 10s7-5 7-10c0-5-5-6-7-3zM12 8c0-2 1-4 3-5'},
@@ -1601,23 +1622,24 @@ function nmS(){if(S.mode!=='pers')return 'Stein';const n=(S.name||(typeof sbUser
 function PG(){return S.pullGoal||2}
 function pullOn(){return S.pullOn!==false}
 function absOn(){return S.absOn!==false}
+function mobOn(){return S.mobOn!==false}
 function gGoal(){return S.goal>=30?S.goal:(S.mode==='pers'?0:70)}
 function tabOn(k){return !S.tabs||S.tabs[k]!==false}
 function applyMode(){const pers=S.mode==='pers'&&Array.isArray(S.custom)&&S.custom.some(w=>w.ex.length);
   for(const l of ALL_FIX)W[l]=JSON.parse(JSON.stringify(W_FIX[l]));
   let letters=ALL_FIX.slice(),rot=ROT_FIX.slice(),lt=L_FIX.slice();for(const k in CUST_MUS)delete CUST_MUS[k];
   if(pers){letters=[];S.custom.filter(w=>w.ex.length).slice(0,5).forEach((w,i)=>{const l=ALL_FIX[i];letters.push(l);
-      const ex=w.ex.map(x=>{const b=LIB_BY[x.id];if(!b)return null;return{n:b.n,img:b.img,an:b.an,note:b.note,fix:x.s+' × '+x.r,sets:x.s}}).filter(Boolean);
+      if(w.ex.some(x=>/^m:/.test(x.id)))try{libAddMob()}catch(e){}const ex=w.ex.map(x=>{const b=LIB_BY[x.id];if(!b)return null;return{n:b.n,img:b.img,an:b.an,note:b.note,fix:x.s+' × '+x.r,sets:x.s}}).filter(Boolean);
       W[l]={name:w.name,full:[...new Set(w.ex.map(x=>(LIB_BY[x.id]||{}).g).filter(Boolean))].join(', '),ex};
       const m={};w.ex.forEach(x=>{const g=MUS_G[(LIB_BY[x.id]||{}).g]||{};for(const q in g)m[q]=(m[q]||0)+g[q]});const mx=Math.max(1,...Object.values(m));for(const q in m)m[q]=Math.round(m[q]/mx*3*10)/10;CUST_MUS[l]=m});
     rot=letters.slice();lt=letters.slice()}
   ALL.splice(0,ALL.length,...letters);L.splice(0,L.length,...lt);ROT.splice(0,ROT.length,...rot);
-  document.body.classList.toggle('pers',pers);document.body.classList.toggle('no-pull',!pullOn());document.body.classList.toggle('no-abs',!absOn());
+  document.body.classList.toggle('pers',pers);document.body.classList.toggle('no-pull',!pullOn());document.body.classList.toggle('no-abs',!absOn());document.body.classList.toggle('no-mob',!mobOn());
   TABS_OPT.forEach(t=>{const on=tabOn(t.k);document.body.classList.toggle('off-'+t.k,!on);document.querySelectorAll('[data-go="'+t.k+'"]').forEach(b=>b.hidden=!on)});
   const tb=document.querySelector('.tabs');if(tb)tb.style.setProperty('--tn',tb.querySelectorAll('button:not([hidden])').length)}
 function musOf(l){return S.mode==='pers'&&CUST_MUS[l]||MUS_W[l]}
 
-const CARDIO=['Bike','Esteira','Transport','Simulador de remo','Air bike','Escada','Elíptico'];
+const CARDIO=['Bike','Esteira','Escada','Elíptico','Transport','Simulador de remo','Air bike','Pular corda'];
 const MESES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
 
 /* ---------- datas locais ---------- */
@@ -1634,8 +1656,13 @@ const ACTS=[{id:'dance',n:'Just Dance',ic:'<svg viewBox="0 0 24 24" fill="none" 
   {id:'caminhada',n:'Caminhada',ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4" r="2"/><path d="M10 21l2-7 3 3v4M9 11l3-3 3 3 2 1M12 8l-1 6"/></svg>'},
   {id:'bike',n:'Bike',ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="17" r="3.5"/><circle cx="18.5" cy="17" r="3.5"/><path d="M5.5 17l4-7h6l3 7M9.5 10L8 7H6M15.5 10l-2-4h3"/></svg>'},
   {id:'danca',n:'Dança',ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>'},
+  {id:'esteira',n:'Esteira',ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4" r="2"/><path d="M9 20l2-6 3 2v3M8 11l3-3 3 2 2 2M3 21h18"/></svg>'},
+  {id:'escada',n:'Escada',ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h5v-5h5v-5h5V6h3"/></svg>'},
+  {id:'eliptico',n:'Elíptico',ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="17" rx="7" ry="3"/><path d="M12 14V4M8 6l4-2 4 2"/></svg>'},
+  {id:'remo',n:'Remo',ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18h18M6 18l4-6h5M15 12l3-4"/><circle cx="9" cy="8" r="2"/></svg>'},
+  {id:'corda',n:'Pular corda',ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2"/><path d="M12 7v7M9 21l3-7 3 7M5 9q7 16 14 0"/></svg>'},
   {id:'outra',n:'Outra',ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>'}];
-const actName=e=>e.act==='outra'&&e.txt?e.txt:(ACTS.find(a=>a.id===e.act)||ACTS[5]).n;
+const actName=e=>e.act==='outra'&&e.txt?e.txt:(ACTS.find(a=>a.id===e.act)||ACTS.find(a=>a.id==='outra')).n;
 const MEAS=[{k:'peso',n:'Peso',u:'kg',id:'mPeso'},{k:'cintura',n:'Cintura',u:'cm',id:'mCintura'},{k:'quadril',n:'Quadril',u:'cm',id:'mQuadril'},{k:'coxa',n:'Coxa',u:'cm',id:'mCoxa'},{k:'braco',n:'Braço',u:'cm',id:'mBraco'}];
 const SHOP0={Comida:['Salada (alface, rúcula, tomate)','Frutas da semana','Pão integral','Proteína (frango, carne)','Ovos','Feijão','Arroz integral','Iogurte natural','Whey protein','Café'],
   Limpeza:['Amaciante','Sabão em pó','Detergente','Desinfetante','Água sanitária','Esponja','Saco de lixo'],Outros:[]};
@@ -1664,12 +1691,12 @@ function clean(o){const out={ov:{},start:typeof o.start==='string'?o.start:null,
   for(const k in (o.food||{})){if(!/^\d{4}-\d\d-\d\d$/.test(k))continue;const f=o.food[k]||{};out.food[k]={m:(Array.isArray(f.m)?f.m:[]).filter(x=>['cafe','almoco','lanche','jantar'].includes(x)),p:f.p==='prot'?'prot':'ovo',j:f.j==='whey'?'whey':'almoco',l:f.l==='iogurte'?'iogurte':'fruta',w:Math.min(16,Math.max(0,+f.w||0)),v:['bem','besteira'].includes(f.v)?f.v:'',obs:typeof f.obs==='string'?f.obs.slice(0,600):''}}for(const k in (o.days||{})){if(!/^\d{4}-\d\d-\d\d$/.test(k))continue;const arr=(o.days[k]||[]).filter(e=>e&&(/^[A-E]$/.test(e.w)||e.w==='O')).map(e=>e.w==='O'?({w:'O',act:ACTS.some(a=>a.id===e.act)?e.act:'outra',txt:typeof e.txt==='string'?e.txt.replace(/[<>]/g,'').slice(0,30):'',secs:Math.min(36000,Math.max(0,+e.secs||0)),kcal:Math.min(9999,Math.max(0,Math.round(+e.kcal||0)))}):({w:e.w,secs:+e.secs||0,done:+e.done||0,total:+e.total||0,cardio:CARDIO.includes(e.cardio)?e.cardio:'',pre:!!e.pre,pos:!!e.pos,cmin:Math.min(600,Math.max(0,+e.cmin||0)),cdid:!!e.cdid,cno:!!e.cno,mob:!!e.mob,mmin:Math.min(600,Math.max(0,+e.mmin||0)),mno:!!e.mno,kcal:Math.min(9999,Math.max(0,Math.round(+e.kcal||0))),skip:Math.min(30,Math.max(0,Math.round(+e.skip||0))),ex:(Array.isArray(e.ex)?e.ex:[]).filter(x=>x&&typeof x.n==='string').slice(0,30).map(x=>({n:x.n.replace(/[<>]/g,'').slice(0,40),t:typeof x.t==='string'?x.t.replace(/[<>]/g,'').slice(0,40):'',s:['x','s','e'].includes(x.s)?x.s:'x'})),pl:Math.min(6,Math.max(0,Math.round(+e.pl||0))),ps:Math.min(10,Math.max(0,Math.round(+e.ps||0))),pt:(Array.isArray(e.pt)?e.pt:[]).map(x=>Math.min(600,Math.max(0,Math.round(+x||0)))).filter(x=>x>0).slice(0,10),pc:Math.min(9,Math.max(0,Math.round(+e.pc||0))),pn:(Array.isArray(e.pn)?e.pn:[]).filter(x=>typeof x==='string').map(x=>x.replace(/[<>]/g,'').slice(0,40)).slice(0,4),mx:(Array.isArray(e.mx)?e.mx:[]).filter(x=>typeof x==='string').map(x=>x.replace(/[<>]/g,'').slice(0,40)).slice(0,8)}));if(arr.length)out.days[k]=arr}
   out.name=typeof o.name==='string'?o.name.replace(/[<>&"]/g,'').slice(0,40):'';
   out.mode=['fixo','pers'].includes(o.mode)?o.mode:'';
-  out.custom=(Array.isArray(o.custom)?o.custom:[]).slice(0,5).map(w=>({name:String((w&&w.name)||'').replace(/[<>&"]/g,'').slice(0,28)||'Meu treino',ex:(Array.isArray(w&&w.ex)?w.ex:[]).filter(x=>x&&LIB_BY[x.id]).slice(0,16).map(x=>({id:x.id,s:Math.min(8,Math.max(1,Math.round(+x.s)||3)),r:String(x.r||'10').replace(/[<>&"']/g,'').slice(0,10)||'10'}))}));
+  out.custom=(Array.isArray(o.custom)?o.custom:[]).slice(0,5).map(w=>({name:String((w&&w.name)||'').replace(/[<>&"]/g,'').slice(0,28)||'Meu treino',ex:(Array.isArray(w&&w.ex)?w.ex:[]).filter(x=>x&&(LIB_BY[x.id]||/^m:[a-z_]+$/.test(x.id))).slice(0,16).map(x=>({id:x.id,s:Math.min(8,Math.max(1,Math.round(+x.s)||3)),r:String(x.r||'10').replace(/[<>&"']/g,'').slice(0,10)||'10'}))}));
   out.tabs={};TABS_OPT.forEach(t=>{out.tabs[t.k]=!(o.tabs&&o.tabs[t.k]===false)});
   out.loads={};for(const k in (o.loads||{})){if(!/^[A-D]\d{1,2}$/.test(k)||!Array.isArray(o.loads[k]))continue;const a=o.loads[k].filter(x=>x&&/^\d{4}-\d\d-\d\d$/.test(x.d)&&isFinite(+x.kg)).map(x=>({d:x.d,kg:Math.min(500,Math.max(0,+x.kg))})).slice(-60);if(a.length)out.loads[k]=a}
   out.meas=(Array.isArray(o.meas)?o.meas:[]).filter(m=>m&&/^\d{4}-\d\d-\d\d$/.test(m.d)).map(m=>{const r={d:m.d};MEAS.forEach(f=>{const v=+m[f.k];if(v>0&&v<500)r[f.k]=Math.round(v*10)/10});return r}).slice(-120);
   const sh=o.shop||{};out.shop={wk:/^\d{4}-\d\d-\d\d$/.test(sh.wk)?sh.wk:'',v:sh.v===2?2:1,secs:(Array.isArray(sh.secs)?sh.secs:[]).filter(x=>typeof x==='string'&&x.trim()).map(x=>x.replace(/[<>]/g,'').trim().slice(0,20)).slice(0,12),items:(Array.isArray(sh.items)?sh.items:[]).filter(i=>i&&typeof i.t==='string').map(i=>({t:i.t.replace(/[<>]/g,'').slice(0,40),on:!!i.on,c:!!i.c,s:typeof i.s==='string'?i.s.replace(/[<>]/g,'').slice(0,20):''})).slice(0,150)};if(!sh.items)out.shop=null;
-  out.v310=o.v310?1:0;out.photos={};for(const w in (o.photos||{})){if(!/^\d{4}-\d\d-\d\d$/.test(w))continue;const x=o.photos[w]||{},y={};['f','l','c'].forEach(k=>{const q=x[k];if(q&&((typeof q.id==='string'&&/^[\w-]{1,100}$/.test(q.id))||(typeof q.lk==='string'&&/^p[\w-]{1,60}$/.test(q.lk))))y[k]={id:q.id||'',lk:q.lk||'',t:+q.t||0,d:/^\d{4}-\d\d-\d\d$/.test(q.d||'')?q.d:''}});if(Object.keys(y).length)out.photos[w]=y}out.goal=(+o.goal>=30&&+o.goal<=300)?Math.round(+o.goal*10)/10:(o.goal===0?0:70);out.pullOn=o.pullOn!==false;out.absOn=o.absOn!==false;out.pullGoal=Math.min(4,Math.max(1,Math.round(+o.pullGoal)||2));
+  out.v310=o.v310?1:0;out.photos={};for(const w in (o.photos||{})){if(!/^\d{4}-\d\d-\d\d$/.test(w))continue;const x=o.photos[w]||{},y={};['f','l','c'].forEach(k=>{const q=x[k];if(q&&((typeof q.id==='string'&&/^[\w-]{1,100}$/.test(q.id))||(typeof q.lk==='string'&&/^p[\w-]{1,60}$/.test(q.lk))))y[k]={id:q.id||'',lk:q.lk||'',t:+q.t||0,d:/^\d{4}-\d\d-\d\d$/.test(q.d||'')?q.d:''}});if(Object.keys(y).length)out.photos[w]=y}out.goal=(+o.goal>=30&&+o.goal<=300)?Math.round(+o.goal*10)/10:(o.goal===0?0:70);out.pullOn=o.pullOn!==false;out.absOn=o.absOn!==false;out.mobOn=o.mobOn!==false;out.pullGoal=Math.min(4,Math.max(1,Math.round(+o.pullGoal)||2));
   out.rest={};for(const k in (o.rest||{})){if(!/^\d{4}-\d\d-\d\d$/.test(k))continue;const r=o.rest[k]||{};out.rest[k]={r:RSN.some(x=>x.id===r.r)?r.r:'outro',txt:typeof r.txt==='string'?r.txt.replace(/[<>]/g,'').slice(0,40):''}}
   out.badges=(Array.isArray(o.badges)?o.badges:[]).filter(b=>typeof b==='string'&&/^[a-z0-9]{1,12}$/.test(b)).slice(0,50);
   out.abs={};for(const k in (o.abs||{})){if(/^\d{4}-\d\d-\d\d$/.test(k)&&o.abs[k])out.abs[k]=1}out.pull=Math.min(6,Math.max(1,Math.round(+o.pull||1)));out.pullBest=Math.min(600,Math.max(0,Math.round(+o.pullBest||0)));
@@ -1874,7 +1901,8 @@ const MOBX={
  side_bend:{n:'Inclinação lateral',r:'8 cada lado',d:'Em pé, um braço para cima: incline o tronco para o lado e volte devagar.'},
  cobra:{n:'Cobra',r:'8 com pausa',d:'De barriga para baixo, empurre o chão e levante o peito, deixando o quadril no chão.'}};
 const MOB_OF={A:['jacks','hip_circle','deep_squat','ankle','bridge'],C:['jacks','hamstring','hip_circle','bridge','cat_cow'],B:['jacks','arm_circles','arm_swing','thoracic','cat_cow'],D:['arm_circles','cat_cow','thoracic','cobra','arm_swing'],E:['cat_cow','cobra','side_bend','hip_circle','bridge']};
-function renderMob(l){const box=$('mobC'),ks=MOB_OF[l]||MOB_OF.A;ses.mobDone=ses.mobDone||[];const n=ks.filter(k=>ses.mobDone.includes(k)).length;
+function mobKeys(l){if(S.mode==='pers'&&W[l]&&W[l].ex){const c={};W[l].ex.forEach(e=>{const b=LIB.find(x=>x.n===e.n);const g=b&&b.g;if(g)c[g]=(c[g]||0)+1});const top=Object.keys(c).filter(g=>g!=='Cardio'&&g!=='Mobilidade').sort((a,b)=>c[b]-c[a])[0];return MOB_OF[{'Perna':'A','Superiores':'B','Costas e braço':'D','Abdômen':'E'}[top]||'A']}return MOB_OF[l]||MOB_OF.A}
+function renderMob(l){const box=$('mobC'),ks=mobKeys(l);ses.mobDone=ses.mobDone||[];const n=ks.filter(k=>ses.mobDone.includes(k)).length;
   const slides=ks.map((k,i)=>{const m=MOBX[k],d=ses.mobDone.includes(k);return '<section class="car-slide'+(d?' done':'')+'"><div class="cs-tag"><span>'+(i+1)+' DE '+ks.length+'</span>'+(d?'<b>✓ FEITO</b>':'')+'</div><figure class="pl-anim">'+FIG.svg(k)+'</figure><h3>'+m.n+'</h3><span class="chip">'+m.r+'</span><p class="ex-note" style="margin-top:8px">'+m.d+'</p><button class="mdone" data-mk="'+k+'" aria-pressed="'+d+'">'+(d?'✓ Feito':'Fiz este')+'</button></section>'});
   box.innerHTML='<div class="mob-h"><div><small>MOBILIDADE · TREINO '+l+'</small><h3>'+(n===ks.length?'Corpo aquecido! ✓':'Solte o corpo antes de começar')+'</h3></div><span class="mob-n">'+n+'/'+ks.length+'</span></div><div class="mob-bar"><i style="width:'+(n/ks.length*100)+'%"></i></div>'+carHTML('mob',slides);
   box.classList.toggle('done',n===ks.length);bindCar(box,'mob');
@@ -1994,7 +2022,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')$('lb').classList.ad
 /* ---------- MODO FOCO ---------- */
 let fcOpen=false,fcIdx=0;
 /* modo foco: primeiro a mobilidade (índices negativos), depois os exercícios */
-function fcMob(){return MOB_OF[cur]||MOB_OF.A}
+function fcMob(){return mobOn()?mobKeys(cur):[]}
 function openFocus(){if(!ses)return;const w=W[cur],ks=fcMob();ses.mobDone=ses.mobDone||[];const mi=ks.findIndex(k=>!ses.mobDone.includes(k));
   const started=ses.done.length||(ses.skip||[]).length;
   if(mi>=0&&!started&&!ses.mno)fcIdx=mi-ks.length;else{fcIdx=w.ex.findIndex((e,i)=>!ses.done.includes(i)&&!(ses.skip||[]).includes(i));if(fcIdx<0)fcIdx=w.ex.length}
@@ -2004,16 +2032,17 @@ function fcGo(d){const n=W[cur].ex.length,ni=Math.max(-fcMob().length,Math.min(n
 function renderFocus(dir){if(!ses||!fcOpen)return;const l=cur,w=W[l],n=w.ex.length,p=presc(weekNo()),del=p.deload&&l!=='E';
   const ks=fcMob(),M=ks.length;ses.mobDone=ses.mobDone||[];
   $('fcBars').innerHTML=ks.map((k,j)=>'<i class="m'+(ses.mobDone.includes(k)?' d':'')+(j-M===fcIdx?' c':'')+'"></i>').join('')+w.ex.map((e,i)=>'<i class="'+(ses.done.includes(i)?'d':(ses.skip||[]).includes(i)?'s':'')+(i===fcIdx?' c':'')+'"></i>').join('');
-  $('fcSub').textContent=fcIdx<0?'MOBILIDADE · '+(fcIdx+M+1)+' DE '+M:'TREINO '+l+' · '+(fcIdx<n?(fcIdx+1)+' DE '+n:'FIM');
+  $('fcSub').textContent=fcIdx<0?'AQUECIMENTO · MOBILIDADE '+(fcIdx+M+1)+' DE '+M:'TREINO '+l+' · '+(fcIdx<n?(fcIdx+1)+' DE '+n:'FIM');
+  const fo=$('focus');fo.style.setProperty('--c',fcIdx<0?'var(--C)':'var(--'+l+')');fo.classList.toggle('is-mob',fcIdx<0);
   let h;
   if(fcIdx<0){const k=ks[fcIdx+M],m=MOBX[k],d=ses.mobDone.includes(k);
     h='<div class="fc-card fc-mob'+(d?' done':'')+'"><div class="fc-media">'+FIG.svg(k)+(d?'<span class="fc-ok">✓ Feito</span>':'')+'</div>'+
-      '<div class="fc-info"><small>AQUECIMENTO · ANTES DO TREINO</small><h2>'+m.n+'</h2><p>'+m.d+'</p><span class="chip">'+m.r+'</span></div>'+
+      '<div class="fc-info"><small class="fc-warm">AQUECIMENTO · O TREINO AINDA NÃO COMEÇOU</small><h2>'+m.n+'</h2><p>'+m.d+'</p><span class="chip">'+m.r+'</span></div>'+
       '<div class="fc-acts"><button class="fc-skip" data-fmk-skip>'+'Pular'+'</button><button class="fc-done" data-fmk aria-pressed="'+d+'">'+(d?'✓ Feito':'Fiz este')+'</button></div></div>'}
   else if(fcIdx<n){const e=w.ex[fcIdx],i=fcIdx,pr=exPresc(e,p,l,i),an=animOf(e),done=ses.done.includes(i),sk=(ses.skip||[]).includes(i),sets=ses.sets[i]||[];
     let dots='';for(let q=0;q<pr.s;q++)dots+='<button class="fc-dot'+(sets.includes(q)?' on':'')+'" data-fs="'+q+'" aria-label="Série '+(q+1)+'">'+(q+1)+'</button>';
     h='<div class="fc-card'+(done?' done':'')+'"><div class="fc-media">'+(an?FIG.svg(an):'')+(e.img?'<button class="fc-ph" data-img="'+e.img+'" aria-label="Ampliar foto"><img src="ex/'+e.img+'.jpg" alt=""></button>':'')+(done?'<span class="fc-ok">✓ Feito</span>':'')+'</div>'+
-      '<div class="fc-info"><small>'+(del&&i>=4?'SEMANA LEVE · PODE PULAR':'EXERCÍCIO '+(i+1))+'</small><h2>'+e.n+'</h2>'+(e.note?'<p>'+e.note+'</p>':'')+'<span class="chip">'+pr.t+'</span>'+(ses.swap&&ses.swap[i]?'<p class="swt">↺ Fez no lugar: '+esc(ses.swap[i])+'</p>':'')+'</div>'+
+      '<div class="fc-info"><small>'+(del&&i>=4?'SEMANA LEVE · PODE PULAR':i===0&&M?'TREINO COMEÇOU · EXERCÍCIO 1':'EXERCÍCIO '+(i+1))+'</small><h2>'+e.n+'</h2>'+(e.note?'<p>'+e.note+'</p>':'')+'<span class="chip">'+pr.t+'</span>'+(ses.swap&&ses.swap[i]?'<p class="swt">↺ Fez no lugar: '+esc(ses.swap[i])+'</p>':'')+'</div>'+
       '<div class="fc-sets"><small>'+(e.round&&!pr.custom?'Toque a cada rodada':'Toque em cada série ao terminar')+'</small><div>'+dots+'</div></div>'+
       '<div class="fc-acts"><button class="fc-skip" data-fk aria-pressed="'+sk+'">'+(sk?'Pulado':'Pular')+'</button><button class="fc-done" data-fd aria-pressed="'+done+'">'+(done?'✓ Feito':'Marcar como feito')+'</button></div></div>'}
   else{const dn=ses.done.length,sk=(ses.skip||[]).length,m=Math.min(metaToday(),9);
@@ -2622,17 +2651,17 @@ setTimeout(sbInit,0);
 
 /* ---------- BOAS-VINDAS: fixo ou personalizado, abas ---------- */
 let WZ=null;
-function wzDraft(){return {absOn:S.mode?absOn():true,pullOn:S.mode?pullOn():true,pullGoal:PG(),goal:S.mode==='pers'?(S.goal>=30?S.goal:''):'',mode:S.mode||'',custom:JSON.parse(JSON.stringify(S.custom&&S.custom.length?S.custom:[{name:'',ex:[]}])),tabs:Object.assign({food:true,dash:true,prog:true,cal:true},S.tabs||{}),cur:0,pick:false,q:'',g:''}}
-function openWiz(kind){WZ=wzDraft();if(kind==='new'){kind='build';if(S.mode==='pers'&&S.custom.length<5){WZ.custom.push({name:'',ex:[]});WZ.cur=WZ.custom.length-1;WZ.pick=true}}WZ.kind=kind||'full';WZ.steps=kind==='build'?['build']:['mode','build','pull','abs','peso',...TABS_OPT.map(t=>'t:'+t.k),'done'];WZ.i=0;
+function wzDraft(){return {mobOn:S.mode?mobOn():true,defS:3,defR:'12',absOn:S.mode?absOn():true,pullOn:S.mode?pullOn():true,pullGoal:PG(),goal:S.mode==='pers'?(S.goal>=30?S.goal:''):'',mode:S.mode||'',custom:JSON.parse(JSON.stringify(S.custom&&S.custom.length?S.custom:[{name:'',ex:[]}])),tabs:Object.assign({food:true,dash:true,prog:true,cal:true},S.tabs||{}),cur:0,pick:false,q:'',g:''}}
+function openWiz(kind){try{libAddMob()}catch(e){}WZ=wzDraft();if(kind==='new'){kind='build';if(S.mode==='pers'&&S.custom.length<5){WZ.custom.push({name:'',ex:[]});WZ.cur=WZ.custom.length-1;WZ.pick=true}}WZ.kind=kind||'full';WZ.steps=kind==='build'?['build']:['mode','mob','build','pull','abs','peso',...TABS_OPT.map(t=>'t:'+t.k),'done'];WZ.i=0;
   if(kind==='build'){WZ.mode='pers';if(S.mode!=='pers'){WZ.custom=[{name:'',ex:[]}];WZ.cur=0}}$('wiz').classList.remove('hide');document.body.classList.add('noscroll');wzRender(1)}
 function closeWiz(){$('wiz').classList.add('hide');if($('landing').classList.contains('hide')&&$('auth').classList.contains('hide'))document.body.classList.remove('noscroll');WZ=null}
 function maybeWiz(){if(S.mode||WZ)return;if(!$('landing').classList.contains('hide')||!$('auth').classList.contains('hide'))return;openWiz('full')}
-function wzSteps(){return WZ.steps.filter(x=>WZ.mode==='pers'||!(x==='build'||x==='pull'||x==='abs'||x==='peso'||x.startsWith('t:')))}
+function wzSteps(){return WZ.steps.filter(x=>WZ.mode==='pers'||!(x==='mob'||x==='build'||x==='pull'||x==='abs'||x==='peso'||x.startsWith('t:')))}
 function wzGo(d){const st=wzSteps();let k=st.indexOf(WZ.steps[WZ.i]);k=Math.max(0,Math.min(st.length-1,k+d));WZ.i=WZ.steps.indexOf(st[k]);blip(d>0?620:520);wzRender(d)}
 function wzValid(){const ws=WZ.custom.filter(w=>w.ex.length);if(!ws.length)return 'Adicione pelo menos 1 exercício.';if(WZ.custom.some(w=>w.ex.length&&!w.name.trim()))return 'Dê um nome para cada treino.';return ''}
 function wzFinish(){S.mode=WZ.mode||'fixo';if(S.mode==='pers')S.custom=WZ.custom.filter(w=>w.ex.length).map(w=>({name:w.name.trim().slice(0,28),ex:w.ex}));
-  if(WZ.kind!=='build'){if(S.mode==='pers'){S.tabs=WZ.tabs;S.pullOn=WZ.pullOn;S.absOn=WZ.absOn;S.pullGoal=WZ.pullGoal;const g=parseFloat(WZ.goal);S.goal=g>=30&&g<=300?Math.round(g*10)/10:0}
-    else{S.tabs={food:true,dash:true,prog:true,cal:true};S.pullOn=true;S.absOn=true;S.pullGoal=2;if(!(S.goal>=30))S.goal=70}}
+  if(WZ.kind!=='build'){if(S.mode==='pers'){S.tabs=WZ.tabs;S.pullOn=WZ.pullOn;S.absOn=WZ.absOn;S.mobOn=WZ.mobOn;S.pullGoal=WZ.pullGoal;const g=parseFloat(WZ.goal);S.goal=g>=30&&g<=300?Math.round(g*10)/10:0}
+    else{S.tabs={food:true,dash:true,prog:true,cal:true};S.pullOn=true;S.absOn=true;S.mobOn=true;S.pullGoal=2;if(!(S.goal>=30))S.goal=70}}
   const kind=WZ.kind;closeWiz();applyMode();save();if(ses&&!ALL.includes(ses.w)){ses=null;lsSet('bia-sessao',null)}renderHome();if(view==='plan')renderPlan();toast(kind==='build'?'Treinos salvos ✓':'Tudo pronto! Bom treino ✓');confetti()}
 const WZ_IC=(d,c)=>'<span class="wz-ic" style="--c:'+c+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+d+'"/></svg></span>';
 function wzRender(dir){const b=$('wzBody'),step=WZ.steps[WZ.i],st=wzSteps(),k=st.indexOf(step);
@@ -2647,8 +2676,9 @@ function wzRender(dir){const b=$('wzBody'),step=WZ.steps[WZ.i],st=wzSteps(),k=st
   else if(step==='build'){const w=WZ.custom[WZ.cur]||WZ.custom[0];
     h='<small class="wz-k">TREINO PERSONALIZADO</small><h2 id="wzT">Monte seus treinos</h2><p class="wz-p">Até 5 treinos. Cada um vira uma letra (A, B, C…) e entra no rodízio.</p>'+
     '<div class="wz-wt">'+WZ.custom.map((x,i)=>'<button class="wz-wtb'+(i===WZ.cur?' on':'')+'" data-wt="'+i+'" style="--c:var(--'+ALL_FIX[i]+')"><i>'+ALL_FIX[i]+'</i>'+esc(x.name||'Sem nome')+'<small>'+x.ex.length+'</small></button>').join('')+(WZ.custom.length<5?'<button class="wz-wtb add" id="wzAddW">+ Novo treino</button>':'')+'</div>'+
+    '<div class="wz-all"><div><small>SÉRIES E REPETIÇÕES PARA TODOS</small><span>Vale para os próximos exercícios. Depois dá para ajustar um por um.</span></div><div class="wz-sr"><div class="wz-st"><button data-ds="-1" aria-label="Menos séries">−</button><span><b>'+WZ.defS+'</b><small>séries</small></span><button data-ds="1" aria-label="Mais séries">+</button></div><span class="wz-x2">×</span><label class="wz-rp"><input id="wzDefR" value="'+esc(WZ.defR)+'" maxlength="10" aria-label="Repetições para todos"><small>reps</small></label>'+(w.ex.length?'<button class="wz-apply" id="wzApply">Aplicar em todos</button>':'')+'</div></div>'+
     '<div class="wz-card" style="--c:var(--'+ALL_FIX[WZ.cur]+')"><div class="wz-nm"><span class="wz-lt">'+ALL_FIX[WZ.cur]+'</span><input id="wzName" maxlength="28" placeholder="Nome do treino (ex.: Perna e glúteo)" value="'+esc(w.name)+'" autocomplete="off">'+(WZ.custom.length>1?'<button class="wz-del" id="wzDelW" aria-label="Excluir treino">Excluir treino</button>':'')+'</div>'+
-    (w.ex.length?'<ol class="wz-exs">'+w.ex.map((x,i)=>{const e=LIB_BY[x.id];return '<li><span class="wz-fig">'+(FIG.has(animOf(e))?FIG.svg(animOf(e),'sm'):'')+'</span><div class="wz-en"><b>'+esc(e.n)+'</b><small>'+e.g+'</small></div><div class="wz-sr"><div class="wz-st"><button data-ss="'+i+'" data-d="-1" aria-label="Menos séries">−</button><span><b>'+x.s+'</b><small>séries</small></span><button data-ss="'+i+'" data-d="1" aria-label="Mais séries">+</button></div><span class="wz-x2">×</span><label class="wz-rp"><input data-rp="'+i+'" value="'+esc(x.r)+'" maxlength="10" inputmode="text" aria-label="Repetições"><small>reps</small></label></div><div class="wz-mv"><button data-up="'+i+'" aria-label="Subir"'+(i?'':' disabled')+'>↑</button><button data-rm="'+i+'" aria-label="Tirar">✕</button></div></li>'}).join('')+'</ol>':'<p class="wz-empty">Nenhum exercício ainda. Toque em adicionar e escolha da lista.</p>')+
+    (w.ex.length?'<ol class="wz-exs">'+w.ex.map((x,i)=>{const e=LIB_BY[x.id];return '<li><span class="wz-fig">'+(FIG.has(animOf(e))?FIG.svg(animOf(e),'sm'):'')+'</span><div class="wz-en"><b>'+esc(e.n)+'</b><small>'+e.g+'</small></div><div class="wz-sr"><div class="wz-st"><button data-ss="'+i+'" data-d="-1" aria-label="Menos séries">−</button><span><b>'+x.s+'</b><small>séries</small></span><button data-ss="'+i+'" data-d="1" aria-label="Mais séries">+</button></div><span class="wz-x2">×</span><label class="wz-rp'+(e.g==='Cardio'||e.g==='Mobilidade'?' t':'')+'"><input data-rp="'+i+'" value="'+esc(x.r)+'" maxlength="10" inputmode="text" aria-label="Repetições ou tempo"><small>'+(e.g==='Cardio'||e.g==='Mobilidade'?'tempo':'reps')+'</small></label></div><div class="wz-mv"><button data-up="'+i+'" aria-label="Subir"'+(i?'':' disabled')+'>↑</button><button data-rm="'+i+'" aria-label="Tirar">✕</button></div></li>'}).join('')+'</ol>':'<p class="wz-empty">Nenhum exercício ainda. Toque em adicionar e escolha da lista.</p>')+
     '<button class="wz-add" id="wzPick">'+(WZ.pick?'Fechar lista':'+ Adicionar exercício')+'</button>'+
     (WZ.pick?'<div class="wz-pk"><input id="wzQ" placeholder="Buscar exercício" value="'+esc(WZ.q)+'" autocomplete="off"><div class="wz-gs">'+['',...LIB_G].map(g=>'<button data-g="'+g+'" class="'+(WZ.g===g?'on':'')+'">'+(g||'Todos')+'</button>').join('')+'</div><div class="wz-lib" id="wzLib"></div></div>':'')+'</div>'+
     '<p class="wz-err" id="wzErr"></p><div class="wz-foot"><button class="wz-go" id="wzNext">'+(WZ.kind==='build'?'Salvar treinos':'Continuar')+'</button></div>'}
@@ -2657,6 +2687,9 @@ function wzRender(dir){const b=$('wzBody'),step=WZ.steps[WZ.i],st=wzSteps(),k=st
       '<div class="wz-yn2"><button class="wz-opt'+(on?' on':'')+'" data-pon="1">Sim, quero</button><button class="wz-opt'+(!on?' on':'')+'" data-pon="0">Não uso barra</button></div>'+
       (on?'<div class="wz-meta"><small>META POR DIA</small><div class="wz-st big"><button data-pg="-1" aria-label="Menos">−</button><span><b>'+WZ.pullGoal+'</b><small>exercício'+(WZ.pullGoal>1?'s':'')+' de barra</small></span><button data-pg="1" aria-label="Mais">+</button></div></div>':'')+
       '<div class="wz-foot"><button class="wz-go" id="wzNext">Continuar</button></div>'}
+  else if(step==='mob'){const on=WZ.mobOn;
+    h='<small class="wz-k">MOBILIDADE</small><div class="wz-feat" style="--c:var(--C)">'+WZ_IC('M12 4v8M12 12l-5 4M12 12l5 4M4 9h16','var(--C)')+'<h2 id="wzT">Quer sugestões de mobilidade?</h2><p>Antes de cada treino o app sugere 5 movimentos de aquecimento combinando com o que você vai treinar (perna, braço, costas…), com o bonequinho mostrando como fazer.</p></div>'+
+      '<div class="wz-yn2"><button class="wz-opt'+(on?' on':'')+'" data-mon="1">Sim, quero</button><button class="wz-opt'+(!on?' on':'')+'" data-mon="0">Não precisa</button></div><p class="wz-p c" style="margin-top:14px">'+(on?'No modo foco, a mobilidade vem primeiro, em outra cor.':'Vai aparecer só a pergunta “Fez mobilidade?” para você marcar sim ou não.')+'</p><div class="wz-foot"><button class="wz-go" id="wzNext">Continuar</button></div>'}
   else if(step==='abs'){const on=WZ.absOn;
     h='<small class="wz-k">ABDOMINAL DO DIA</small><div class="wz-feat" style="--c:var(--E)">'+WZ_IC('M8 4h8v16H8zM8 9h8M8 14h8','var(--E)')+'<h2 id="wzT">Quer um abdominal por dia?</h2><p>Todo dia o app sugere uma série curta de abdominal (uns 10 minutos) para fazer no fim do treino e marcar como feito.</p></div>'+
       '<div class="wz-yn2"><button class="wz-opt'+(on?' on':'')+'" data-aon="1">Sim, quero</button><button class="wz-opt'+(!on?' on':'')+'" data-aon="0">Agora não</button></div><div class="wz-foot"><button class="wz-go" id="wzNext">Continuar</button></div>'}
@@ -2668,13 +2701,13 @@ function wzRender(dir){const b=$('wzBody'),step=WZ.steps[WZ.i],st=wzSteps(),k=st
     h='<small class="wz-k">ABA '+(TABS_OPT.indexOf(t)+1)+' DE '+TABS_OPT.length+'</small><div class="wz-feat" style="--c:'+t.c+'">'+WZ_IC(t.ic,t.c)+'<h2 id="wzT">'+t.n+'</h2><p>'+t.d+'</p></div><p class="wz-p c">Quer usar essa aba? Se não, ela some e você liga depois em <b>Plano</b>.</p>'+
     '<div class="wz-yn"><button class="wz-go" data-yn="1">Quero usar</button><button class="wz-ghost" data-yn="0">Agora não</button></div>'}
   else if(step==='done'){const offs=TABS_OPT.filter(t=>!WZ.tabs[t.k]).map(t=>t.n),ons=TABS_OPT.filter(t=>WZ.tabs[t.k]).map(t=>t.n);
-    h='<div class="wz-feat" style="--c:var(--ok)">'+WZ_IC('M5 12.5l4.5 4.5L19 7','var(--ok)')+'<small class="wz-k">TUDO PRONTO</small><h2 id="wzT">Seu app está montado</h2></div><ul class="wz-sum"><li><span>Treino</span><b>'+(WZ.mode==='pers'?'Personalizado · '+WZ.custom.filter(w=>w.ex.length).length+' treino(s)':'Treino Stein (tudo incluído)')+'</b></li>'+(WZ.mode==='pers'?'<li><span>Barra</span><b>'+(WZ.pullOn?'Sim · meta '+WZ.pullGoal+' por dia':'Não')+'</b></li><li><span>Abdominal do dia</span><b>'+(WZ.absOn?'Sim':'Não')+'</b></li><li><span>Meta de peso</span><b>'+(parseFloat(WZ.goal)>=30?WZ.goal+' kg':'Sem meta')+'</b></li>':'')+'<li><span>Abas ligadas</span><b>'+['Hoje',...ons,'Plano'].join(', ')+'</b></li>'+(offs.length?'<li><span>Desligadas</span><b>'+offs.join(', ')+'</b></li>':'')+'</ul><p class="wz-p c">Tudo isso dá para mudar quando quiser em <b>Plano → Seu treino e abas</b>'+(WZ.mode==='pers'?'':', inclusive desligar abas e ajustar as metas')+'.</p><div class="wz-foot"><button class="wz-go" id="wzNext">Começar a treinar</button></div>'}
-  b.innerHTML='<div class="wz-step" data-dir="'+(dir>0?'r':'l')+'">'+h+'</div>';b.scrollTop=0;
+    h='<div class="wz-feat" style="--c:var(--ok)">'+WZ_IC('M5 12.5l4.5 4.5L19 7','var(--ok)')+'<small class="wz-k">TUDO PRONTO</small><h2 id="wzT">Seu app está montado</h2></div><ul class="wz-sum"><li><span>Treino</span><b>'+(WZ.mode==='pers'?'Personalizado · '+WZ.custom.filter(w=>w.ex.length).length+' treino(s)':'Treino Stein (tudo incluído)')+'</b></li>'+(WZ.mode==='pers'?'<li><span>Barra</span><b>'+(WZ.pullOn?'Sim · meta '+WZ.pullGoal+' por dia':'Não')+'</b></li><li><span>Sugestão de mobilidade</span><b>'+(WZ.mobOn?'Sim':'Não')+'</b></li><li><span>Abdominal do dia</span><b>'+(WZ.absOn?'Sim':'Não')+'</b></li><li><span>Meta de peso</span><b>'+(parseFloat(WZ.goal)>=30?WZ.goal+' kg':'Sem meta')+'</b></li>':'')+'<li><span>Abas ligadas</span><b>'+['Hoje',...ons,'Plano'].join(', ')+'</b></li>'+(offs.length?'<li><span>Desligadas</span><b>'+offs.join(', ')+'</b></li>':'')+'</ul><p class="wz-p c">Tudo isso dá para mudar quando quiser em <b>Plano → Seu treino e abas</b>'+(WZ.mode==='pers'?'':', inclusive desligar abas e ajustar as metas')+'.</p><div class="wz-foot"><button class="wz-go" id="wzNext">Começar a treinar</button></div>'}
+  b.innerHTML='<div class="wz-step" data-dir="'+(dir>0?'r':dir<0?'l':'n')+'">'+h+'</div>';b.scrollTop=0;
   if(step==='build'&&WZ.pick)wzLib();wzBind(step)}
 function wzLib(){const box=$('wzLib');if(!box)return;const q=WZ.q.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''),w=WZ.custom[WZ.cur],have=new Set(w.ex.map(x=>x.id));
   const it=LIB.filter(e=>(!WZ.g||e.g===WZ.g)&&(!q||e.n.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').includes(q)));
   box.innerHTML=it.length?it.map(e=>'<button class="wz-li'+(have.has(e.id)?' on':'')+'" data-add="'+e.id+'"><span class="wz-fig">'+(FIG.has(animOf(e))?FIG.svg(animOf(e),'sm'):'')+'</span><b>'+esc(e.n)+'</b><small>'+e.g+'</small><i class="wz-chk"></i></button>').join(''):'<p class="wz-empty">Nada encontrado.</p>';
-  box.querySelectorAll('[data-add]').forEach(x=>x.onclick=()=>{const id=x.dataset.add,i=w.ex.findIndex(y=>y.id===id);if(i>=0)w.ex.splice(i,1);else{const e=LIB_BY[id];w.ex.push({id,s:e.g==='Cardio e mobilidade'?1:3,r:e.g==='Abdômen'?'20':e.g==='Cardio e mobilidade'?'10 min':'12'})}blip(i>=0?500:700);const sc=$('wzBody').scrollTop;wzRender(0);$('wzBody').scrollTop=sc})}
+  box.querySelectorAll('[data-add]').forEach(x=>x.onclick=()=>{const id=x.dataset.add,i=w.ex.findIndex(y=>y.id===id);if(i>=0)w.ex.splice(i,1);else{const e=LIB_BY[id];w.ex.push({id,s:e.g==='Cardio'||e.g==='Mobilidade'?1:WZ.defS,r:e.g==='Cardio'?'10 min':e.g==='Mobilidade'?(e.r||'30 s'):e.g==='Abdômen'?'20':WZ.defR})}blip(i>=0?500:700);const sc=$('wzBody').scrollTop;wzRender(0);$('wzBody').scrollTop=sc})}
 function wzBind(step){const b=$('wzBody'),nx=$('wzNext');
   if(step==='mode'){b.querySelectorAll('[data-m]').forEach(x=>x.onclick=()=>{WZ.mode=x.dataset.m;blip(660);wzRender(0)});if(nx)nx.onclick=()=>wzGo(1)}
   if(step==='build'){const w=WZ.custom[WZ.cur],re=()=>{const sc=b.scrollTop;wzRender(0);b.scrollTop=sc};
@@ -2682,6 +2715,9 @@ function wzBind(step){const b=$('wzBody'),nx=$('wzNext');
     b.querySelectorAll('[data-wt]').forEach(x=>x.onclick=()=>{WZ.cur=+x.dataset.wt;WZ.pick=false;re()});
     const aw=$('wzAddW');if(aw)aw.onclick=()=>{WZ.custom.push({name:'',ex:[]});WZ.cur=WZ.custom.length-1;WZ.pick=true;re();setTimeout(()=>$('wzName').focus(),50)};
     const dw=$('wzDelW');if(dw)dw.onclick=()=>{if(w.ex.length&&!confirmDel())return;WZ.custom.splice(WZ.cur,1);WZ.cur=Math.max(0,WZ.cur-1);re()};
+    b.querySelectorAll('[data-ds]').forEach(x=>x.onclick=()=>{WZ.defS=Math.min(8,Math.max(1,WZ.defS+(+x.dataset.ds)));re()});
+    $('wzDefR').oninput=e=>{WZ.defR=e.target.value.replace(/[<>&"']/g,'')||'12'};
+    const ap=$('wzApply');if(ap)ap.onclick=()=>{w.ex.forEach(x=>{const g=(LIB_BY[x.id]||{}).g;if(g!=='Cardio'&&g!=='Mobilidade'){x.s=WZ.defS;x.r=WZ.defR}});blip(700);re();toast('Aplicado em todos: '+WZ.defS+' × '+WZ.defR)};
     b.querySelectorAll('[data-ss]').forEach(x=>x.onclick=()=>{const e=w.ex[+x.dataset.ss];e.s=Math.min(8,Math.max(1,e.s+(+x.dataset.d)));re()});
     b.querySelectorAll('[data-rp]').forEach(x=>x.oninput=()=>{w.ex[+x.dataset.rp].r=x.value.replace(/[<>&"']/g,'')||'10'});
     b.querySelectorAll('[data-up]').forEach(x=>x.onclick=()=>{const i=+x.dataset.up;if(i>0){[w.ex[i-1],w.ex[i]]=[w.ex[i],w.ex[i-1]];re()}});
@@ -2692,6 +2728,7 @@ function wzBind(step){const b=$('wzBody'),nx=$('wzNext');
     nx.onclick=()=>{const er=wzValid();if(er){$('wzErr').textContent=er;blip(300);return}if(WZ.kind==='build')wzFinish();else wzGo(1)}}
   if(step.startsWith('t:'))b.querySelectorAll('[data-yn]').forEach(x=>x.onclick=()=>{WZ.tabs[step.slice(2)]=x.dataset.yn==='1';wzGo(1)});
   if(step==='pull'){b.querySelectorAll('[data-pon]').forEach(x=>x.onclick=()=>{WZ.pullOn=x.dataset.pon==='1';blip(640);wzRender(0)});b.querySelectorAll('[data-pg]').forEach(x=>x.onclick=()=>{WZ.pullGoal=Math.min(4,Math.max(1,WZ.pullGoal+(+x.dataset.pg)));blip(600);wzRender(0)});nx.onclick=()=>wzGo(1)}
+  if(step==='mob'){b.querySelectorAll('[data-mon]').forEach(x=>x.onclick=()=>{WZ.mobOn=x.dataset.mon==='1';blip(640);wzRender(0)});nx.onclick=()=>wzGo(1)}
   if(step==='abs'){b.querySelectorAll('[data-aon]').forEach(x=>x.onclick=()=>{WZ.absOn=x.dataset.aon==='1';blip(640);wzRender(0)});nx.onclick=()=>wzGo(1)}
   if(step==='peso'){const k=$('wzKg');k.oninput=()=>{WZ.goal=k.value};$('wzNoKg').onclick=()=>{WZ.goal='';wzGo(1)};nx.onclick=()=>{const g=parseFloat(k.value);if(k.value&&!(g>=30&&g<=300)){$('wzErr').textContent='Digite um peso entre 30 e 300 kg, ou toque em "Não tenho meta".';return}WZ.goal=k.value;wzGo(1)}}
   if(step==='done')nx.onclick=wzFinish}
@@ -2701,10 +2738,12 @@ function renderSetup(){const pers=S.mode==='pers';$('setup').innerHTML='<div cla
   '<div class="su-btns">'+(pers?'<button class="cbtn" id="suNew">+ Criar treino</button><button class="cbtn" id="suEdit">Editar ou excluir treinos</button><button class="cbtn" id="suFix">Usar o Treino Stein</button>':'<button class="cbtn" id="suPers">Montar treino personalizado</button>')+'</div>'+
   '<div class="su-tabs"><small>METAS</small><div class="su-row"><span class="su-ic" style="--c:var(--C)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 5h18M8 5v5M16 5v5M12 13v8"/></svg></span><b>Barra</b><label class="su-sw"><input type="checkbox" id="suPull"'+(pullOn()?' checked':'')+'><i class="sw" style="--c:var(--C)"></i></label></div>'+
   (pullOn()?'<div class="su-row"><span></span><span class="su-l">Meta por dia</span><div class="wz-st"><button data-spg="-1" aria-label="Menos">−</button><span><b>'+PG()+'</b><small>exerc.</small></span><button data-spg="1" aria-label="Mais">+</button></div></div>':'')+
+  '<div class="su-row"><span class="su-ic" style="--c:var(--C)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 4v8M12 12l-5 4M12 12l5 4M4 9h16"/></svg></span><b>Sugestão de mobilidade</b><label class="su-sw"><input type="checkbox" id="suMob"'+(mobOn()?' checked':'')+'><i class="sw" style="--c:var(--C)"></i></label></div>'+
   '<div class="su-row"><span class="su-ic" style="--c:var(--E)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 4h8v16H8zM8 9h8M8 14h8"/></svg></span><b>Abdominal do dia</b><label class="su-sw"><input type="checkbox" id="suAbs"'+(absOn()?' checked':'')+'><i class="sw" style="--c:var(--E)"></i></label></div>'+
   '<div class="su-row"><span class="su-ic" style="--c:var(--B)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 20h14M7 20l1.5-12h7L17 20M12 8V5"/></svg></span><b>Meta de peso</b><form class="su-kg" id="suKgF"><input id="suKg" type="number" inputmode="decimal" step="0.5" min="30" max="300" placeholder="nenhuma" value="'+(gGoal()||'')+'"><span>kg</span><button>OK</button></form></div></div>'+
   '<div class="su-tabs"><small>ABAS DO APP</small><p>Hoje e Plano ficam sempre. Ligue ou desligue as outras:</p>'+TABS_OPT.map(t=>'<label class="su-t" style="--c:'+t.c+'"><span class="su-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="'+t.ic+'"/></svg></span><b>'+t.n+'</b><input type="checkbox" role="switch" data-tab="'+t.k+'"'+(tabOn(t.k)?' checked':'')+'><i class="sw"></i></label>').join('')+'</div>';
   $('suPull').onchange=e=>{S.pullOn=e.target.checked;applyMode();save();renderSetup();renderHome();toast(S.pullOn?'Barra ligada':'Barra desligada')};
+  $('suMob').onchange=e=>{S.mobOn=e.target.checked;applyMode();save();toast(S.mobOn?'Sugestão de mobilidade ligada':'Sugestão de mobilidade desligada')};
   $('suAbs').onchange=e=>{S.absOn=e.target.checked;applyMode();save();toast(S.absOn?'Abdominal do dia ligado':'Abdominal do dia desligado')};
   $('setup').querySelectorAll('[data-spg]').forEach(x=>x.onclick=()=>{S.pullGoal=Math.min(4,Math.max(1,PG()+(+x.dataset.spg)));save();renderSetup();renderHome();blip(600)});
   $('suKgF').onsubmit=e=>{e.preventDefault();const v=$('suKg').value,g=parseFloat(v);if(v&&!(g>=30&&g<=300)){toast('Digite um peso entre 30 e 300 kg.');return}S.goal=v?Math.round(g*10)/10:0;save();renderGoal();toast(v?'Meta de peso: '+S.goal+' kg ✓':'Meta de peso removida');$('suKg').blur()};
