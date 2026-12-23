@@ -1137,6 +1137,12 @@ html,body{max-width:100%;overflow-x:hidden}@supports(overflow:clip){html,body{ov
 .lt2-i{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;padding:12px;border-radius:18px;background:color-mix(in srgb,var(--c) 8%,var(--card));border:1px solid color-mix(in srgb,var(--c) 30%,var(--line))}
 .lt2-l{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:var(--c);color:#fff;font-family:Barlow Condensed,sans-serif;font-weight:800;font-size:24px}
 .lt2-i b{display:block}.lt2-i small{color:var(--soft);font-size:12px}.lt2-n{text-align:right}.lt2-n b{font-family:Barlow Condensed,sans-serif;font-size:22px}
+#fcBars i.px{background:color-mix(in srgb,#f59e0b 30%,var(--line))}#fcBars i.px.d,#fcBars i.px.c{background:#f59e0b}
+#fcBars i.ab{background:color-mix(in srgb,#3b82f6 30%,var(--line))}#fcBars i.ab.d,#fcBars i.ab.c{background:#3b82f6}
+#focus.is-px .fc-card{background:color-mix(in srgb,#f59e0b 8%,var(--card));border-color:color-mix(in srgb,#f59e0b 40%,var(--line))}
+#focus.is-ab .fc-card{background:color-mix(in srgb,#3b82f6 7%,var(--card));border-color:color-mix(in srgb,#3b82f6 40%,var(--line))}
+.fc-tag{color:var(--c)!important}
+.fc-abl{list-style:none;margin:0;padding:0;display:grid;gap:8px;overflow:auto}.fc-abl li{display:grid;grid-template-columns:72px 1fr;gap:12px;align-items:center;padding:6px;border-radius:16px;background:var(--card);border:1px solid var(--line)}.fc-abl li>span{display:block;border-radius:12px;overflow:hidden}.fc-abl svg{width:100%;height:auto;display:block}.fc-abl b{display:block}.fc-abl small{color:var(--soft)}
 /* ---------- logo ---------- */
 .logo{display:flex;align-items:center;gap:9px;text-transform:none!important;font-style:normal}
 .lg-mark{width:32px;height:32px;flex:none;border-radius:9px;box-shadow:0 6px 16px -6px rgba(52,37,140,.6);transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
@@ -2063,15 +2069,20 @@ let fcOpen=false,fcIdx=0;
 function fcMob(){return mobOn()?mobKeys(cur):[]}
 function openFocus(){if(!ses)return;const w=W[cur],ks=fcMob();ses.mobDone=ses.mobDone||[];const mi=ks.findIndex(k=>!ses.mobDone.includes(k));
   const started=ses.done.length||(ses.skip||[]).length;
-  if(mi>=0&&!started&&!ses.mno)fcIdx=mi-ks.length;else{fcIdx=w.ex.findIndex((e,i)=>!ses.done.includes(i)&&!(ses.skip||[]).includes(i));if(fcIdx<0)fcIdx=w.ex.length}
+  if(mi>=0&&!started&&!ses.mno)fcIdx=mi-ks.length;else{fcIdx=w.ex.findIndex((e,i)=>!ses.done.includes(i)&&!(ses.skip||[]).includes(i));
+    if(fcIdx<0){const px=fcPx();ses.pq=ses.pq||{};const pi=px.findIndex(it=>(ses.pq[it.id]||[]).length<it.s);fcIdx=pi>=0?w.ex.length+pi:(absOn()&&!(S.abs&&S.abs[today()])?w.ex.length+px.length:fcEnd())}}
   const f=$('focus');f.style.setProperty('--c','var(--'+cur+')');f.classList.remove('hide');document.body.classList.add('noscroll');fcOpen=true;startClock();blip(660);renderFocus(1)}
 function closeFocus(){$('focus').classList.add('hide');document.body.classList.remove('noscroll');fcOpen=false;paintWork()}
-function fcGo(d){const n=W[cur].ex.length,ni=Math.max(-fcMob().length,Math.min(n,fcIdx+d));if(ni===fcIdx)return;fcIdx=ni;blip(d>0?600:520);renderFocus(d)}
+const FC_PULL='#f59e0b',FC_ABS='#3b82f6';
+function fcPx(){return pullOn()?pullToday():[]}
+function fcEnd(){return W[cur].ex.length+fcPx().length+(absOn()?1:0)}
+function fcGo(d){const ni=Math.max(-fcMob().length,Math.min(fcEnd(),fcIdx+d));if(ni===fcIdx)return;fcIdx=ni;blip(d>0?600:520);renderFocus(d)}
 function renderFocus(dir){if(!ses||!fcOpen)return;const l=cur,w=W[l],n=w.ex.length,p=presc(weekNo()),del=p.deload&&l!=='E';
-  const ks=fcMob(),M=ks.length;ses.mobDone=ses.mobDone||[];
-  $('fcBars').innerHTML=ks.map((k,j)=>'<i class="m'+(ses.mobDone.includes(k)?' d':'')+(j-M===fcIdx?' c':'')+'"></i>').join('')+w.ex.map((e,i)=>'<i class="'+(ses.done.includes(i)?'d':(ses.skip||[]).includes(i)?'s':'')+(i===fcIdx?' c':'')+'"></i>').join('');
-  $('fcSub').textContent=fcIdx<0?'AQUECIMENTO · MOBILIDADE '+(fcIdx+M+1)+' DE '+M:'TREINO '+l+' · '+(fcIdx<n?(fcIdx+1)+' DE '+n:'FIM');
-  const fo=$('focus');fo.style.setProperty('--c',fcIdx<0?'var(--C)':'var(--'+l+')');fo.classList.toggle('is-mob',fcIdx<0);
+  const ks=fcMob(),M=ks.length;ses.mobDone=ses.mobDone||[];ses.pq=ses.pq||{};const PXs=fcPx(),P=PXs.length,A=absOn()?1:0,END=n+P+A,absDone=!!(S.abs&&S.abs[today()]);
+  $('fcBars').innerHTML=ks.map((k,j)=>'<i class="m'+(ses.mobDone.includes(k)?' d':'')+(j-M===fcIdx?' c':'')+'"></i>').join('')+w.ex.map((e,i)=>'<i class="'+(ses.done.includes(i)?'d':(ses.skip||[]).includes(i)?'s':'')+(i===fcIdx?' c':'')+'"></i>').join('')+PXs.map((it,j)=>'<i class="px'+((ses.pq[it.id]||[]).length>=it.s?' d':'')+(n+j===fcIdx?' c':'')+'"></i>').join('')+(A?'<i class="ab'+(absDone?' d':'')+(n+P===fcIdx?' c':'')+'"></i>':'');
+  $('fcSub').textContent=fcIdx>=n&&fcIdx<n+P?'BARRA · '+(fcIdx-n+1)+' DE '+P:fcIdx>=n+P&&fcIdx<END?'ABDOMINAL DO DIA':fcIdx<0?'AQUECIMENTO · MOBILIDADE '+(fcIdx+M+1)+' DE '+M:'TREINO '+l+' · '+(fcIdx<n?(fcIdx+1)+' DE '+n:'FIM');
+  if(fcIdx>=END)$('fcSub').textContent='FIM DO TREINO';
+  const fo=$('focus');fo.style.setProperty('--c',fcIdx<0?'var(--C)':fcIdx>=n&&fcIdx<n+P?FC_PULL:fcIdx>=n+P&&fcIdx<END?FC_ABS:'var(--'+l+')');fo.classList.toggle('is-mob',fcIdx<0);fo.classList.toggle('is-px',fcIdx>=n&&fcIdx<n+P);fo.classList.toggle('is-ab',fcIdx>=n+P&&fcIdx<END);
   let h;
   if(fcIdx<0){const k=ks[fcIdx+M],m=MOBX[k],d=ses.mobDone.includes(k);
     h='<div class="fc-card fc-mob'+(d?' done':'')+'"><div class="fc-media">'+FIG.svg(k)+(d?'<span class="fc-ok">✓ Feito</span>':'')+'</div>'+
@@ -2083,10 +2094,21 @@ function renderFocus(dir){if(!ses||!fcOpen)return;const l=cur,w=W[l],n=w.ex.leng
       '<div class="fc-info"><small>'+(del&&i>=4?'SEMANA LEVE · PODE PULAR':i===0&&M?'TREINO COMEÇOU · EXERCÍCIO 1':'EXERCÍCIO '+(i+1))+'</small><h2>'+e.n+'</h2>'+(e.note?'<p>'+e.note+'</p>':'')+'<span class="chip">'+pr.t+'</span>'+(ses.swap&&ses.swap[i]?'<p class="swt">↺ Fez no lugar: '+esc(ses.swap[i])+'</p>':'')+'</div>'+
       '<div class="fc-sets"><small>'+(e.round&&!pr.custom?'Toque a cada rodada':'Toque em cada série ao terminar')+'</small><div>'+dots+'</div></div>'+
       '<div class="fc-acts"><button class="fc-skip" data-fk aria-pressed="'+sk+'">'+(sk?'Pulado':'Pular')+'</button><button class="fc-done" data-fd aria-pressed="'+done+'">'+(done?'✓ Feito':'Marcar como feito')+'</button></div></div>'}
+  else if(fcIdx<n+P){const it=PXs[fcIdx-n],a=ses.pq[it.id]||[],dn=a.length>=it.s;let dots='';for(let q=0;q<it.s;q++)dots+='<button class="fc-dot'+(a.includes(q)?' on':'')+'" data-fp="'+q+'" aria-label="Série '+(q+1)+'">'+(q+1)+'</button>';
+    h='<div class="fc-card'+(dn?' done':'')+'"><div class="fc-media">'+pxAnim(it)+(dn?'<span class="fc-ok">✓ Feito</span>':'')+'</div><div class="fc-info"><small class="fc-tag">BARRA · '+(fcIdx===n?'DO SEU NÍVEL':'VARIAÇÃO DO DIA')+' · META '+Math.min(metaToday(),9)+'/'+PG()+'</small><h2>'+it.n+'</h2><p>'+it.d+'</p><span class="chip">'+it.s+' × '+it.r+'</span></div>'+
+      '<div class="fc-sets"><small>Toque em cada série ao terminar · descanso de 2 min</small><div>'+dots+'</div></div><div class="fc-acts"><button class="fc-skip" data-fpk>Pular</button><button class="fc-done" data-fpd>'+(dn?'✓ Feito':'Fiz todas as séries')+'</button></div></div>'}
+  else if(fcIdx<END){const ab=abdOfDay();
+    h='<div class="fc-card fc-abs'+(absDone?' done':'')+'"><div class="fc-info"><small class="fc-tag">CINTURA E BARRIGA · NO FIM DO TREINO</small><h2>'+ab.n+'</h2><p>Uns 10 minutos. Faça um depois do outro.</p></div><ul class="fc-abl">'+ab.it.map(x=>'<li><span>'+FIG.svg(ANIM_OF[x[2]]||'crunch')+'</span><div><b>'+x[0]+'</b><small>'+x[1]+'</small></div></li>').join('')+'</ul>'+
+      '<div class="fc-acts"><button class="fc-skip" data-fak>Pular</button><button class="fc-done" data-fad aria-pressed="'+absDone+'">'+(absDone?'✓ Feito':'Fiz o abdominal')+'</button></div></div>'}
   else{const dn=ses.done.length,sk=(ses.skip||[]).length,m=Math.min(metaToday(),9);
-    h='<div class="fc-card fc-end"><div class="done-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h2>'+(dn+sk>=n?'Exercícios completos!':'Quase lá!')+'</h2><p>'+dn+' feitos · '+sk+' pulados · '+(n-dn-sk)+' faltando</p><p class="fc-meta">Barra hoje: '+m+'/2'+(m>=2?' ✓':'')+'. A mobilidade, a barra, o abdominal e o cardio estão na tela do treino.</p><div class="fc-acts"><button class="fc-skip" data-fback>Ver a tela do treino</button><button class="fc-done" data-ffin>Finalizar treino</button></div></div>'}
+    h='<div class="fc-card fc-end"><div class="done-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h2>'+(dn+sk>=n?'Exercícios completos!':'Quase lá!')+'</h2><p>'+dn+' feitos · '+sk+' pulados · '+(n-dn-sk)+' faltando</p><p class="fc-meta">Barra hoje: '+m+'/2'+(m>=2?' ✓':'')+'. O cardio e a carga ficam na tela do treino.</p><div class="fc-acts"><button class="fc-skip" data-fback>Ver a tela do treino</button><button class="fc-done" data-ffin>Finalizar treino</button></div></div>'}
   const st=$('fcStage');st.innerHTML=h;st.classList.remove('in-l','in-r');if(dir){void st.offsetWidth;st.classList.add(dir>0?'in-r':'in-l')}
-  $('fcPrev').disabled=fcIdx<=-M;$('fcNext').disabled=fcIdx>=n;$('fcNext').textContent=fcIdx===-1?'Treino ›':fcIdx>=n-1?'Resumo ›':'Próximo ›';
+  $('fcPrev').disabled=fcIdx<=-M;$('fcNext').disabled=fcIdx>=END;$('fcNext').textContent=fcIdx===-1?'Treino ›':fcIdx===n-1&&P?'Barra ›':fcIdx===n+P-1&&A?'Abdominal ›':fcIdx>=END-1?'Resumo ›':'Próximo ›';
+  st.querySelectorAll('[data-fp]').forEach(b=>b.onclick=()=>{const it=PXs[fcIdx-n],a=(ses.pq[it.id]=ses.pq[it.id]||[]),q=+b.dataset.fp,j=a.indexOf(q),was=a.length>=it.s;if(j>=0)a.splice(j,1);else markPull(it,q);saveSes();renderPull(cur);paintWork();renderFocus(0);if(!was&&a.length>=it.s)setTimeout(()=>fcGo(1),650)});
+  const fpd=st.querySelector('[data-fpd]');if(fpd)fpd.onclick=()=>{const it=PXs[fcIdx-n],a=(ses.pq[it.id]=ses.pq[it.id]||[]);if(a.length<it.s){for(let q=0;q<it.s;q++)if(!a.includes(q))a.push(q);startClock();confetti();toast(it.n+': feito! ✓')}saveSes();renderPull(cur);paintWork();renderFocus(0);setTimeout(()=>fcGo(1),600)};
+  const fpk=st.querySelector('[data-fpk]');if(fpk)fpk.onclick=()=>fcGo(1);
+  const fad=st.querySelector('[data-fad]');if(fad)fad.onclick=()=>{S.abs=S.abs||{};const t=today();if(S.abs[t])delete S.abs[t];else{S.abs[t]=1;confetti();blip(780);toast('Abdominal do dia feito!')}save();renderAbd();renderFocus(0);if(S.abs[t])setTimeout(()=>fcGo(1),650)};
+  const fak=st.querySelector('[data-fak]');if(fak)fak.onclick=()=>fcGo(1);
   const mk=st.querySelector('[data-fmk]');if(mk)mk.onclick=()=>{const k=ks[fcIdx+M],j=ses.mobDone.indexOf(k);if(j<0){ses.mobDone.push(k);ses.mobDid=true;blip(700);try{navigator.vibrate&&navigator.vibrate(20)}catch(e){}startClock();if(ks.every(x=>ses.mobDone.includes(x))){confetti();toast('Mobilidade completa! ✓')}}else ses.mobDone.splice(j,1);
     saveSes();renderMob(cur);paintWork();renderFocus(0);if(j<0)setTimeout(()=>fcGo(1),550)};
   const mks=st.querySelector('[data-fmk-skip]');if(mks)mks.onclick=()=>{if(fcIdx===-1)fcGo(1);else fcGo(1)};
