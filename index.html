@@ -534,7 +534,6 @@ h1,h2,h3{font-family:Barlow Condensed,"DM Sans",sans-serif;line-height:1.1;margi
     <textarea id="obs" rows="3" maxlength="600" placeholder="Ex.: troquei o jantar, comi um doce no aniversário, bebi pouca água…"></textarea>
     <small class="saved" id="saved" aria-live="polite"></small></section>
   <section class="card"><div class="ch"><h3>Sua semana</h3><span class="hint" id="fWkT" style="margin:0"></span></div><div class="wk7" id="fWeek"></div></section>
-  <section class="card"><div class="ch"><h3 id="fMonT"></h3><span class="hint" id="fMonN" style="margin:0"></span></div><div class="fmonth" id="fMonth"></div></section>
   <div hidden aria-hidden="true"><div id="fring"></div><button id="ftDay" aria-selected="true"></button><button id="ftShop" aria-selected="false"></button><div id="fDayBox"></div><div id="fShopBox"></div><div id="meals"></div><small id="wtxt"></small><button id="gm"></button><button id="gp"></button><div id="cups"></div>
     <b id="shopCount"></b><button id="shopReset"></button><form id="addItem"><input id="newItem"><select id="newSec"></select><div id="secRow"></div><input id="newSecName"></form><div id="shop"></div></div>
 </main>
@@ -1151,6 +1150,7 @@ html.lowfx .tl{transform:none!important}
 .ap-h{display:block;font-size:12px;color:var(--soft);font-weight:500;margin-top:2px}
 .shr{margin-top:14px;display:inline-flex;align-items:center;gap:8px}
 @media(min-width:900px){.ev-photos{max-width:820px;margin:0 auto}}
+svg.fig-paused{cursor:pointer}html.lowfx .fig-paused{filter:saturate(.85)}
 /* ---------- logo ---------- */
 .logo{display:flex;align-items:center;gap:9px;text-transform:none!important;font-style:normal}
 .lg-mark{width:32px;height:32px;flex:none;border-radius:9px;box-shadow:0 6px 16px -6px rgba(52,37,140,.6);transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
@@ -2205,7 +2205,7 @@ function renderFoodStats(){const t=today(),fd=parse(fDay),m=monday(fd);let g=0,b
   const y=fd.getFullYear(),mo=fd.getMonth(),last=new Date(y,mo+1,0).getDate(),first=new Date(y,mo,1).getDay();let h='',gm=0,bm=0;
   for(let i=0;i<first;i++)h+='<i class="fo"></i>';
   for(let d=1;d<=last;d++){const k=key(new Date(y,mo,d)),v=k<=t?fget(k).v:'';if(v==='bem')gm++;else if(v==='besteira')bm++;h+='<button class="fc '+(v==='bem'?'g':v==='besteira'?'b':'')+(k===fDay?' sel':'')+(k>t?' fu':'')+'" data-fk="'+k+'" style="--i:'+d+'"'+(k>t?' disabled':'')+' aria-label="'+d+' de '+MESES[mo]+(v==='bem'?', comeu bem':v==='besteira'?', comeu mal':'')+'">'+(v?faceHtml(v):'<span>'+d+'</span>')+'</button>'}
-  $('fMonth').innerHTML=h;$('fMonT').textContent=MESES[mo];$('fMonN').textContent=gm+(gm===1?' dia bem':' dias bem')+(gm+bm?' · '+Math.round(gm/(gm+bm)*100)+'%':'');
+  if($('fMonth')){$('fMonth').innerHTML=h;$('fMonT').textContent=MESES[mo];$('fMonN').textContent=gm+(gm===1?' dia bem':' dias bem')+(gm+bm?' · '+Math.round(gm/(gm+bm)*100)+'%':'')}
   document.querySelectorAll('#fWeek [data-fk],#fMonth [data-fk]').forEach(x=>x.onclick=()=>{if(x.dataset.fk>t)return;fDay=x.dataset.fk;blip(600);renderFood()})}
 function setV(v){const x=fd(fDay);x.v=x.v===v?'':v;save();renderFood();
   if(x.v==='bem'){confetti();blip(780);toast('Isso! Dia de alimentação saudável marcado.')}
@@ -2637,7 +2637,7 @@ function renderAppear(){const box=$('appear');if(!box)return;const r=document.do
     '<div class="ap-row"><span>Cor de destaque</span><div class="ap-sw">'+Object.keys(ACC).map(k=>'<button data-ac="'+k+'" aria-pressed="'+(k===a)+'" aria-label="Cor '+ACC_N[k]+'" title="'+ACC_N[k]+'" style="--sw:'+(ACC[k]?ACC[k][t==='dark'?1:0]:(t==='dark'?'#b6ff1a':'#7c5cff'))+'"></button>').join('')+'</div></div>'+installHtml();
   box.querySelectorAll('[data-th]').forEach(b=>b.onclick=()=>{if(b.dataset.th!==t)setTheme(b.dataset.th,true)});
   box.querySelectorAll('[data-ac]').forEach(b=>b.onclick=()=>setAcc(b.dataset.ac));
-  $('apLow').onchange=e=>{lsSet('bia-lowfx',e.target.checked?'1':null);toast(e.target.checked?'Menos animação ligado. Recarregando…':'Animações de volta. Recarregando…');setTimeout(()=>location.reload(),700)};
+  $('apLow').onchange=e=>{const on=e.target.checked;lsSet('bia-lowfx',on?'1':null);document.documentElement.classList.toggle('lowfx',on);figPause();toast(on?'Menos animação ligado ✓ Os bonequinhos ficam parados: toque neles para ver o movimento.':'Animações de volta ✓');setTimeout(()=>{try{location.reload()}catch(_){}},1600)};
   $('apSnd').onchange=e=>{lsSet('bia-rest-snd',e.target.checked?null:'0');if(e.target.checked){blip(880);setTimeout(()=>blip(1046),200)}toast(e.target.checked?'Som do descanso ligado':'Som do descanso desligado')};
   const ib=$('instB');if(ib)ib.onclick=async()=>{if(!bip)return;bip.prompt();try{await bip.userChoice}catch(e){}bip=null;renderAppear()}}
 try{if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude/i.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
@@ -2706,6 +2706,10 @@ $('npwF').onsubmit=async e=>{e.preventDefault();const a=$('npw1').value,b=$('npw
   if(!Object.values(PW_RULES).every(f=>f(a))){m.textContent='A senha precisa de 8 caracteres, 1 maiúscula, 1 número e 1 caractere especial.';return}
   if(a!==b){m.textContent='As duas senhas não são iguais.';return}
   m.style.color='var(--soft)';m.textContent='Salvando…';try{const {error}=await sb.auth.updateUser({password:a});if(error)throw error;$('npw').classList.add('hide');$('npw1').value=$('npw2').value='';toast('Senha alterada! ✓');try{history.replaceState(null,'',location.pathname)}catch(_){}}catch(x){m.style.color='var(--A)';m.textContent='Não deu certo: '+String(x&&x.message||x).slice(0,90)}};
+/* menos animação: bonequinhos parados até tocar */
+function figPause(){const low=document.documentElement.classList.contains('lowfx');document.querySelectorAll('svg').forEach(v=>{if(!v.querySelector('animate'))return;try{if(low&&!v.dataset.play){v.pauseAnimations();v.classList.add('fig-paused')}else if(!low){v.unpauseAnimations();v.classList.remove('fig-paused');delete v.dataset.play}}catch(e){}})}
+document.addEventListener('click',e=>{if(!document.documentElement.classList.contains('lowfx'))return;const v=e.target.closest&&e.target.closest('svg.fig-paused,svg[data-play]');if(!v)return;try{if(v.dataset.play){delete v.dataset.play;v.pauseAnimations();v.classList.add('fig-paused')}else{v.dataset.play=1;v.unpauseAnimations();v.classList.remove('fig-paused')}}catch(x){}},true);
+new MutationObserver(()=>{if(!document.documentElement.classList.contains('lowfx'))return;clearTimeout(window.__fpT);window.__fpT=setTimeout(figPause,60)}).observe(document.body,{childList:true,subtree:true});setTimeout(()=>{if(document.documentElement.classList.contains('lowfx'))figPause()},300);
 /* ---------- APRESENTAÇÃO (página inicial) ---------- */
 function ldBuild(L){
   $('ob1').innerHTML=FIG.svg('squat')+'<div class="ld-mini"><span>Agachamento</span><b>3 × 10</b></div>';
