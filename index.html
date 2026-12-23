@@ -1121,6 +1121,7 @@ body.no-mob #mobC,body.no-pull #pull,body.no-pull .dbar,body.no-abs #abd,body.no
 .wz-apply{height:40px;padding:0 14px;border-radius:12px;background:var(--ink);color:var(--bg);font-weight:800;font-size:13px}.wz-apply:hover{transform:translateY(-1px)}
 #exList{align-items:stretch!important}#exList .ex{display:flex;flex-direction:column}#exList .ex-body{flex:1}
 .wz-rp.t input{width:70px;font-size:15px}
+.cardio[hidden]{display:none!important}
 /* ---------- logo ---------- */
 .logo{display:flex;align-items:center;gap:9px;text-transform:none!important;font-style:normal}
 .lg-mark{width:32px;height:32px;flex:none;border-radius:9px;box-shadow:0 6px 16px -6px rgba(52,37,140,.6);transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
@@ -1604,8 +1605,10 @@ const W_FIX=JSON.parse(JSON.stringify(W)),ALL_FIX=['A','B','C','D','E'],L_FIX=['
 const GRP_OF={A:'Perna',B:'Superiores',C:'Perna',D:'Costas e braço',E:'Abdômen'};
 const LIB=(()=>{const seen={},out=[];for(const l of ALL_FIX)W_FIX[l].ex.forEach(e=>{const id=e.img||e.an;if(!id||seen[id+e.n])return;seen[id+e.n]=1;
   const g=/abdominal|prancha/i.test(e.n)?'Abdômen':e.an==='bike'?'Cardio':e.an?'Mobilidade':/panturrilha/i.test(e.n)?'Perna':GRP_OF[l];out.push({id:id+':'+out.length,n:e.n,img:e.img,an:e.an,note:e.note,g})});
-  [['esteira','Esteira','Caminhada ou corrida leve, no ritmo que der para conversar.'],['escada','Escada','Suba no seu ritmo, sem se apoiar demais nas mãos.'],['eliptico','Elíptico','Movimento contínuo, braços e pernas juntos.'],['remo','Remo','Empurre com as pernas, depois puxe com os braços.'],['corda','Pular corda','Saltos baixos, na ponta dos pés.'],['jacks','Polichinelo','Ritmo leve e constante.']].forEach(([an,n,note])=>out.push({id:an+':c'+out.length,n,an,note,g:'Cardio'}));
+  [['esteira','Esteira','Caminhada ou corrida leve, no ritmo que der para conversar.'],['escada','Escada','Suba no seu ritmo, sem se apoiar demais nas mãos.'],['eliptico','Elíptico','Movimento contínuo, braços e pernas juntos.']].forEach(([an,n,note])=>out.push({id:an+':c'+out.length,n,an,note,g:'Cardio'}));
+  out.push({id:'cardio:any',n:'Cardio (escolho na hora)',an:'esteira',note:'Na hora do treino o app pergunta se você fez cardio e você escolhe qual: bike, esteira, escada ou elíptico.',g:'Cardio',any:1});
   return out})();
+LIB.forEach(x=>{if(x.g==='Cardio'&&!['bike','esteira','escada','eliptico'].includes(x.an))x.hide=1});
 const LIB_BY={};LIB.forEach(x=>LIB_BY[x.id]=x);
 /* mobilidade também entra na lista (ids estáveis no fim) */
 function libAddMob(){if(LIB.some(x=>x.g==='Mobilidade'&&x.id.startsWith('m:')))return;for(const k in MOBX){const m=MOBX[k];const x={id:'m:'+k,n:m.n,an:k,note:m.d,g:'Mobilidade',r:m.r};LIB.push(x);LIB_BY[x.id]=x}}
@@ -1629,8 +1632,8 @@ function applyMode(){const pers=S.mode==='pers'&&Array.isArray(S.custom)&&S.cust
   for(const l of ALL_FIX)W[l]=JSON.parse(JSON.stringify(W_FIX[l]));
   let letters=ALL_FIX.slice(),rot=ROT_FIX.slice(),lt=L_FIX.slice();for(const k in CUST_MUS)delete CUST_MUS[k];
   if(pers){letters=[];S.custom.filter(w=>w.ex.length).slice(0,5).forEach((w,i)=>{const l=ALL_FIX[i];letters.push(l);
-      if(w.ex.some(x=>/^m:/.test(x.id)))try{libAddMob()}catch(e){}const ex=w.ex.map(x=>{const b=LIB_BY[x.id];if(!b)return null;return{n:b.n,img:b.img,an:b.an,note:b.note,fix:x.s+' × '+x.r,sets:x.s}}).filter(Boolean);
-      W[l]={name:w.name,full:[...new Set(w.ex.map(x=>(LIB_BY[x.id]||{}).g).filter(Boolean))].join(', '),ex};
+      if(w.ex.some(x=>/^m:/.test(x.id)))try{libAddMob()}catch(e){}const ex=w.ex.map(x=>{const b=LIB_BY[x.id];if(!b||b.any)return null;const cd=b.g==='Cardio';return{n:b.n,img:b.img,an:b.an,note:b.note,fix:cd?x.r:x.s+' × '+x.r,sets:cd?1:x.s,cardio:cd?1:0}}).filter(Boolean);const ask=w.ex.some(x=>(LIB_BY[x.id]||{}).any);
+      W[l]={cardioAsk:ask,name:w.name,full:[...new Set(w.ex.map(x=>(LIB_BY[x.id]||{}).g).filter(Boolean))].join(', '),ex};
       const m={};w.ex.forEach(x=>{const g=MUS_G[(LIB_BY[x.id]||{}).g]||{};for(const q in g)m[q]=(m[q]||0)+g[q]});const mx=Math.max(1,...Object.values(m));for(const q in m)m[q]=Math.round(m[q]/mx*3*10)/10;CUST_MUS[l]=m});
     rot=letters.slice();lt=letters.slice()}
   ALL.splice(0,ALL.length,...letters);L.splice(0,L.length,...lt);ROT.splice(0,ROT.length,...rot);
@@ -1639,7 +1642,7 @@ function applyMode(){const pers=S.mode==='pers'&&Array.isArray(S.custom)&&S.cust
   const tb=document.querySelector('.tabs');if(tb)tb.style.setProperty('--tn',tb.querySelectorAll('button:not([hidden])').length)}
 function musOf(l){return S.mode==='pers'&&CUST_MUS[l]||MUS_W[l]}
 
-const CARDIO=['Bike','Esteira','Escada','Elíptico','Transport','Simulador de remo','Air bike','Pular corda'];
+const CARDIO=['Bike','Esteira','Escada','Elíptico','Transport','Air bike'];
 const MESES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
 
 /* ---------- datas locais ---------- */
@@ -1659,8 +1662,6 @@ const ACTS=[{id:'dance',n:'Just Dance',ic:'<svg viewBox="0 0 24 24" fill="none" 
   {id:'esteira',n:'Esteira',ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4" r="2"/><path d="M9 20l2-6 3 2v3M8 11l3-3 3 2 2 2M3 21h18"/></svg>'},
   {id:'escada',n:'Escada',ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h5v-5h5v-5h5V6h3"/></svg>'},
   {id:'eliptico',n:'Elíptico',ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="17" rx="7" ry="3"/><path d="M12 14V4M8 6l4-2 4 2"/></svg>'},
-  {id:'remo',n:'Remo',ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18h18M6 18l4-6h5M15 12l3-4"/><circle cx="9" cy="8" r="2"/></svg>'},
-  {id:'corda',n:'Pular corda',ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2"/><path d="M12 7v7M9 21l3-7 3 7M5 9q7 16 14 0"/></svg>'},
   {id:'outra',n:'Outra',ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>'}];
 const actName=e=>e.act==='outra'&&e.txt?e.txt:(ACTS.find(a=>a.id===e.act)||ACTS.find(a=>a.id==='outra')).n;
 const MEAS=[{k:'peso',n:'Peso',u:'kg',id:'mPeso'},{k:'cintura',n:'Cintura',u:'cm',id:'mCintura'},{k:'quadril',n:'Quadril',u:'cm',id:'mQuadril'},{k:'coxa',n:'Coxa',u:'cm',id:'mCoxa'},{k:'braco',n:'Braço',u:'cm',id:'mBraco'}];
@@ -1916,7 +1917,7 @@ function renderExtra(){const b=$('extraBox');ses.extra=ses.extra||[];
   b.innerHTML='<h3>Fiz outro exercício</h3><p class="ex-note">Fez alguma coisa que não está na lista? Anote aqui que ela fica salva no treino.</p><ul class="xlist"></ul><form class="xadd"><input maxlength="40" placeholder="Ex.: cadeira abdutora, escada, corda…" aria-label="Exercício extra"><button class="cbtn pri">Adicionar</button></form>';
   const ul=b.querySelector('ul');ses.extra.forEach((n,k)=>{const li=document.createElement('li');li.innerHTML='<span class="xmark">✓</span><span></span><button class="rm" aria-label="Remover">×</button>';li.children[1].textContent=n;li.querySelector('.rm').setAttribute('aria-label','Remover '+n);li.querySelector('.rm').onclick=()=>{ses.extra.splice(k,1);saveSes();renderExtra();paintWork()};ul.append(li)});
   b.querySelector('form').onsubmit=e=>{e.preventDefault();const inp=b.querySelector('input'),v=inp.value.replace(/[<>]/g,'').trim().slice(0,40);if(!v){inp.focus();return}if(ses.extra.length>=15){toast('Limite de 15 extras.');return}ses.extra.push(v);startClock();blip(660);saveSes();renderExtra();toast(v+' anotado!')}}
-function renderWork(){
+function renderWork(){{const cb=document.querySelector('.cardio.car');if(cb)cb.hidden=S.mode==='pers'&&!(W[cur]&&W[cur].cardioAsk);}
   const l=cur,w=W[l],wk=weekNo(),p=presc(wk);
   document.documentElement.style.setProperty('--c','var(--'+l+')');
   $('wsub').textContent='Treino '+l+' · Semana '+wk;$('wname').textContent=w.name;
@@ -1934,9 +1935,9 @@ function renderWork(){
       '<div class="ed hide" id="ed'+i+'"><div class="stp"><button data-d="-1" aria-label="Menos séries">−</button><b>'+(pr.custom?pr.s:(S.ov&&S.ov[l+i]?S.ov[l+i].s:Math.max(1,pr.s)))+'</b><button data-d="1" aria-label="Mais séries">+</button><span>séries ×</span></div>'+
       '<input class="reps" maxlength="12" aria-label="Repetições" value="'+(pr.custom?esc(S.ov[l+i].r):'10')+'"><span class="rl">rep.</span><button class="sv">Salvar</button>'+(pr.custom?'<button class="rs">Voltar ao padrão</button>':'')+'</div>'+
       '<div class="swap hide" id="sw'+i+'"><input maxlength="40" placeholder="O que você fez no lugar?" aria-label="O que você fez no lugar de '+e.n+'"><button class="sv">Salvar</button><button class="rs">Tirar troca</button></div><p class="swt hide" id="swt'+i+'"></p>'+
-      '<div class="sets"><small>'+(rd?'Toque a cada rodada (3 a 4)':'Toque em cada série ao terminar')+'</small>'+dots+'</div>'+
+      '<div class="sets"><small>'+(e.cardio?'Toque quando terminar o cardio':rd?'Toque a cada rodada (3 a 4)':'Toque em cada série ao terminar')+'</small>'+dots+'</div>'+
       (/prancha/i.test(e.n)?'<div class="ptimer" id="pt'+i+'"><span>Timer</span><button data-pt="60">1 min</button><button data-pt="120">2 min</button><button data-pt="180">3 min</button><b class="ptv"></b></div>':'')+
-      (l!=='E'&&!/abdominal|prancha|manguito/i.test(e.n)?'<div class="load"><span>Carga</span><button data-ld="'+i+'" data-v="-2.5" aria-label="Menos 2,5 kg">−</button><input type="number" inputmode="decimal" step="0.5" min="0" max="500" id="ld'+i+'" aria-label="Carga em kg de '+e.n+'" placeholder="'+(lastLoad(l+i)?lastLoad(l+i).kg:'0')+'"><button data-ld="'+i+'" data-v="2.5" aria-label="Mais 2,5 kg">+</button><span>kg</span><small>'+(lastLoad(l+i)?'última vez: '+lastLoad(l+i).kg+' kg ('+fmtD(lastLoad(l+i).d)+')':'anote o peso usado')+'</small></div>':'')+
+      (l!=='E'&&!e.cardio&&!/abdominal|prancha|manguito/i.test(e.n)?'<div class="load"><span>Carga</span><button data-ld="'+i+'" data-v="-2.5" aria-label="Menos 2,5 kg">−</button><input type="number" inputmode="decimal" step="0.5" min="0" max="500" id="ld'+i+'" aria-label="Carga em kg de '+e.n+'" placeholder="'+(lastLoad(l+i)?lastLoad(l+i).kg:'0')+'"><button data-ld="'+i+'" data-v="2.5" aria-label="Mais 2,5 kg">+</button><span>kg</span><small>'+(lastLoad(l+i)?'última vez: '+lastLoad(l+i).kg+' kg ('+fmtD(lastLoad(l+i).d)+')':'anote o peso usado')+'</small></div>':'')+
       '</div>'+
       '<div class="acts"><button class="xbox" data-x="'+i+'" aria-pressed="false" aria-label="Marcar '+e.n+' como feito"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button><button class="skipb" data-sk="'+i+'" aria-pressed="false">Pulei</button><button class="skipb swb" data-sw="'+i+'" aria-pressed="false">Troquei</button></div></div></article>'}).join('');
   $('exList').querySelectorAll('.xbox').forEach(b=>b.onclick=()=>toggleEx(+b.dataset.x));
@@ -2678,7 +2679,7 @@ function wzRender(dir){const b=$('wzBody'),step=WZ.steps[WZ.i],st=wzSteps(),k=st
     '<div class="wz-wt">'+WZ.custom.map((x,i)=>'<button class="wz-wtb'+(i===WZ.cur?' on':'')+'" data-wt="'+i+'" style="--c:var(--'+ALL_FIX[i]+')"><i>'+ALL_FIX[i]+'</i>'+esc(x.name||'Sem nome')+'<small>'+x.ex.length+'</small></button>').join('')+(WZ.custom.length<5?'<button class="wz-wtb add" id="wzAddW">+ Novo treino</button>':'')+'</div>'+
     '<div class="wz-all"><div><small>SÉRIES E REPETIÇÕES PARA TODOS</small><span>Vale para os próximos exercícios. Depois dá para ajustar um por um.</span></div><div class="wz-sr"><div class="wz-st"><button data-ds="-1" aria-label="Menos séries">−</button><span><b>'+WZ.defS+'</b><small>séries</small></span><button data-ds="1" aria-label="Mais séries">+</button></div><span class="wz-x2">×</span><label class="wz-rp"><input id="wzDefR" value="'+esc(WZ.defR)+'" maxlength="10" aria-label="Repetições para todos"><small>reps</small></label>'+(w.ex.length?'<button class="wz-apply" id="wzApply">Aplicar em todos</button>':'')+'</div></div>'+
     '<div class="wz-card" style="--c:var(--'+ALL_FIX[WZ.cur]+')"><div class="wz-nm"><span class="wz-lt">'+ALL_FIX[WZ.cur]+'</span><input id="wzName" maxlength="28" placeholder="Nome do treino (ex.: Perna e glúteo)" value="'+esc(w.name)+'" autocomplete="off">'+(WZ.custom.length>1?'<button class="wz-del" id="wzDelW" aria-label="Excluir treino">Excluir treino</button>':'')+'</div>'+
-    (w.ex.length?'<ol class="wz-exs">'+w.ex.map((x,i)=>{const e=LIB_BY[x.id];return '<li><span class="wz-fig">'+(FIG.has(animOf(e))?FIG.svg(animOf(e),'sm'):'')+'</span><div class="wz-en"><b>'+esc(e.n)+'</b><small>'+e.g+'</small></div><div class="wz-sr"><div class="wz-st"><button data-ss="'+i+'" data-d="-1" aria-label="Menos séries">−</button><span><b>'+x.s+'</b><small>séries</small></span><button data-ss="'+i+'" data-d="1" aria-label="Mais séries">+</button></div><span class="wz-x2">×</span><label class="wz-rp'+(e.g==='Cardio'||e.g==='Mobilidade'?' t':'')+'"><input data-rp="'+i+'" value="'+esc(x.r)+'" maxlength="10" inputmode="text" aria-label="Repetições ou tempo"><small>'+(e.g==='Cardio'||e.g==='Mobilidade'?'tempo':'reps')+'</small></label></div><div class="wz-mv"><button data-up="'+i+'" aria-label="Subir"'+(i?'':' disabled')+'>↑</button><button data-rm="'+i+'" aria-label="Tirar">✕</button></div></li>'}).join('')+'</ol>':'<p class="wz-empty">Nenhum exercício ainda. Toque em adicionar e escolha da lista.</p>')+
+    (w.ex.length?'<ol class="wz-exs">'+w.ex.map((x,i)=>{const e=LIB_BY[x.id];return '<li><span class="wz-fig">'+(FIG.has(animOf(e))?FIG.svg(animOf(e),'sm'):'')+'</span><div class="wz-en"><b>'+esc(e.n)+'</b><small>'+e.g+'</small></div>'+(e.g==='Cardio'?'<div class="wz-sr"><label class="wz-rp t"><input data-rp="'+i+'" value="'+esc(x.r)+'" maxlength="10" aria-label="Tempo de cardio"><small>tempo</small></label></div>':'<div class="wz-sr"><div class="wz-st"><button data-ss="'+i+'" data-d="-1" aria-label="Menos séries">−</button><span><b>'+x.s+'</b><small>séries</small></span><button data-ss="'+i+'" data-d="1" aria-label="Mais séries">+</button></div><span class="wz-x2">×</span><label class="wz-rp'+(e.g==='Cardio'||e.g==='Mobilidade'?' t':'')+'"><input data-rp="'+i+'" value="'+esc(x.r)+'" maxlength="10" inputmode="text" aria-label="Repetições ou tempo"><small>'+(e.g==='Cardio'||e.g==='Mobilidade'?'tempo':'reps')+'</small></label></div>')+'<div class="wz-mv"><button data-up="'+i+'" aria-label="Subir"'+(i?'':' disabled')+'>↑</button><button data-rm="'+i+'" aria-label="Tirar">✕</button></div></li>'}).join('')+'</ol>':'<p class="wz-empty">Nenhum exercício ainda. Toque em adicionar e escolha da lista.</p>')+
     '<button class="wz-add" id="wzPick">'+(WZ.pick?'Fechar lista':'+ Adicionar exercício')+'</button>'+
     (WZ.pick?'<div class="wz-pk"><input id="wzQ" placeholder="Buscar exercício" value="'+esc(WZ.q)+'" autocomplete="off"><div class="wz-gs">'+['',...LIB_G].map(g=>'<button data-g="'+g+'" class="'+(WZ.g===g?'on':'')+'">'+(g||'Todos')+'</button>').join('')+'</div><div class="wz-lib" id="wzLib"></div></div>':'')+'</div>'+
     '<p class="wz-err" id="wzErr"></p><div class="wz-foot"><button class="wz-go" id="wzNext">'+(WZ.kind==='build'?'Salvar treinos':'Continuar')+'</button></div>'}
@@ -2705,9 +2706,9 @@ function wzRender(dir){const b=$('wzBody'),step=WZ.steps[WZ.i],st=wzSteps(),k=st
   b.innerHTML='<div class="wz-step" data-dir="'+(dir>0?'r':dir<0?'l':'n')+'">'+h+'</div>';b.scrollTop=0;
   if(step==='build'&&WZ.pick)wzLib();wzBind(step)}
 function wzLib(){const box=$('wzLib');if(!box)return;const q=WZ.q.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''),w=WZ.custom[WZ.cur],have=new Set(w.ex.map(x=>x.id));
-  const it=LIB.filter(e=>(!WZ.g||e.g===WZ.g)&&(!q||e.n.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').includes(q)));
+  const it=LIB.filter(e=>!e.hide&&(!WZ.g||e.g===WZ.g)&&(!q||e.n.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').includes(q)));
   box.innerHTML=it.length?it.map(e=>'<button class="wz-li'+(have.has(e.id)?' on':'')+'" data-add="'+e.id+'"><span class="wz-fig">'+(FIG.has(animOf(e))?FIG.svg(animOf(e),'sm'):'')+'</span><b>'+esc(e.n)+'</b><small>'+e.g+'</small><i class="wz-chk"></i></button>').join(''):'<p class="wz-empty">Nada encontrado.</p>';
-  box.querySelectorAll('[data-add]').forEach(x=>x.onclick=()=>{const id=x.dataset.add,i=w.ex.findIndex(y=>y.id===id);if(i>=0)w.ex.splice(i,1);else{const e=LIB_BY[id];w.ex.push({id,s:e.g==='Cardio'||e.g==='Mobilidade'?1:WZ.defS,r:e.g==='Cardio'?'10 min':e.g==='Mobilidade'?(e.r||'30 s'):e.g==='Abdômen'?'20':WZ.defR})}blip(i>=0?500:700);const sc=$('wzBody').scrollTop;wzRender(0);$('wzBody').scrollTop=sc})}
+  box.querySelectorAll('[data-add]').forEach(x=>x.onclick=()=>{const id=x.dataset.add,i=w.ex.findIndex(y=>y.id===id);if(i>=0)w.ex.splice(i,1);else{const e=LIB_BY[id];w.ex.push({id,s:e.g==='Cardio'||e.g==='Mobilidade'?1:WZ.defS,r:e.g==='Cardio'?(e.any?'30 min':'20 min'):e.g==='Mobilidade'?(e.r||'30 s'):e.g==='Abdômen'?'20':WZ.defR})}blip(i>=0?500:700);const sc=$('wzBody').scrollTop;wzRender(0);$('wzBody').scrollTop=sc})}
 function wzBind(step){const b=$('wzBody'),nx=$('wzNext');
   if(step==='mode'){b.querySelectorAll('[data-m]').forEach(x=>x.onclick=()=>{WZ.mode=x.dataset.m;blip(660);wzRender(0)});if(nx)nx.onclick=()=>wzGo(1)}
   if(step==='build'){const w=WZ.custom[WZ.cur],re=()=>{const sc=b.scrollTop;wzRender(0);b.scrollTop=sc};
